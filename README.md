@@ -1,10 +1,15 @@
-# WhaleBet lobby v99
+# WhaleBet lobby v100
 
-## New in v99
-- **Phone wallet is fullscreen.** The wallet fills the whole screen on phones (square corners, safe-area aware); the balance coin stack is hidden there.
-- **Phone lobby shows games without scrolling.** Search and categories come first, then one shorter banner (128 px) and the two small tiles as a slim 68 px row, then live wins, then the games. On a 390 x 844 phone the first game cards are fully visible above the bottom bar. On short phones (under 700 px tall) the wins strip and small tiles are hidden so the cards still show.
-- **Currency dropdown starts empty.** Wallet settings shows "Select currency" instead of USD. "Fiat equivalent" with nothing chosen opens the list; picking a currency also switches the display to it.
-- **Equal padding.** Menus and popovers (wallet balances and settings, profile menu) use 8 px on every side with a shared 8 px row inset. Drawers and dialogs (rewards, notifications, search) use 16 px on every side. Table cells, win cards, the sidebar appearance rail and the provider and rank cards now have equal side and top/bottom padding.
+## New in v100
+- **Compact wallet, desktop and phone.** One dialog, 860 px wide and about 560 px tall for a deposit (it was 840 x 660). A 232 px rail holds the title, the Deposit / Withdraw / Vault tabs and your balance. The main side has the title, a Crypto | Cash switch and two fields side by side: **Select coin** and **Select network**.
+- **Dropdowns instead of a stepper.** Each field opens a scrollable list under the pair (264 px tall, wheel and touch scrolling work). The coin list has search, Popular, More popular and All cryptos, balances, and (withdraw and vault) the hide-zero-balances switch. Network stays disabled until a coin is chosen, opens by itself after a multi-network coin, and is picked automatically for single-network coins. Escape closes the list first, the dialog second.
+- **Deposit.** One card with the QR (136 px on desktop, up to 200 px on phones), the address with copy, coin and network, a warning and a hint. Withdraw: address, amount with Max, available balance. Cash: Currency and Method dropdowns (9 currencies; bank transfer, card, Swapped), amount with presets, account holder and IBAN. Vault: compact totals, Move to vault / Move to wallet, coin and amount, 25 / 50 / 75 % chips and the last 4 transfers.
+- **Phone.** Fullscreen, the fields stack in one column, the balance is a slim row, the lists open inline.
+- **Profile is a bottom sheet on phones.** At 700 px and narrower the profile menu slides up from the bottom (full width, 20 px top corners, grab handle, safe-area padding, scrolls when the screen is short). Desktop keeps the dropdown.
+- Everything from v99 is kept (fullscreen phone wallet, equal paddings, empty currency dropdown, phone lobby layout).
+
+## Earlier: v99
+(see v99 notes: phone lobby, currency dropdown, equal padding)
 
 ## Earlier: v98
 - **Faster.** Eight page-level CSS rules (`html:has(...)`, `body:has(...)`, and a `.catalog:has(...)` rule) made the browser re-style the whole page, about 3,500 elements, every time anything was added anywhere. On the home page the live-wins ticker and chat feed trigger that several times a second. They are now plain flags on `html`, `body` and `.catalog`, set by `v98.js`. Idle style work on the home page fell from about 430 ms to about 20 ms per 4 seconds in the test browser. Smaller fixes: the player-count dots no longer animate forever (119 loops), the chat-open check is cached, and the mount hook runs at most 2.5 times a second.
