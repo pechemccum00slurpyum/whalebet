@@ -1,0 +1,85 @@
+/* v89 sportsbook simulation */
+html .app-shell .stage>main.wb-replaced-book>:not(.wb-book){display:none!important}
+.wb-book{display:grid;grid-template-columns:minmax(0,1fr) 300px;align-items:start;gap:16px;width:100%;min-width:0}
+.wb-book-main{display:flex;flex-direction:column;gap:12px;min-width:0}
+.wb-book p,.wb-book h1,.wb-book h3{margin:0}
+.wb-book button{font-family:inherit;color:inherit;cursor:pointer;border:0}
+.wb-book-title h1{font-size:24px;line-height:30px}
+.wb-book-title p{font-size:12px;opacity:.6}
+.wb-sports{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.wb-sport,.wb-view{display:inline-flex;align-items:center;gap:8px;flex:none;height:40px;padding:0 14px;border-radius:10px;background:var(--page-surface);font-size:13px;font-weight:700;white-space:nowrap;transition:background-color .15s}
+.wb-sport small{min-width:18px;padding:0 5px;border-radius:9px;background:var(--hover);font-size:11px;line-height:18px;text-align:center}
+.wb-sport[aria-pressed="true"],.wb-view[aria-pressed="true"]{background:var(--active);color:var(--ui-accent,#50b0ff)!important}
+.wb-book-tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between}
+.wb-views{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.wb-view{height:36px;padding:0 12px;background:transparent}
+.wb-search{box-sizing:border-box;flex:1 1 160px;max-width:240px;height:36px;padding:0 12px;border:0;border-radius:10px;background:var(--page-surface);color:inherit;font:inherit;font-size:13px}
+.wb-matches{display:flex;flex-direction:column;gap:12px}
+.wb-league{border-radius:12px;background:var(--page-surface);overflow:hidden}
+.wb-league h3{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;font-size:12px;border-bottom:1px solid var(--line)}
+.wb-league h3 small{opacity:.55;font-weight:600}
+.wb-match{display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,1.25fr) minmax(0,.9fr);gap:12px;align-items:center;padding:10px 12px}
+.wb-match+.wb-match{border-top:1px solid var(--line)}
+.wb-match-info{min-width:0;display:flex;flex-direction:column;gap:3px}
+.wb-match-when{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;opacity:.65}
+.wb-match[data-status="live"] .wb-match-when{opacity:1;color:#3ddc84}
+.wb-live-dot{width:6px;height:6px;border-radius:50%;background:#3ddc84;animation:wb-blink 1.4s infinite}
+.wb-team{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:700}
+.wb-team span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wb-team b{font-variant-numeric:tabular-nums}
+.wb-market{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.wb-odd{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;height:44px;border-radius:8px;background:var(--hover);transition:background-color .15s,translate .15s}
+.wb-odd span{font-size:10px;font-weight:600;opacity:.65;white-space:nowrap}
+.wb-odd strong{font-size:13px;font-variant-numeric:tabular-nums}
+.wb-odd[aria-pressed="true"]{background:#a4d4fc;color:#0b1d30!important}
+.wb-odd[data-move="up"] strong{animation:wb-up 1.6s}
+.wb-odd[data-move="down"] strong{animation:wb-down 1.6s}
+@keyframes wb-up{0%,60%{color:#3ddc84}}
+@keyframes wb-down{0%,60%{color:#ff6b7a}}
+@keyframes wb-blink{50%{opacity:.25}}
+.wb-empty{padding:24px 12px;text-align:center;font-size:13px;opacity:.6}
+
+.wb-slip{position:sticky;top:calc(var(--wb-top,76px) + 12px);display:flex;flex-direction:column;gap:10px;max-height:calc(100dvh - var(--wb-top,76px) - 24px);overflow-y:auto;padding:12px;border-radius:16px;background:var(--page-surface)}
+.wb-slip-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:var(--hover)}
+.wb-slip-tab{height:32px;border-radius:8px;background:transparent;font-size:12px;font-weight:700}
+.wb-slip-tab[aria-pressed="true"]{background:var(--page-surface)}
+.wb-credits{display:flex;align-items:center;gap:8px;font-size:12px}
+.wb-credits strong{margin-left:auto;font-variant-numeric:tabular-nums}
+.wb-link{background:none;padding:4px;font-size:12px;opacity:.65;text-decoration:underline}
+.wb-modes,.wb-quick{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.wb-chipb{height:32px;border-radius:8px;background:var(--hover);font-size:12px;font-weight:700}
+.wb-chipb[aria-pressed="true"]{background:var(--active);color:var(--ui-accent,#50b0ff)!important}
+.wb-leg,.wb-bet{display:flex;flex-direction:column;gap:2px;padding:10px;border-radius:10px;background:var(--hover);font-size:12px}
+.wb-leg p,.wb-bet p{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.wb-leg small,.wb-bet small{opacity:.6}
+.wb-leg-odds{justify-content:flex-end!important}
+.wb-leg-odds s{opacity:.5}
+.wb-leg-odds b{font-size:14px}
+.wb-x{width:24px;height:24px;border-radius:6px;background:transparent;font-size:16px;line-height:1}
+.wb-stake{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700}
+.wb-stake input{box-sizing:border-box;flex:1;min-width:0;height:40px;padding:0 12px;border:0;border-radius:10px;background:var(--hover);color:inherit;font:700 14px inherit;text-align:right}
+.wb-sum{display:flex;justify-content:space-between;font-size:12px}
+.wb-sum b{font-size:14px;font-variant-numeric:tabular-nums}
+.wb-note{font-size:12px;color:#ffb4bd}
+.wb-place{flex:none;min-height:44px;border-radius:10px;background:#a4d4fc;color:#0b1d30!important;font-weight:800;font-size:13px}
+.wb-place:disabled{opacity:.45;cursor:default}
+.wb-bet-foot em{font-style:normal;font-weight:800}
+.wb-bet[data-result="Won"] em{color:#3ddc84}
+.wb-bet[data-result="Lost"] em{color:#ff6b7a}
+.wb-slip-bar{display:none}
+@media (hover:hover) and (pointer:fine){
+  .wb-sport:hover:not([aria-pressed="true"]),.wb-view:hover:not([aria-pressed="true"]){background:var(--hover)}
+  .wb-odd:hover:not([aria-pressed="true"]){translate:0 -2px;background:var(--active)}
+}
+/* narrow: the slip becomes a bar with a sheet */
+.wb-book.wb-narrow{grid-template-columns:minmax(0,1fr);padding-bottom:64px}
+.wb-narrow .wb-slip{display:none}
+.wb-narrow .wb-slip-bar{position:fixed;z-index:40;display:flex;justify-content:space-between;align-items:center;right:12px;bottom:calc(var(--wb-bottom,0px) + 12px);left:auto;width:min(320px,calc(100vw - 24px));height:48px;padding:0 16px;border-radius:12px;background:#a4d4fc;color:#0b1d30!important;font-weight:800;font-size:13px;box-shadow:0 12px 24px -10px #000c}
+.wb-narrow.wb-sheet-open .wb-slip{display:flex;position:fixed;z-index:41;top:auto;right:12px;bottom:calc(var(--wb-bottom,0px) + 68px);width:min(320px,calc(100vw - 24px));max-height:min(60dvh,520px);box-shadow:0 18px 40px -12px #000d}
+.wb-tight .wb-match{grid-template-columns:minmax(0,1fr);gap:8px}
+.wb-tight .wb-market-total .wb-odd{flex-direction:row;gap:8px;height:32px}
+.wb-narrow:not(.wb-tight) .wb-match{grid-template-columns:minmax(130px,1fr) minmax(0,1.4fr)}
+.wb-narrow:not(.wb-tight) .wb-market-total{grid-column:2}
+@media (prefers-reduced-motion:reduce){.wb-live-dot,.wb-odd strong{animation:none!important}}
+.wb-narrow:not(.wb-tight) .wb-match{row-gap:6px}
+.wb-narrow:not(.wb-tight) .wb-match-info{grid-row:span 2}

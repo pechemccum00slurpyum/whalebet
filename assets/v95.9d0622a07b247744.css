@@ -1,0 +1,12 @@
+/* v95 */
+/* game cards: one timing for every hover effect, so lift, shadow and the Play / Demo overlay start and finish together */
+html{--wb-hv:.3s}
+html :is(.app-shell[data-page] .stage,.library-dialog) .game>a:is(*,#wb-boost,#wb-boost):not(#wb-none){transition:translate var(--wb-hv) var(--m-ease),box-shadow var(--wb-hv) var(--m-ease),background-color var(--wb-hv) var(--m-ease)!important}
+html :is(.app-shell[data-page] .stage,.library-dialog) .game .cover img:is(*,#wb-boost){transition:scale var(--wb-hv) var(--m-ease)!important}
+html :is(.app-shell[data-page] .stage,.library-dialog) .game .cover::after{display:none}
+html :is(.app-shell[data-page] .stage,.library-dialog) .game .cover .game-open:is(*,#wb-boost){transition:none!important}
+html .wb-qp{transition:opacity var(--wb-hv) var(--m-ease),translate var(--wb-hv) var(--m-ease);will-change:opacity,translate}
+html .app-shell .wb-qp a:is(*,#wb-boost){transition:background-color .2s ease,translate .2s ease}
+@media (hover:hover) and (pointer:fine){
+  html .wb-qp-row,html .game:hover .wb-qp-row{translate:none;transition:none}
+}

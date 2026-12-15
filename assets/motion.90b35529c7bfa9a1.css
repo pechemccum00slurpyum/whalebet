@@ -1,0 +1,92 @@
+/* v90 motion: one slower, calmer rhythm everywhere, with more layers. Loaded last. */
+:root{--m-ease:cubic-bezier(.22,.7,.16,1);--m-soft:cubic-bezier(.4,.1,.2,1);--wb-ease:cubic-bezier(.22,.7,.16,1);--wb-spring:cubic-bezier(.3,1.25,.5,1)}
+
+@media (prefers-reduced-motion:no-preference){
+  /* ---------- game cards: unhurried lift, slow zoom, a band of light across the cover ---------- */
+  html :is(.app-shell[data-page] .stage,.library-dialog) .game>a:is(*,#wb-boost,#wb-boost):not(#wb-none){transition:translate .6s var(--m-ease),background-color .55s var(--m-soft),box-shadow .7s var(--m-ease)!important}
+  html :is(.app-shell[data-page] .stage,.library-dialog) .game .cover:is(*,#wb-boost){position:relative;overflow:hidden;isolation:isolate}
+  html :is(.app-shell[data-page] .stage,.library-dialog) .game .cover img:is(*,#wb-boost){transition:scale 1.1s var(--m-ease),filter .7s var(--m-soft)!important}
+  html :is(.app-shell[data-page] .stage,.library-dialog) .game .cover::after{content:"";position:absolute;inset:-20%;z-index:1;pointer-events:none;background:linear-gradient(112deg,transparent 40%,#ffffff2e 50%,transparent 60%);translate:-85% 0;opacity:0}
+  html :is(.app-shell[data-page] .stage,.library-dialog) .game .cover .game-open:is(*,#wb-boost){z-index:2;transition:opacity .45s var(--m-soft),translate .55s var(--m-ease),scale .55s var(--m-ease)!important;translate:0 8px;scale:.9}
+  html .wb-playing i,html .wb-playing::before{animation:wb-breathe 3.6s ease-in-out infinite}
+
+  /* ---------- banners: art drifts slowly; copy settles in line by line ---------- */
+  html .app-shell .wb-promo-card:is(*,#wb-boost){transition:translate .7s var(--m-ease),box-shadow .8s var(--m-ease),filter .6s var(--m-soft)!important}
+  html .app-shell .wb-promo-card .feature-art img{animation:wb-drift-art 22s ease-in-out infinite alternate;transition:scale 1.2s var(--m-ease)}
+  html .app-shell .wb-promo-vip .feature-art img{animation-delay:-8s}
+  html .app-shell .wb-promo-cashback .feature-art img{animation-delay:-15s}
+  html .app-shell .wb-promo-card .wb-promo-copy>*{animation:wb-rise-in 1.1s var(--m-ease) backwards}
+  html .app-shell .wb-promo-card .wb-promo-copy>:nth-child(2){animation-delay:.14s}
+  html .app-shell .wb-promo-card .wb-promo-copy>:nth-child(3){animation-delay:.28s}
+  html .app-shell .wb-promo-card .wb-promo-cta svg{transition:translate .5s var(--m-ease)}
+
+  /* ---------- buttons, chips, menus ---------- */
+  html .app-shell .side-links :is(a,button,summary):is(*,#wb-boost),html .side-links :is(a,button,summary) svg{transition:background-color .45s var(--m-soft),color .45s var(--m-soft),translate .55s var(--m-ease)!important}
+  html .wb-glide{transition:translate .45s var(--m-ease),height .4s var(--m-ease),width .4s var(--m-ease),opacity .35s!important}
+  html .wb-tip{transition:opacity .3s,translate .4s var(--m-ease)!important}
+  html .app-shell :is(.header,.category-tiles,.toolbar,.shelf-actions) :is(a,button):is(*,#wb-boost),html :is(.wb-btn,.wb-promo-cta,.wb-chipb,.wb-sport,.wb-view,.primary-action):is(*,#wb-boost){transition:background-color .45s var(--m-soft),color .45s var(--m-soft),filter .45s,box-shadow .6s var(--m-ease),translate .5s var(--m-ease),scale .35s var(--m-ease)!important}
+  html :is(.wb-btn,.wb-promo-cta,.wb-place,.primary-action):active{scale:.975}
+  html .app-shell .wb-dots button::before{transition:width .55s var(--m-ease),background-color .45s!important}
+  html .side-links details[open]>.wb-mode-items>a{animation-duration:.5s!important}
+  html .side-links details[open]>.wb-mode-items>a:nth-child(2){animation-delay:.06s!important}
+  html .side-links details[open]>.wb-mode-items>a:nth-child(3){animation-delay:.12s!important}
+  html .side-links details[open]>.wb-mode-items>a:nth-child(4){animation-delay:.18s!important}
+  html .side-links details[open]>.wb-mode-items>a:nth-child(n+5){animation-delay:.24s!important}
+
+  /* ---------- pop-ups and sheets ---------- */
+  html :is(#search-dialog,#game-filters-dialog,#game-categories-dialog,#wb-cashier,#notification-dialog,.chat-player-dialog,.rain-rules-dialog)[open]:is(*,#wb-boost){animation:wb-sheet .6s var(--m-ease)!important}
+  html #profile-menu[open],html .wallet-control[open]>.wallet-popover{animation-duration:.5s!important}
+  html #profile-menu[open]>*,html .wallet-control[open]>.wallet-popover>*{animation:wb-rise-in .6s var(--m-ease) backwards}
+  html #profile-menu[open]>:nth-child(2),html .wallet-control[open]>.wallet-popover>:nth-child(2){animation-delay:.07s}
+  html #profile-menu[open]>:nth-child(3),html .wallet-control[open]>.wallet-popover>:nth-child(3){animation-delay:.14s}
+  html #profile-menu[open]>:nth-child(n+4),html .wallet-control[open]>.wallet-popover>:nth-child(n+4){animation-delay:.2s}
+  html dialog[open]:not(#chat-dialog):not(.wb-levelup)::backdrop{animation-duration:.6s!important}
+  html .wb-rewards[open]{animation-duration:.7s!important}
+  html .wb-reward{animation-duration:.7s!important;transition:translate .55s var(--m-ease),box-shadow .6s!important}
+  html .wb-reward .wb-ico{transition:scale .6s var(--wb-spring),rotate .6s var(--wb-spring)!important}
+  html #wb-cashier #wb-wallet-pane-deposit .wb-cashier-grid>button{animation-duration:.65s!important;transition:translate .55s var(--m-ease),box-shadow .55s,background-color .45s!important}
+
+  /* ---------- sections arrive as you scroll ---------- */
+  .wb-reveal{opacity:0;translate:0 26px}
+  .wb-reveal.wb-seen{opacity:1;translate:0 0;transition:opacity .9s var(--m-soft),translate 1.1s var(--m-ease)}
+
+  /* ---------- sportsbook ---------- */
+  .wb-sport,.wb-view{transition:background-color .45s var(--m-soft),color .45s,translate .5s var(--m-ease)!important}
+  .wb-odd{position:relative;transition:background-color .5s var(--m-soft),color .45s,translate .5s var(--m-ease),box-shadow .6s!important}
+  .wb-odd[data-move="up"] strong{animation:wb-up 3s var(--m-soft)!important}
+  .wb-odd[data-move="down"] strong{animation:wb-down 3s var(--m-soft)!important}
+  .wb-odd[data-move]::after{content:"";position:absolute;right:6px;top:6px;border:4px solid transparent;animation:wb-tick 3s var(--m-soft) forwards}
+  .wb-odd[data-move="up"]::after{border-bottom-color:#3ddc84;border-top:0}
+  .wb-odd[data-move="down"]::after{border-top-color:#ff6b7a;border-bottom:0}
+  .wb-live-dot{position:relative;animation:wb-breathe 2.4s ease-in-out infinite!important}
+  .wb-live-dot::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 1px #3ddc84;animation:wb-ping 2.4s ease-out infinite}
+  .wb-team b.wb-scored{animation:wb-score 2.2s var(--m-ease)}
+  .wb-match.wb-goal{animation:wb-goal 2.6s var(--m-soft)}
+  .wb-leg.wb-new,.wb-bet.wb-new{animation:wb-rise-in .7s var(--m-ease) backwards}
+  .wb-narrow.wb-sheet-open .wb-slip{animation:wb-sheet .6s var(--m-ease)}
+  .wb-first .wb-league{animation:wb-rise-in .9s var(--m-ease) backwards}
+
+  /* ---------- content pages ---------- */
+  .wb-offer{transition:translate .7s var(--m-ease),box-shadow .8s var(--m-ease)!important;animation:wb-rise-in .9s var(--m-ease) backwards}
+  .wb-offer:nth-child(2){animation-delay:.1s}.wb-offer:nth-child(3){animation-delay:.2s}.wb-offer:nth-child(4){animation-delay:.3s}.wb-offer:nth-child(5){animation-delay:.4s}
+  .wb-offer-art{transition:scale 1.4s var(--m-ease),opacity .8s}
+  .wb-tickets li{animation:wb-rise-in .6s var(--m-ease) calc(var(--i,0) * 28ms) backwards}
+  .wb-giveaway{background-size:160% 160%!important;animation:wb-pan 18s ease-in-out infinite alternate}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  html :is(.app-shell[data-page] .stage,.library-dialog) .game>a:is(:hover,:focus-visible) .cover img:is(*,#wb-boost){scale:1.07}
+  html :is(.app-shell[data-page] .stage,.library-dialog) .game>a:is(:hover,:focus-visible) .cover::after{translate:85% 0;opacity:1;transition:translate 1.3s var(--m-soft),opacity .3s}
+  html :is(.app-shell[data-page] .stage,.library-dialog) .game>a:is(:hover,:focus-visible) .cover .game-open:is(*,#wb-boost){translate:0 0;scale:1}
+  html .app-shell .wb-promo-card:hover .feature-art img{scale:1.05}
+  html .app-shell .wb-promo-card:hover .wb-promo-cta svg{translate:3px -3px}
+  html .app-shell .side-links :is(.rail-group>a,.rail-group>button,.wb-mode-items>a):hover>svg{translate:2px 0}
+  .wb-offer:hover .wb-offer-art{scale:1.07;opacity:.75}
+  .wb-offer:hover{box-shadow:0 22px 34px -20px #000d}
+}
+
+@keyframes wb-breathe{50%{opacity:.45}}
+@keyframes wb-drift-art{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.09) translate(-1.6%,-1.2%)}}
+@keyframes wb-tick{0%{opacity:0;translate:0 4px}20%,70%{opacity:1;translate:0 0}100%{opacity:0}}
+@keyframes wb-score{0%{scale:1}18%{scale:1.7;color:#3ddc84}55%{color:#3ddc84}100%{scale:1}}
+@keyframes wb-goal{18%,55%{background-color:#3ddc8418}}
+@keyframes wb-pan{from{background-position:100% 0}to{background-position:60% 30%}}

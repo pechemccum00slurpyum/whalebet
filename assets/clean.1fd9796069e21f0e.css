@@ -1,0 +1,107 @@
+/* v89 clean: flat surfaces instead of borders, fewer labels, cards that lift. Loaded last. */
+:root{--line:rgb(157 175 208 / 6%);--line-strong:rgb(157 175 208 / 18%);--fill:var(--page-surface);--lift:-6px}
+
+/* ---------- borders off: surfaces carry the shape ---------- */
+html .app-shell[data-page] .header :is(.icon-button:not(.account-link),.mode-nav,.wallet-assembly,#wb-boost):is(*,#wb-boost){border-color:transparent!important}
+html .app-shell[data-page] .header :is(.icon-button:not(.account-link),#wb-boost):is(*,#wb-boost){background-color:transparent!important;border:0!important}
+html .app-shell[data-page] .header .wb-dock-button[aria-expanded="true"]:is(*,#wb-boost){background-color:var(--hover)!important}
+html .app-shell[data-page] .stage :is(.search-field,.tool-select,.small-action,.shelf-arrows,.category-scroll-controls,#wb-boost):is(*,#wb-boost){border-color:transparent!important;box-shadow:none!important}
+html .app-shell[data-page] .stage :is(.preview-panel,.bet-activity,.wb-faq-intro,.wb-faq-questions,.info-links,.preview-hero,.koth-table-wrap,#wb-boost):is(*,#wb-boost){border-color:transparent!important;box-shadow:none!important}
+html :is(#search-dialog,#game-filters-dialog,#game-categories-dialog,#wb-cashier,#notification-dialog,#profile-menu,#support-panel,#wb-boost):is(*,#wb-boost){border-color:var(--line)!important}
+html .app-shell :is(.header,.sidebar):is(*,#wb-boost){border-color:var(--line)!important}
+html .side-links .rail-group:is(*,#wb-boost){border-color:var(--line)!important}
+html .wb-appearance:is(*,#wb-boost){border-color:var(--line)}
+html .wb-appearance button:is(*,#wb-boost){min-height:44px;border-color:transparent}
+html .wb-appearance button[aria-pressed="true"]:is(*,#wb-boost){border-color:transparent;background:var(--active)}
+
+/* ---------- quieter section headings ---------- */
+html .app-shell[data-page] .stage .section-head h2:is(*,#wb-boost){font-size:16px!important;line-height:24px!important;text-transform:none!important;letter-spacing:0!important;font-weight:700!important}
+html .app-shell[data-page] .stage .section-head h2 svg{width:16px;height:16px}
+html .app-shell[data-page] .stage .shelf-actions :is(.small-action,.shelf-arrows,.shelf-arrows button,#wb-boost):is(*,#wb-boost){height:32px!important;min-height:32px!important;border-radius:8px!important;font-size:12px}
+html .app-shell[data-page] .stage .shelf-actions .shelf-arrows button:is(*,#wb-boost){width:32px!important;min-width:32px!important}
+.wb-sample-note{background:transparent;padding-inline:0;opacity:.45;font-weight:600}
+
+/* ---------- category chips: one slim row ---------- */
+html .app-shell[data-page] .category-tiles .category-card:is(*,#wb-boost){box-sizing:border-box;display:inline-flex!important;flex:0 0 auto!important;flex-direction:row!important;align-items:center;justify-content:center;gap:8px!important;width:auto!important;min-width:0!important;height:40px!important;min-height:40px!important;padding:0 14px!important;border:0!important;border-radius:10px!important;white-space:nowrap;box-shadow:none!important}
+html .app-shell[data-page] .category-tiles .category-card>:is(.category-plate,#wb-boost){display:grid;place-items:center;width:16px!important;height:16px!important;min-width:0;margin:0!important;padding:0!important;background:none!important;box-shadow:none!important;border:0!important}
+html .app-shell[data-page] .category-tiles .category-card svg:is(*,#wb-boost){width:16px!important;height:16px!important}
+html .app-shell[data-page] .category-tiles .category-card[aria-pressed="true"]:is(*,#wb-boost){background:var(--active)!important}
+html .app-shell[data-page] .category-rail :is(.category-scroll-controls,.category-arrow,#wb-boost):is(*,#wb-boost){height:40px!important;min-height:40px!important}
+html .app-shell[data-page] .category-tiles:is(*,#wb-boost){overflow-x:auto;scrollbar-width:none;gap:8px!important}
+
+/* ---------- game cards: artwork first; the card lifts on hover ---------- */
+html :is(.app-shell[data-page] .stage,.library-dialog) .game>a:is(*,#wb-boost,#wb-boost):not(#wb-none){padding:6px!important;border:0!important;background:transparent!important;border-radius:12px!important;transition:translate .18s var(--wb-ease),background-color .18s,box-shadow .18s!important}
+html :is(.app-shell[data-page] .stage,.library-dialog) .game>a>.cover:is(*,#wb-boost){border-radius:10px!important}
+html :is(.app-shell[data-page] .stage,.library-dialog) .game :is(.game-name,.game-provider,#wb-boost):is(*,#wb-boost){position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap}
+html :is(.app-shell[data-page] .stage,.library-dialog) .game>a:is(*,#wb-boost){position:relative}
+html :is(.app-shell[data-page] .stage,.library-dialog) .game .wb-playing:is(*,#wb-boost){margin-top:6px!important;padding-bottom:0!important;opacity:.65}
+html .app-shell[data-page] .stage .shelf-grid:is(*,#wb-boost){gap:4px!important;margin:-10px -6px -8px!important;padding:10px 6px 14px!important;scroll-padding-inline:6px}
+html .app-shell[data-page] .stage .section-head+* .shelf-grid{margin-top:-10px}
+html .library-dialog ul:has(>li.game):is(*,#wb-boost){gap:4px!important}
+@media (hover:hover) and (pointer:fine){
+  html :is(.app-shell[data-page] .stage,.library-dialog) .game>a:is(*,#wb-boost,#wb-boost):not(#wb-none):is(:hover,:focus-visible){translate:0 var(--lift)!important;background:var(--fill)!important;box-shadow:0 16px 24px -14px #000e!important}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  html .app-shell .wb-promo-card:hover{translate:0 -3px!important}
+  html .app-shell[data-page] .stage :is(.provider-face,#wb-boost){transition:translate .18s var(--wb-ease),background-color .18s}
+  html .app-shell[data-page] .stage .provider:hover :is(.provider-face,#wb-boost){translate:0 var(--lift)}
+}
+@media (prefers-reduced-motion:reduce){html .game>a{translate:none!important}}
+
+/* ---------- main banners: one short row, swipe on smaller screens ---------- */
+html .app-shell[data-page] .wb-promo-deck:is(*,#wb-boost,#wb-boost){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:176px!important;grid-auto-rows:176px!important;height:auto!important;min-height:0!important;gap:12px!important}
+html .app-shell[data-page] .wb-promo-deck>.wb-promo-card:is(*,#wb-boost,#wb-boost){grid-area:auto!important;height:176px!important;min-height:0!important;border-radius:12px!important}
+html .app-shell[data-page] .wb-promo-card h2:is(*,#wb-boost,#wb-boost){font-size:20px!important;line-height:24px!important;margin:0!important}
+html .app-shell[data-page] .wb-promo-card p:is(*,#wb-boost,#wb-boost){font-size:12px!important;line-height:16px!important;margin:4px 0 0!important}
+html .app-shell[data-page] .wb-promo-card .wb-promo-cta:is(*,#wb-boost,#wb-boost){height:32px!important;min-height:32px!important;margin-top:12px!important;padding:0 12px!important;font-size:12px!important;border-radius:8px!important}
+html .app-shell[data-page] .wb-promo-card .wb-promo-copy:is(*,#wb-boost){inset:auto 16px 16px 16px!important;padding:0!important;max-width:70%}
+html .app-shell[data-page] .wb-promo-card .feature-art img:is(*,#wb-boost){width:100%!important;height:100%!important;object-fit:cover!important;object-position:right center!important}
+@media (max-width:1050px),(min-width:1280px) and (max-width:1439px){
+  html .app-shell[data-page] .wb-promo-deck:is(*,#wb-boost,#wb-boost){display:flex!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+  html .app-shell[data-page] .wb-promo-deck>.wb-promo-card:is(*,#wb-boost,#wb-boost){flex:0 0 min(340px,82%)!important;width:auto!important;scroll-snap-align:start}
+}
+@media (max-width:600px){
+  html .app-shell[data-page] .wb-promo-deck:is(*,#wb-boost,#wb-boost){grid-auto-rows:auto!important}
+  html .app-shell[data-page] .wb-promo-deck>.wb-promo-card:is(*,#wb-boost,#wb-boost){flex-basis:86%!important;height:148px!important}
+}
+
+/* ---------- chat: plain messages, nothing scrolls sideways ---------- */
+html #chat-dialog:is(*,#wb-boost) :is(.chat-panel,.sim-chat-feed){overflow-x:hidden!important}
+html #chat-dialog .royal-chat .sim-chat-feed:is(*,#wb-boost){gap:2px!important;padding:8px!important}
+html #chat-dialog .royal-chat .sim-chat-feed>li:is(*,#wb-boost){min-width:0;padding:8px!important;border:0!important;border-radius:8px!important;background:transparent!important;box-shadow:none!important}
+@media (hover:hover) and (pointer:fine){html #chat-dialog .royal-chat .sim-chat-feed>li:is(*,#wb-boost):hover{background:var(--hover)!important}}
+html #chat-dialog .chat-message-content{min-width:0;overflow-wrap:anywhere;font-weight:500}
+@media (hover:hover) and (pointer:fine){
+  html #chat-dialog .royal-chat .sim-chat-feed>li>.message-actions:is(*,#wb-boost,#wb-boost){grid-area:auto!important;inset:-24px 8px auto auto!important;width:max-content!important;height:auto!important;display:flex!important;gap:2px!important;padding:4px!important;border:0!important;border-radius:10px!important;background:var(--page-top,#2a2c35)!important;box-shadow:0 8px 18px -10px #000!important}
+  html #chat-dialog .sim-chat-feed>li>.message-actions button:is(*,#wb-boost){width:28px!important;height:28px!important;padding:0!important;display:grid;place-items:center;border-radius:6px!important}
+  html #chat-dialog .sim-chat-feed>li:first-child>.message-actions:is(*,#wb-boost,#wb-boost){top:0!important}
+}
+/* emoji reactions */
+html #chat-dialog .reaction-picker:is(*,#wb-boost){box-sizing:border-box;grid-column:2/-1;justify-self:start;display:flex!important;gap:4px!important;width:max-content!important;max-width:100%;height:auto!important;margin:8px 0 0!important;padding:4px!important;border-radius:999px;background:var(--page-top,#2a2c35)}
+html #chat-dialog .reaction-picker button:is(*,#wb-boost){display:grid;place-items:center;width:32px!important;height:32px!important;min-height:0!important;padding:0!important;border:0!important;border-radius:50%!important;font-size:16px!important;line-height:1!important;background:transparent}
+html #chat-dialog .reaction-picker button:is(*,#wb-boost):hover{background:var(--hover)!important}
+html #chat-dialog :is(.message-reactions,.chat-reactions,.reaction-list,#wb-boost){display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;grid-column:2/-1}
+html #chat-dialog :is(.message-reactions,.chat-reactions,.reaction-list) button:is(*,#wb-boost){display:inline-flex;align-items:center;gap:4px;height:24px!important;min-height:0!important;padding:0 8px!important;border:0!important;border-radius:999px!important;font-size:12px!important;line-height:1}
+html #chat-dialog #chat-emoji-panel:is(*,#wb-boost):not([hidden]){gap:4px!important;padding:6px!important;border:0!important;border-radius:12px!important;background:var(--page-top,#2a2c35)!important}
+html #chat-dialog #chat-emoji-panel button:is(*,#wb-boost){flex:1;display:grid;place-items:center;height:36px;padding:0!important;border:0!important;border-radius:8px!important;background:transparent!important;font-size:18px;line-height:1}
+html #chat-dialog #chat-emoji-panel button:is(*,#wb-boost):hover{background:var(--hover)!important}
+/* rain pool and composer */
+html #chat-dialog .royal-chat .chat-rain-disclosure>summary:is(*,#wb-boost){background:transparent!important;padding-inline:4px!important;font-size:12px;opacity:.8}
+html #chat-dialog .royal-chat .rain-pool:is(*,#wb-boost){margin-top:0!important;border:0!important;background:var(--fill)!important}
+html #chat-dialog .royal-composer-row:is(*,#wb-boost){border:0!important;background:var(--fill)!important}
+html #chat-dialog :is(.rain-join,.rain-fund-button,#wb-boost):is(*,#wb-boost){border:0!important}
+html #chat-dialog .royal-chat :is(.chat-head,.royal-chat-foot,#wb-boost):is(*,#wb-boost){border-color:var(--line)!important}
+
+/* the open-game icon only on hover */
+html :is(.app-shell[data-page] .stage,.library-dialog) .game .game-open:is(*,#wb-boost){opacity:0!important}
+@media (hover:hover) and (pointer:fine){html :is(.app-shell[data-page] .stage,.library-dialog) .game>a:is(:hover,:focus-visible) .game-open:is(*,#wb-boost){opacity:1!important}}
+
+/* banner dots sit close to the deck */
+html .app-shell[data-page] .stage .wb-dots{margin:-18px 0 -18px!important}
+
+/* v90: layering. The chat header and its menus sit above the Rain Pool and messages */
+html #chat-dialog .royal-chat>:is(.royal-chat-head,.chat-head,.royal-chat-header,header,.chat-header):is(*,#wb-boost){position:relative!important;z-index:30!important}
+html #chat-dialog .royal-chat .rain-pool:is(*,#wb-boost){z-index:1!important}
+/* player-facing chat has no staff tools */
+html .staff-demo-trigger:is(*,#wb-boost){display:none!important}
+.wb-sample-note{display:none!important}

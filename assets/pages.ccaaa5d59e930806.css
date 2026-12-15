@@ -1,0 +1,252 @@
+/* v90 inner pages: one header, one width, one card */
+html .app-shell .stage>main.wb-replaced>:not(.wb-page){display:none!important}
+html .app-shell .stage>main:is(.wb-replaced,.wb-replaced-vip,.wb-replaced-book)>.back,
+html .app-shell:is([data-page="casino"],[data-page="slots"],[data-page="live"],[data-page="fast"],[data-page="providers"],[data-page="favourites"],[data-page="koth"]) .stage>main :is(.page-heading>.back,.page-heading .back,.back){display:none!important}
+.wb-page{display:flex;flex-direction:column;gap:16px;min-width:0;width:100%;max-width:1120px;margin-inline:auto}
+.wb-page :is(h1,h2,h3,p){margin:0}
+.wb-page :is(ul,ol){margin:0;padding:0;list-style:none}
+.wb-ph{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;min-height:40px}
+.wb-ph h1{font-size:26px!important;line-height:32px!important;font-weight:800;letter-spacing:-.01em}
+.wb-ph p{margin-top:4px;font-size:13px;line-height:18px;opacity:.65;max-width:620px}
+.wb-card{padding:20px;border-radius:16px;background:var(--page-surface);min-width:0}
+.wb-card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;min-height:32px}
+.wb-page h2,.wb-modal h2{font-size:16px;line-height:22px;font-weight:700}
+.wb-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 18px;border:0;border-radius:10px;background:#a4d4fc;color:#0b1d30!important;font:inherit;font-weight:800;font-size:13px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.wb-btn:hover{filter:brightness(1.07)}
+.wb-btn:disabled{opacity:.5;cursor:default;filter:none}
+.wb-btn-quiet{background:var(--hover);color:inherit!important}
+.wb-more{padding:4px 0;border:0;background:none;color:var(--ui-accent,#50b0ff);font:inherit;font-size:12px;font-weight:700;text-decoration:none;cursor:pointer}
+.wb-terms{font-size:12px;line-height:18px;opacity:.55}
+.wb-terms a{color:inherit}
+.wb-steps{display:flex;flex-direction:column;gap:10px;counter-reset:s;font-size:13px;line-height:18px;margin:0;padding:0;list-style:none}
+.wb-steps li{counter-increment:s;display:flex;gap:10px;align-items:flex-start}
+.wb-steps li::before{content:counter(s);flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--active);color:var(--ui-accent,#50b0ff);font-size:11px;font-weight:800}
+
+/* ---------- promotions ---------- */
+.wb-promos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.wb-promo{display:flex;flex-direction:column;min-width:0;border-radius:16px;overflow:hidden;background:var(--page-surface)}
+.wb-promo-big{grid-column:span 2}
+.wb-promo-art{position:relative;height:150px;overflow:hidden;background:linear-gradient(135deg,#14304f,#0b1830)}
+.wb-promo-art>img:only-child{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}
+.wb-art-first{display:flex;align-items:center;justify-content:center;gap:14px;background:radial-gradient(80% 120% at 50% 100%,#1d5c8a,#0b1830)}
+.wb-art-first img{width:44px;height:44px;translate:0 calc((var(--i) - 2) * (var(--i) - 2) * 6px - 8px)}
+.wb-art-free{display:flex;align-items:center;justify-content:center;background:radial-gradient(80% 120% at 50% 100%,#4b3f8f,#0b1830)}
+.wb-stub{display:grid;place-items:center;width:86px;height:54px;margin:0 -10px;border-radius:10px;background:linear-gradient(135deg,#bfe0ff,#7ab8f5);rotate:calc((var(--i) - 1) * 12deg);translate:0 calc((var(--i) - 1) * (var(--i) - 1) * 8px);box-shadow:0 10px 20px -8px #000b;-webkit-mask:radial-gradient(circle 7px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 7px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 7px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 7px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+.wb-stub img{width:30px;height:24px;filter:brightness(.35)}
+.wb-art-vip{display:grid;place-items:center;background:radial-gradient(80% 120% at 50% 0,#5a4a1c,#0b1830)}
+.wb-art-vip .wb-art{width:220px;height:132px}
+.wb-promo-text{display:flex;flex-direction:column;flex:1;gap:6px;padding:16px}
+.wb-promo-text h2{font-size:18px!important;line-height:24px!important}
+.wb-promo-text p{font-size:13px;line-height:18px;opacity:.65}
+.wb-promo-actions{display:flex;gap:8px;margin-top:auto;padding-top:10px}
+
+.wb-modal{box-sizing:border-box;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:20px;border:1px solid var(--line);border-radius:20px;background:var(--page-surface,#1b1e29);color:var(--page-text,#e8ecf5);overflow:auto}
+.wb-modal::backdrop{background:#05080fbf;backdrop-filter:blur(4px)}
+.wb-modal :is(h2,p){margin:0}
+.wb-modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.wb-modal-x{width:32px;height:32px;border:0;border-radius:8px;background:var(--hover);color:inherit;font-size:20px;line-height:1;cursor:pointer}
+.wb-modal-body{display:flex;flex-direction:column;gap:14px;font-size:13px}
+.wb-modal-body .wb-promo-art{border-radius:12px;height:130px;flex:none}
+.wb-modal-body .wb-terms a{color:inherit}
+.wb-modal-actions{display:flex;margin-top:16px}
+.wb-modal-actions .wb-btn{flex:1}
+
+/* ---------- free money ---------- */
+.wb-giveaway{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:20px;padding:28px;border-radius:16px;overflow:hidden;color:#fff;background:radial-gradient(90% 140% at 100% 0,#37408f,transparent 62%),linear-gradient(135deg,#102a4a,#0a1528)}
+.wb-giveaway>div:first-child{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.wb-giveaway p{font-size:14px;opacity:.82}
+.wb-prizes{display:flex;flex-direction:column;font-size:34px;line-height:40px;font-weight:800;letter-spacing:-.01em}
+.wb-giveaway .wb-promo-art{background:none}
+.wb-giveaway .wb-stub{width:120px;height:76px}
+.wb-giveaway .wb-stub img{width:44px;height:36px}
+.wb-count{font-variant-numeric:tabular-nums}
+.wb-tickets{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:8px}
+.wb-tickets li{display:grid;place-items:center;height:40px;border-radius:8px;background:var(--hover);font-size:12px;font-weight:700;opacity:.55}
+.wb-tickets li.wb-owned{opacity:1;background:#a4d4fc;color:#0b1d30}
+
+/* ---------- providers ---------- */
+.wb-providers{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.wb-provider{display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px 16px 16px;border-radius:16px;background:var(--page-surface);color:inherit;text-decoration:none}
+.wb-stack{display:flex;justify-content:center;height:96px}
+.wb-stack img{width:70px;height:96px;object-fit:cover;border-radius:10px;margin:0 -12px;box-shadow:0 10px 18px -10px #000d;transition:translate .6s var(--m-ease),rotate .6s var(--m-ease)}
+.wb-stack img:nth-child(1){rotate:-9deg;translate:0 6px}.wb-stack img:nth-child(3){rotate:9deg;translate:0 6px}.wb-stack img:nth-child(2){z-index:1}
+.wb-logo{display:grid;place-items:center;height:28px;width:100%}
+.wb-logo img{max-width:130px;max-height:26px;object-fit:contain}
+.wb-provider small{font-size:12px;opacity:.55}
+
+/* ---------- help and policies ---------- */
+.wb-help{display:grid;grid-template-columns:220px minmax(0,1fr);align-items:start;gap:16px}
+.wb-help-nav{display:flex;flex-direction:column;gap:2px;padding:8px;border-radius:16px;background:var(--page-surface)}
+.wb-help-nav a{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:10px;color:inherit;font-size:13px;font-weight:600;text-decoration:none}
+.wb-help-nav a[aria-current]{background:var(--active);color:var(--ui-accent,#50b0ff)}
+.wb-help-nav a:not([aria-current]):hover{background:var(--hover)}
+.wb-help-body{display:flex;flex-direction:column;gap:12px;min-width:0}
+.wb-qa details{border-top:1px solid var(--line)}
+.wb-qa summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;cursor:pointer;list-style:none;font-size:14px;font-weight:700}
+.wb-qa summary::-webkit-details-marker{display:none}
+.wb-qa summary::after{content:"";width:8px;height:8px;border-right:2px solid;border-bottom:2px solid;rotate:45deg;opacity:.6;transition:rotate .5s var(--m-ease)}
+.wb-qa details[open] summary::after{rotate:225deg}
+.wb-qa details p{padding:0 0 16px;font-size:13px;line-height:20px;opacity:.72}
+.wb-contact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.wb-tile{display:flex;flex-direction:column;gap:4px;color:inherit;text-decoration:none;transition:translate .6s var(--m-ease),background-color .45s}
+.wb-tile small{font-size:12px;opacity:.6;overflow:hidden;text-overflow:ellipsis}
+.wb-coins{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.wb-coins li{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:10px;background:var(--hover);font-size:13px;font-weight:600}
+.wb-coins img{width:22px;height:22px}
+
+/* ---------- account ---------- */
+.wb-tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.wb-tabs button{flex:none;height:36px;padding:0 14px;border:0;border-radius:10px;background:transparent;color:inherit;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.wb-tabs button[aria-selected="true"]{background:var(--active);color:var(--ui-accent,#50b0ff)}
+.wb-tab-body{display:flex;flex-direction:column;gap:12px}
+.wb-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wb-who,.wb-balance{display:flex;align-items:center;gap:14px}
+.wb-who>div,.wb-balance>div{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.wb-who strong{font-size:18px}
+.wb-who small,.wb-balance small{font-size:12px;opacity:.6}
+.wb-balance strong{font-size:26px;line-height:32px;font-variant-numeric:tabular-nums}
+.wb-avatar{width:52px;height:52px;border-radius:50%;object-fit:cover}
+.wb-table{width:100%;border-collapse:collapse;font-size:13px}
+.wb-table td{padding:10px 0;border-top:1px solid var(--line);vertical-align:middle}
+.wb-table td:first-child{width:100%}
+.wb-table td strong{display:block}
+.wb-table td small{display:block;font-size:12px;opacity:.55}
+.wb-table .wb-when{padding-inline:12px;opacity:.55;white-space:nowrap}
+.wb-table .wb-plus,.wb-table .wb-minus{text-align:right;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wb-table .wb-plus{color:#3ddc84}
+.wb-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.wb-stats .wb-card{display:flex;flex-direction:column;gap:4px}
+.wb-stats small{font-size:12px;opacity:.6}
+.wb-stats strong{font-size:20px;line-height:26px}
+.wb-bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;height:200px}
+.wb-bars li{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;min-width:0;font-size:11px}
+.wb-bars b{opacity:0;transition:opacity .4s;font-variant-numeric:tabular-nums}
+.wb-bars li:hover b{opacity:1}
+.wb-bars i{width:100%;max-width:44px;height:calc(var(--h) * 140px);border-radius:8px 8px 4px 4px;background:linear-gradient(#a4d4fc,#2a78a8)}
+.wb-bars span{opacity:.55}
+.wb-switch{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:48px;border-top:1px solid var(--line);font-size:13px;cursor:pointer}
+.wb-switch input{appearance:none;flex:none;position:relative;width:40px;height:22px;margin:0;border-radius:11px;background:var(--hover);cursor:pointer;transition:background-color .45s}
+.wb-switch input::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:translate .45s var(--m-ease)}
+.wb-switch input:checked{background:var(--ui-accent,#50b0ff)}
+.wb-switch input:checked::after{translate:18px 0}
+.wb-device{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;border-top:1px solid var(--line)}
+.wb-device span{display:flex;flex-direction:column}
+.wb-device strong{font-size:13px}.wb-device small{font-size:12px;opacity:.55}
+.wb-empty-card{display:flex;flex-direction:column;align-items:center;gap:14px;padding:48px 20px;text-align:center}
+
+/* ---------- game screen ---------- */
+.wb-stage-card{position:relative;isolation:isolate;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:#0a0f1c;color:#fff}
+.wb-stage-bg{position:absolute;inset:-12%;z-index:-1;width:124%;height:124%;object-fit:cover;filter:blur(38px) brightness(.45) saturate(1.3)}
+.wb-stage-front{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:min(56vh,480px);padding:28px 16px;text-align:center}
+.wb-stage-cover{width:150px;aspect-ratio:330/396;object-fit:cover;border-radius:14px;box-shadow:0 24px 40px -16px #000}
+.wb-stage-front h1{font-size:26px;line-height:32px}
+.wb-stage-front p{font-size:13px;opacity:.7}
+.wb-play{height:48px;min-width:180px;margin-top:6px;font-size:14px}
+.wb-stage-bar{display:flex;justify-content:flex-end;gap:8px;padding:10px;background:#0006}
+.wb-stage-bar .wb-btn-quiet{background:#ffffff1c;height:36px;color:#fff!important}
+html .app-shell .stage ul.wb-more-games{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+@media (max-width:700px){html .app-shell .stage ul.wb-more-games{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* ---------- casino pages: fewer controls, same title style ---------- */
+html .app-shell:is([data-page="casino"],[data-page="slots"],[data-page="live"],[data-page="fast"],[data-page="providers"],[data-page="favourites"]) .stage :is(.page-heading h1,.page-heading h1:is(*,#wb-boost)){font-size:26px!important;line-height:32px!important;font-weight:800}
+html .app-shell:is([data-page="casino"],[data-page="slots"],[data-page="live"],[data-page="fast"]) .stage .page-heading svg{display:none}
+html .app-shell .stage [data-wb-extra]{display:none!important}
+html .app-shell[data-page="providers"] .stage>main>:is(.page-heading,.catalog){display:none!important}
+html .app-shell:is([data-page="slots"],[data-page="live"],[data-page="fast"]) .stage .provider-slider{display:none!important}
+html .app-shell[data-page="favourites"] .stage .results .game-open{opacity:0}
+
+/* ---------- weekly leaderboard: same header and cards ---------- */
+html .app-shell[data-page="koth"] .stage>main{width:100%;max-width:1120px;margin-inline:auto}
+html .app-shell[data-page="koth"] .koth-hero:is(*,#wb-boost){min-height:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+html .app-shell[data-page="koth"] .koth-hero :is(img,picture,svg.koth-mountain,[class*="mountain"],[class*="art"]),html .app-shell[data-page="koth"] .koth-hero::before,html .app-shell[data-page="koth"] .koth-hero::after{display:none!important}
+html .app-shell[data-page="koth"] .koth-hero h1:is(*,#wb-boost){font-size:26px!important;line-height:32px!important;margin:0!important}
+
+@media (max-width:1100px){.wb-tickets{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media (max-width:900px){
+  .wb-promos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wb-help{grid-template-columns:minmax(0,1fr)}
+  .wb-help-nav{flex-direction:row;overflow-x:auto;scrollbar-width:none}
+  .wb-help-nav a{flex:none;white-space:nowrap}
+  .wb-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  .wb-promos,.wb-two,.wb-contact,.wb-giveaway{grid-template-columns:minmax(0,1fr)}
+  .wb-promo-big{grid-column:auto}
+  .wb-giveaway{padding:20px}
+  .wb-giveaway .wb-promo-art{display:none}
+  .wb-prizes{font-size:26px;line-height:32px}
+  .wb-tickets{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .wb-card{padding:16px}
+  .wb-providers{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wb-bars{gap:6px}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .wb-promo{transition:translate .7s var(--m-ease),box-shadow .8s var(--m-ease)}
+  .wb-promo:hover{translate:0 -5px;box-shadow:0 24px 36px -22px #000e}
+  .wb-promo-art img,.wb-stub,.wb-art-vip .wb-art{transition:scale 1.3s var(--m-ease),translate 1s var(--m-ease),rotate 1s var(--m-ease)}
+  .wb-promo:hover .wb-promo-art>img:only-child,.wb-promo:hover .wb-art-vip .wb-art{scale:1.07}
+  .wb-promo:hover .wb-art-first img{translate:0 calc((var(--i) - 2) * (var(--i) - 2) * 2px - 14px)}
+  .wb-promo:hover .wb-stub{rotate:calc((var(--i) - 1) * 20deg)}
+  .wb-provider{transition:translate .6s var(--m-ease),background-color .45s}
+  .wb-provider:hover,.wb-tile:hover{translate:0 -5px}
+  .wb-provider:hover .wb-stack img:nth-child(1){rotate:-15deg;translate:-8px 4px}
+  .wb-provider:hover .wb-stack img:nth-child(3){rotate:15deg;translate:8px 4px}
+  .wb-provider:hover .wb-stack img:nth-child(2){translate:0 -6px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .wb-promo,.wb-providers li,.wb-more-games li{animation:wb-rise-in .9s var(--m-ease) calc(var(--i) * 80ms) backwards}
+  .wb-art-first img{animation:wb-float 7s ease-in-out calc(var(--i) * -1.3s) infinite}
+  .wb-art-vip .wb-art,.wb-stage-cover{animation:wb-float 8s ease-in-out infinite}
+  .wb-giveaway .wb-stub{animation:wb-float 7s ease-in-out calc(var(--i) * -2s) infinite}
+  .wb-modal[open]{animation:wb-sheet .6s var(--m-ease)}
+  .wb-modal::backdrop{animation:wb-fade-in .6s}
+  .wb-tickets li.wb-just{animation:wb-stamp 1.4s var(--m-ease)}
+  .wb-enter>*{animation:wb-rise-in .8s var(--m-ease) backwards}
+  .wb-enter>:nth-child(2){animation-delay:.1s}.wb-enter>:nth-child(3){animation-delay:.2s}
+  .wb-enter .wb-table tr{animation:wb-rise-in .7s var(--m-ease) calc(var(--i) * 70ms) backwards}
+  .wb-enter .wb-bars i{animation:wb-grow-y 1.4s var(--m-ease) calc(var(--i) * 90ms + .2s) backwards}
+  .wb-stage-bg{animation:wb-drift-art 20s ease-in-out infinite alternate}
+}
+@keyframes wb-stamp{0%{scale:2;opacity:0;rotate:-14deg}55%{scale:.92;opacity:1}100%{scale:1;rotate:0deg}}
+@keyframes wb-grow-y{from{height:0}}
+
+html .wb-logo img[src*="pragmatic"]{max-width:none;max-height:none;width:min(100%,150px);height:56px;object-fit:cover;margin:-14px 0}
+html .wb-logo img[src*="pg-soft"]{max-height:40px;margin:-7px 0}
+/* leaderboard: plain header, two figures, no scenery */
+html .app-shell[data-page="koth"] .koth-hero :is(.koth-peaks,.koth-tag){display:none!important}
+html .app-shell[data-page="koth"] .koth-hero-copy:is(*,#wb-boost){display:flex!important;flex-wrap:wrap;align-items:flex-end;column-gap:16px;row-gap:4px;max-width:none!important;width:100%;padding:0!important}
+html .app-shell[data-page="koth"] .koth-hero-copy>h1{flex-basis:100%}
+html .app-shell[data-page="koth"] .koth-hero-copy>p{margin:0!important;font-size:13px;opacity:.65}
+html .app-shell[data-page="koth"] .koth-hero-stats:is(*,#wb-boost){margin:0 0 0 auto!important}
+html .app-shell[data-page="koth"] .koth-hero-stats>div:is(*,#wb-boost){border:0!important;background:var(--page-surface)!important}
+html .app-shell[data-page="koth"] .koth-rules summary svg{display:none}
+html .app-shell[data-page="koth"] .koth-rules:is(*,#wb-boost){border:0!important;background:var(--page-surface)!important;border-radius:16px!important;padding:6px 20px!important}
+
+/* the player guide stays on the main lobby only */
+html .app-shell:not([data-page="home"]) .wb-faq{display:none!important}
+html .app-shell[data-page="koth"] .koth-hero-copy:is(*,#wb-boost){align-items:center}
+
+/* v92 bonus states */
+.wb-count{display:inline-grid;place-items:center;min-width:18px;height:18px;margin-left:8px;padding:0 5px;border-radius:9px;font-size:11px;background:#ffffff14}
+.wb-meter{height:8px;margin-top:8px;border-radius:6px;background:#ffffff14;overflow:hidden}
+.wb-meter i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#2f86d6,#a4d4fc)}
+.wb-meter-ends{display:flex;justify-content:space-between;gap:12px;font-size:12px!important}
+.wb-cashback{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.wb-cashback small{display:block;font-size:12px;opacity:.65}
+.wb-cashback strong{display:block;font-size:32px;line-height:40px;font-variant-numeric:tabular-nums}
+.wb-cashback p{margin:0;font-size:13px;opacity:.65}
+ul.wb-rows{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.wb-rows li{display:flex;align-items:center;gap:14px;min-height:56px;padding:8px 14px;border-radius:12px;background:var(--row,#ffffff08)}
+.wb-rows li>span{display:flex;flex-direction:column;flex:1;min-width:0}
+.wb-rows li strong{font-size:13px}.wb-rows li small{font-size:12px;opacity:.6}
+.wb-rows li>b{font-size:13px;font-variant-numeric:tabular-nums}
+.wb-chip-state{flex:none;padding:3px 10px;border-radius:8px;font-style:normal;font-size:11px;font-weight:800;background:#ffffff12;color:#c2cbe0}
+.wb-chip-state[data-status="paid"]{background:#2fbf7a24;color:#6fe3ac}
+.wb-chip-state[data-status="unclaimed"]{background:#f4bd3c22;color:#f6cd6a}
+.wb-empty-state{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding-block:36px!important}
+.wb-empty-state p{margin:0;font-size:14px;opacity:.75}
+.wb-reward-value{font-size:12px;font-weight:800;color:#6fe3ac}
+/* status tag sits on the artwork */
+html .app-shell .wb-promo:is(*,#wb-boost){position:relative}
+html .app-shell .wb-promo>.wb-state-tag:is(*,#wb-boost){position:absolute;top:12px;left:12px;z-index:2;padding:4px 10px;background:#06101fd9;backdrop-filter:blur(6px)}
+.wb-state-tag[data-status="active"]{color:#6fe3ac}.wb-state-tag[data-status="available"]{color:#a4d4fc}

@@ -1,0 +1,118 @@
+# WhaleBet lobby v97
+
+## New in v97
+- **Wallet reworked.** Left rail with three tabs: Deposit, Withdraw and Vault. Buy and Redeem are gone. Phone: the tabs sit above the content as a three-part selector.
+- **One scrollable crypto list**, no popups or nested panels. Search at the top, then Popular, More popular and All cryptos with sticky section headers. A chosen crypto collapses to a single row with Change; the network and address steps open below it one at a time. Withdraw and Vault also have a Hide zero balances switch.
+- **Vault.** Move money between the wallet and a separate vault balance, per crypto, instantly and free. Vault money cannot be bet or withdrawn until it is moved back. The header balance follows the vault. Quick 25/50/75% and Max chips and the last transfers are shown. Stored in `wb.vault.v1` (`vault.js`).
+- Cash flow, QR codes, copy and the fiat display currency are unchanged.
+
+## Earlier: v96
+- **Fiat display currency.** Header balance → Wallet settings has a new **Fiat currency** dropdown: USD, EUR, GBP, CAD, AUD, BRL, TRY, INR, NGN. The header balance, the balance list, the wallet dialog (balance card, coin rows, Cash withdraw limit) and the Cash currency default all follow it. Stored in `wb.wallet.fiat`. The rates are fixed placeholders in `assets/fiat.*.js`; a rates feed replaces them.
+- **Wallet dialog no longer pops twice.** Every Crypto / Cash switch, coin pick or network pick used to rebuild the whole pane and replay the entrance animation on every step and on the coin list. Now only what is new animates: the step that just unlocked, or the list that was just opened. Switching Crypto / Cash does not animate at all.
+
+## New in v95
+- **Wallet rebuilt.** Tabs Deposit / Withdraw / Buy / Redeem. Deposit and Withdraw have a **Crypto | Cash** switch; each has its own steps. A balance card sits on top.
+  - Crypto: 1 Select crypto (popular tiles first: BTC, ETH, USDT, USDC, LTC, SOL; then more popular: DOGE, XRP, BNB, TRX; then an "All cryptos" divider that opens the full list with search) -> 2 Select network (only the networks of that coin) -> 3 address + QR (Deposit) or address + amount (Withdraw).
+  - Cash: Deposit 1 currency -> 2 payment method (Card, Apple Pay, Google Pay, Bank transfer, Swapped) -> 3 amount. Withdraw: Bank transfer, Card or Swapped, with account holder and IBAN for a bank transfer.
+  - Steps stay locked until the one before is done.
+- **Hide zero balances** switch (default on) in the header balance list and in the Withdraw coin list.
+- **Game card hover** runs on one 300 ms timing: lift, shadow and the Play / Demo overlay start and finish together.
+- Tip tab removed from the wallet (tips were removed from the product).
+- Addresses and balances are placeholders until the payment processor and the account system exist.
+
+## Earlier: v94
+- Home: "Continue playing" (members) and "Popular now" (visitors) lead the lobby.
+- Game cards: provider name plus Play / Demo buttons on hover. Demo appends `demo=1` to the game URL; the real demo launch needs integration.
+- Games not offered in the visitor's region show a dimmed "Not available in your region" card (not clickable; the game page shows the same note). Sample rule: about one game in six. Set `window.WB_GEO_BLOCKED = ['pgsoft-FortuneRabbit', ...]` (game ids) before the scripts load to supply the real list.
+- Profile avatar ring shows progress to the next VIP level; VIP page has a "What's next" card.
+- Chat: unread count on the dock button, mute button in the chat header (`wb.chat.muted`), collapsed by default below 1600px. Keyboard: `/` search, `C` chat, `S` support. Support panel has "Report a problem".
+- Wallet: "Last used" row on top of Deposit options (`wb.wallet.last`). No filter tabs.
+- Bonuses: expiry countdown on active bonuses (`window.WB_BONUSES` item field `endsAt`, ms or ISO date).
+- Sportsbook: "Repeat last bet" refills the slip with current odds.
+- Not included: "Claim all".
+
+# WhaleBet website — wb-lobby-v94
+
+Built on v86 plus the v87–v94 layers.
+
+## Open
+Extract the whole ZIP and open `index.html`. Keep `assets/` next to the pages.
+
+## New in v94
+- Promotions: new **All** tab (default) lists every bonus with a status tag: Active, Available, and below them the past ones (Expired, Unclaimed, Inactive). Other tabs unchanged.
+- Chat and Support: removed from the header, now a floating two-button dock at the bottom right (hidden on phones, where the bottom bar has them). The dock moves left when the chat panel is open; the Support panel opens beside its button; the dock steps aside while Rewards, Profile, Search or Notifications are open.
+- Sidebar: Weekly Leaderboard, VIP Club, Promotions and Free Money now sit right under Home / Search / Favorites in an accented group (also in the phone menu).
+- Live Wins label is a small uppercase tag.
+- Layering: the chat language menu had a very large shadow that was cut off into a hard edge at the chat panel border. Dropdown shadows are now tight. Every popup was hit-tested for anything painting over it: none found.
+- Wallet: the All / Crypto / Exchanges / Bank filter row is removed; all payment methods show at once.
+
+## New in v92
+- Lobby banners: one large scrolling banner with two small ones beside it (below it on narrow screens). The whole banner is the link; no buttons.
+- Live Wins is a slim one-line strip.
+- Promotions has four tabs: Available, Active, Cashback, Archived (expired, unclaimed, inactive).
+- VIP ranks, thresholds, perks and reward values are in `assets/vip-config.js`, editable without a rebuild. Weekly cashback added.
+- Chat: Rain Pool, tips and reports removed; reply and emoji stay. The wallet's "Tip User" entry is hidden too.
+- Colour theme #2 (Deep) is the default.
+- The leftover "Rank" tile in the Rewards panel is removed.
+- Wallet layout and functions otherwise unchanged, waiting for Ami.
+
+## Points to confirm
+1. Bonus states: cashback is a bonus type rather than a state, and "expired" was listed both on its own and under "archived".
+2. Rain was removed although the previous round asked for a smoother Rain Pool. Without reports, players can only use `/ignore`; there is no way to flag abuse or scams.
+3. The VIP document lists rakeback, not cashback, and sets no reward amounts. "Up to 30%" cashback at every rank is an assumption.
+4. "1/3 banners on the right" was built as two small banners, matching the mobile note.
+5. Theme "#2" was read as Deep (second in the picker). If it meant the second new scheme, that is Abyss.
+6. "+500% to start (first 4 deposits)" and "+100% first deposit up to 500 USD" both apply to the first deposit.
+
+## New in v91
+- Chat and bet list: a small flat emblem for each of the ten ranks.
+- Water back on the VIP page (rank header, rank detail, club card, level-up); smoother, wavier Rain Pool (removed in v92).
+- One-sided borders removed, row highlights are complete rounded shapes, tight padding fixed.
+- Rank ring and hover no longer cut off.
+- Rank page removed from the menus; `rank.html` forwards to the VIP Club.
+- Colour theme picker is a small preview-only control, hidden on whalebet.com and whalebet.gg.
+
+## New in v90
+VIP (from the Whalebet VIP document)
+- 10 ranks x 3 levels (Fangtooth to Leviathan), 30 thresholds by lifetime eligible settled real-money wagers in USD.
+- Original animated creature for each rank, rank rail, perk table, all-levels list, level-up moment.
+- Perks as in the document. No reward amounts are shown because the document sets none.
+
+Motion
+- Slower, softer card, banner, menu and pop-up movement; sections arrive as you scroll; richer Rain Pool (removed in v92).
+- Switched off when the device asks for reduced motion.
+
+Pages
+- Promotions, Free Money, Providers, Account, Game, Help and policy pages, Leaderboard and Sportsbook share one layout.
+- Demo and preview labels removed.
+
+## Where the data is invented
+The preview shows no labels, so keep the preview link inside the team. Invented: live wins, chat, player counts,
+leaderboard, balances, the active bonus, cashback and archived bonus entries, the ReefRunner account (Viperfish II, $24,600 wagered), account transactions, statistics,
+devices, and every sports team, score, odd and bet.
+
+On `whalebet.com` and `whalebet.gg` (and subdomains) the build behaves as signed out: no invented activity,
+no account, and an empty sportsbook. This is a safety net, not an integration.
+
+## Needed before launch
+- Sign-in, wallet, game launch, sportsbook feed and bet placement: connect the real services.
+- Free Money tickets and account preferences are stored only in the browser. "Sign out" on a device only hides the row.
+- No self-exclusion or limit-setting tool exists. "Limits & breaks" opens the Responsible Gaming page.
+- The VIP document is marked as an internal proposal / draft: confirm it before publishing.
+- The $15,000,000 monthly bonuses and 24/7 manager come from whalebet.com, not the VIP document: confirm they still apply.
+- Spanish text for the new content is a draft.
+- Footer links point to whalebet.gg; the new terms links point to whalebet.com.
+
+## Hooks for the developer
+- VIP progress: `window.WB_VIP = { wagered: 24600 }` then `dispatchEvent(new Event('wb:vip'))`.
+- Level-up moment: `dispatchEvent(new CustomEvent('wb:level-up', { detail: { level: 5 } }))` (0–29). `?levelup=1` shows it.
+- Player counts: `window.WB_LIVE_COUNTS = { "pgsoft-FortuneRabbit": 123 }` then `dispatchEvent(new Event('wb:live-counts'))`.
+- Chat rank emblems are in `badges.*.js`.
+- Bonus states (All, Active, Cashback, Archived tabs): `window.WB_BONUSES = { active: [{ key, title, line, progress, ends }], cashback: { current, history: [{ period, amount, status }] }, archived: [{ title, date, status }] }` then `dispatchEvent(new Event('wb:bonuses'))`. `status`: `paid`, `expired`, `unclaimed`, `inactive`.
+- The "$6.20 so far this week" line on the cashback banner is fixed sample text in `banners.*.js`.
+- Offers are fixed text in `banners.*.js` (lobby) and `pages.*.js` (Promotions); VIP data is in `vip-config.js`; the game list is `catalog.*.js`.
+
+These changes sit on top of the compiled site (patched `app.*.js`, `lobby-ui.*.js`, `locale.*.js` plus added files).
+Move them into the source before the next build.
+
+Tested in Chromium only.

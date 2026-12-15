@@ -1,0 +1,29 @@
+/* v93: floating chat and support dock, accent group in the sidebar, quieter Live Wins label */
+.wb-dock{position:fixed;right:calc(20px + var(--wb-chat-w,0px));bottom:20px;z-index:6;display:flex;flex-direction:column;gap:10px;transition:right .4s cubic-bezier(.22,.7,.16,1)}
+.wb-dock[hidden]{display:none!important}
+html .wb-dock .wb-dock-fab:is(*,#wb-boost){position:relative;display:grid;place-items:center;width:46px;height:46px;min-width:0;min-height:0;padding:0;border:0;border-radius:50%;cursor:pointer;color:var(--text,#dbe8ff);background:color-mix(in srgb,var(--ui-accent,#50b0ff) 12%,#0e1729);box-shadow:0 10px 22px -10px #000d;transition:translate .35s cubic-bezier(.22,.7,.16,1),background-color .3s,color .3s}
+.wb-dock-fab svg{width:21px;height:21px}
+html .wb-dock .wb-dock-fab:is(*,#wb-boost):is(:hover,:focus-visible){translate:0 -3px;background:color-mix(in srgb,var(--ui-accent,#50b0ff) 26%,#0e1729)}
+html .wb-dock .wb-dock-fab[aria-expanded="true"]:is(*,#wb-boost){background:var(--ui-accent,#50b0ff);color:#06101f}
+.wb-dock-fab[data-wb-dock="chat-dialog"]::before{content:"";position:absolute;top:3px;right:3px;width:10px;height:10px;border-radius:50%;background:#35d08a;box-shadow:0 0 0 3px #0e1729}
+.wb-dock-fab:not([data-tip])::after{display:none}
+.wb-dock-fab::after{content:attr(data-tip);white-space:pre;position:absolute;right:calc(100% + 10px);top:50%;translate:6px -50%;padding:5px 10px;border-radius:8px;font:700 12px/16px Manrope,Onest,system-ui,sans-serif;white-space:nowrap;color:#e6f0ff;background:#0b1424;opacity:0;pointer-events:none;transition:opacity .25s,translate .3s}
+@media (hover:hover){.wb-dock-fab:hover::after{opacity:1;translate:0 -50%}}
+/* the support panel opens beside its button */
+html body>dialog#support-panel#support-panel:is(*,#wb-boost){inset:auto calc(78px + var(--wb-chat-w,0px)) 20px auto!important}
+/* sidebar accent group */
+html .app-shell nav.side-links .wb-rail-accent:is(*,#wb-boost){margin-block:8px;padding:6px;border-radius:14px;background:linear-gradient(135deg,#f4bd3c17,#7a8cff10 55%,#43d49a0c)}
+html .app-shell nav.side-links .wb-rail-accent>a:is(*,#wb-boost){font-weight:700}
+.wb-rail-accent>a[data-accent] .icon-mark,.wb-rail-accent>a[data-accent] svg{color:var(--c,currentColor)}
+.wb-rail-accent>a[data-accent="gold"]{--c:#f6c24f}.wb-rail-accent>a[data-accent="violet"]{--c:#a897ff}.wb-rail-accent>a[data-accent="green"]{--c:#43d49a}.wb-rail-accent>a[data-accent="blue"]{--c:#5db4ff}
+/* Live Wins: a small label, not a headline */
+html .app-shell .royal-wins #live-wins-title#live-wins-title{font-size:10.5px!important;line-height:14px!important;letter-spacing:.08em;text-transform:uppercase;font-weight:800;opacity:.8}
+html .app-shell[data-page="home"] .stage .wb-wins-slot .wb-wins-label:is(*,#wb-boost){min-height:0;padding:4px 9px 4px 8px;gap:6px}
+/* bonus tabs wrap instead of clipping */
+@media (max-width:520px){
+  html .app-shell .wb-page-bonuses .wb-tabs:is(*,#wb-boost){display:flex;flex-wrap:wrap;justify-content:flex-start;gap:4px}
+}
+/* dropdowns inside clipped panels keep a tight shadow so it never gets cut into a hard edge */
+html :is(.chat-room-options,.wb-select-menu,.wallet-popover):is(*,#wb-boost){box-shadow:0 8px 18px -10px #020409d9,0 0 0 1px #8eb8e21f}
+/* the dock steps aside while a side panel is open on top of it */
+html body:has(dialog:is(.wb-rewards,.profile-menu,.notification-dialog,.search-dialog,.menu-dialog,.discovery-dialog)[open]) .wb-dock{visibility:hidden}

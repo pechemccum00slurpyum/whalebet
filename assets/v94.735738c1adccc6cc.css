@@ -1,0 +1,49 @@
+/* v94 */
+/* game cards: provider, Play and Demo on hover */
+html .game{position:relative}
+.wb-qp{position:absolute;left:6px;right:6px;top:6px;aspect-ratio:330/396;border-radius:12px;overflow:hidden;transition:opacity .35s ease,translate .35s cubic-bezier(.22,.7,.16,1);display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:8px;background:linear-gradient(180deg,#06101f00 40%,#06101fd0);opacity:0;pointer-events:none}
+.wb-qp-info{display:flex;flex-direction:column;min-width:0;line-height:15px}
+.wb-qp-info strong{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wb-qp-info small{font-size:11px;opacity:.75}
+.wb-qp-row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+html .app-shell .wb-qp a:is(*,#wb-boost){display:grid;place-items:center;height:30px;min-height:0;padding:0;border-radius:9px;font-size:12px;font-weight:800;text-decoration:none;pointer-events:auto;transition:translate .3s ease,background-color .3s}
+.wb-qp-play{color:#06101f;background:var(--ui-accent,#50b0ff)}
+.wb-qp-demo{color:#e6f0ff;background:#ffffff1f}
+@media (hover:hover) and (pointer:fine){html .game:hover .wb-qp{opacity:1;translate:0 -6px}@media (prefers-reduced-motion:reduce){html .game:hover .wb-qp{translate:none}}.wb-qp-row{translate:0 6px;transition:translate .35s cubic-bezier(.22,.7,.16,1)}.game:hover .wb-qp-row{translate:0 0}}
+html .game:focus-within .wb-qp{opacity:1}
+.wb-qp a:hover{translate:0 -1px}
+/* dock: unread badge and muted state */
+.wb-dock-badge{position:absolute;top:-4px;right:-4px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;display:grid;place-items:center;font:800 11px/1 Manrope,Onest,system-ui,sans-serif;color:#fff;background:#e5484d;box-shadow:0 0 0 3px #0e1729}
+.wb-dock-fab[data-wb-dock="chat-dialog"]:has(.wb-dock-badge)::before{display:none}
+.wb-dock-fab[data-muted]{opacity:.7}.wb-dock-fab[data-muted]::before{background:#8892a6!important}
+html .app-shell #chat-dialog .wb-chat-mute:is(*,#wb-boost){margin-left:auto;margin-right:4px}
+.wb-chat-mute svg{width:18px;height:18px}
+.wb-chat-mute[aria-pressed="true"]{color:#f6c24f}
+/* wallet: last used */
+.wb-wallet-last h4{color:var(--ui-accent,#50b0ff)}
+/* support */
+.wb-keys{margin:10px 2px 0;font-size:11px;opacity:.7;white-space:pre-wrap}
+.wb-keys kbd{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border-radius:5px;font:700 10px/1 Manrope,system-ui,sans-serif;background:#ffffff1a}
+/* avatar ring = progress to the next level */
+html .account-link .preview-avatar[data-status="true"]:is(*,#wb-boost)::after{border:0!important;inset:-3px;border-radius:50%;rotate:-90deg;background:conic-gradient(var(--wb-tone,#5ce2a4) calc(var(--wb-prog,100) * 1%),#ffffff26 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px))}
+/* VIP: what's next */
+.wb-next-list{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.wb-next-list li{display:flex;align-items:center;gap:14px;min-height:56px;padding:8px 14px;border-radius:12px;background:var(--row,#ffffff08)}
+.wb-next-list li>span{display:flex;flex-direction:column;flex:1;min-width:0}
+.wb-next-list strong{font-size:14px}.wb-next-list small{font-size:12px;opacity:.65}
+.wb-next-list b{flex:none;padding:3px 10px;border-radius:8px;font-size:11px;background:color-mix(in srgb,var(--tone,#50b0ff) 22%,transparent);color:color-mix(in srgb,var(--tone,#50b0ff) 40%,#fff)}
+/* bonuses: countdown, demo note, repeat bet */
+.wb-left[data-urgent="true"]{color:#f6c24f;font-weight:800}
+.wb-demo-note{margin:0;font-size:12px;font-weight:700;color:#f6c24f}
+.wb-repeat{align-self:flex-start}
+
+.game .game-open{display:none!important}
+.wb-qp-info{text-shadow:0 1px 6px #000a}
+/* games not available in the visitor's region */
+.wb-geo-cover{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px;border-radius:inherit;text-align:center;background:#070b13d6;color:#c9d3e6}
+.wb-geo-cover svg{width:30px;height:30px;opacity:.8}
+.wb-geo-cover span{font-size:12px;line-height:15px;font-weight:800}
+html .game[data-geo] a:is(*,#wb-boost){cursor:not-allowed;translate:none!important;transform:none!important}
+html .game[data-geo] .cover{position:relative;overflow:hidden}
+html .game[data-geo]:hover a:is(*,#wb-boost){translate:none!important}
+.wb-geo-note{margin:0;font-size:14px;font-weight:800;color:#c9d3e6}

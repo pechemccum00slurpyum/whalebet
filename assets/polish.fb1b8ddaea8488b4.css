@@ -1,0 +1,120 @@
+/* v91 polish. Loaded last. Rules: a border is complete or absent, nothing sits flush against a filled edge,
+   hover effects have room to move, and water moves in soft curves. */
+:root{--row:rgba(157,175,208,.045)}
+
+/* ---------- no one-sided lines ---------- */
+html .app-shell header.header:is(*,#wb-boost,#wb-boost),html .app-shell aside#sidebar-nav.sidebar:is(*,#wb-boost){box-shadow:none!important;border:0!important}
+html .app-shell .side-links :is(.rail-group,details.rail-group):is(*,#wb-boost,#wb-boost),html .app-shell .wb-appearance:is(*,#wb-boost,#wb-boost),
+html .app-shell footer.footer:is(*,#wb-boost,#wb-boost),html .app-shell footer :is(.footer-head,.wb-responsibility,.footer-bottom):is(*,#wb-boost,#wb-boost){border:0!important}
+html .app-shell .preview-avatar[data-status="true"]::after{border-color:#5ce2a4!important;rotate:0deg}
+html .app-shell :is(.bet-activity,.wb-page,.koth-board) :is(table,thead,tbody,tr,th,td):is(*,#wb-boost,#wb-boost){border:0!important;box-shadow:none}
+html .app-shell .stage table:is(*,#wb-boost){border-collapse:separate!important;border-spacing:0 2px!important}
+
+/* ---------- table rows are complete rounded shapes with room inside ---------- */
+html .app-shell .stage :is(.bet-activity,.wb-page) tr>:first-child:is(*,#wb-boost,#wb-boost){padding-left:14px!important;border-radius:10px 0 0 10px}
+html .app-shell .stage :is(.bet-activity,.wb-page) tr>:last-child:is(*,#wb-boost,#wb-boost){padding-right:14px!important;border-radius:0 10px 10px 0}
+html .app-shell .stage .wb-page table:not(.wb-perk-table) tbody tr:nth-child(odd)>*:not(.wb-mine){background:var(--row)}
+html .app-shell .wb-perk-table:is(*,#wb-boost){border-spacing:0!important}
+html .app-shell .wb-perk-table tbody tr:is(*,#wb-boost):hover{background:none}
+html .app-shell .wb-perk-table tbody tr>:is(th,td){transition:background-color .5s var(--m-soft,ease)}
+html .app-shell .wb-perk-table tbody tr:nth-child(odd)>*:not(.wb-mine){background:var(--row)}
+html .app-shell .wb-perk-table tbody tr:hover>*:not(.wb-mine){background:var(--hover)}
+html .app-shell .wb-perk-table tbody tr:hover>.wb-mine{background:color-mix(in srgb,var(--ui-accent,#50b0ff) 22%,transparent)}
+html .app-shell .wb-perk-table thead .wb-mine:is(*,#wb-boost){border-radius:12px 12px 0 0!important}
+html .app-shell .wb-perk-table tbody tr:last-child>.wb-mine{border-radius:0 0 12px 12px}
+html .app-shell .wb-all td.wb-mine:is(*,#wb-boost){border-radius:8px!important}
+.wb-perk-card-scroll,.wb-perks-card>div{padding-inline:0}
+
+/* ---------- accordions: each question is its own rounded block ---------- */
+html .app-shell :is(.wb-faq-questions,.wb-page .wb-card) details:not(.wb-all):is(*,#wb-boost,#wb-boost){border:0!important;border-radius:12px;background:var(--row);margin:0 0 6px;padding:0 16px}
+html .app-shell .wb-faq-questions details:is(*,#wb-boost,#wb-boost)>summary{padding-inline:4px}
+
+/* ---------- sportsbook rows ---------- */
+html .app-shell .wb-league:is(*,#wb-boost){padding-bottom:6px}
+html .app-shell .wb-league h3:is(*,#wb-boost),html .app-shell .wb-match:is(*,#wb-boost,#wb-boost){border:0!important}
+html .app-shell .wb-league .wb-match{margin:0 6px 4px;border-radius:12px;background:var(--row)}
+
+/* ---------- chat: Rain Pool header is one full card ---------- */
+html #chat-dialog .royal-chat .chat-rain-disclosure:is(*,#wb-boost,#wb-boost){margin:8px 12px 4px!important;padding:0!important;border:0!important;box-shadow:none!important;border-radius:14px;background:var(--row)}
+html #chat-dialog .royal-chat .chat-rain-disclosure>summary:is(*,#wb-boost){padding:8px 12px!important;border-radius:14px}
+html #chat-dialog .royal-chat .chat-rain-disclosure[open]>:not(summary){margin:0 8px 8px!important}
+html #chat-dialog .royal-chat .chat-head:is(*,#wb-boost,#wb-boost){border:0!important;box-shadow:none!important}
+html #chat-dialog .royal-chat .royal-chat-foot:is(*,#wb-boost,#wb-boost){border:0!important;box-shadow:none!important}
+
+/* ---------- chat: small flat rank emblem beside the name ---------- */
+html #chat-dialog .sim-chat-feed button.chat-vip-icon:is(*,#wb-boost,#wb-boost){width:20px!important;height:20px!important;min-width:0!important;min-height:0!important;margin:1px 0 0!important;padding:0!important;border:0!important;border-radius:6px!important;background:none!important;box-shadow:none!important;align-self:start;display:grid;place-items:center}
+html #chat-dialog .sim-chat-feed>li:is(*,#wb-boost){column-gap:8px!important;grid-template-columns:20px minmax(0,1fr) auto}
+html .app-shell .vip-glyph:is(*,#wb-boost),html #chat-dialog .vip-glyph:is(*,#wb-boost){width:20px;height:20px;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+html .wb-glyph-fish:is(*,#wb-boost){display:block;width:20px;height:20px}
+html .wb-emblem:is(*,#wb-boost,#wb-boost){display:block;width:100%!important;height:100%!important}
+html .vip-glyph.mod-glyph>svg{width:18px!important;height:18px!important;color:#50b0ff}
+html .wb-bet-rank:is(*,#wb-boost){width:18px;height:18px;background:none!important;border:0!important;padding:0!important}
+html .wb-bet-rank .wb-glyph-fish:is(*,#wb-boost){width:18px;height:18px}
+
+/* ---------- hovers have room: nothing is cut by a scrolling row ---------- */
+html .app-shell .wb-rail:is(*,#wb-boost){margin:0 -6px;padding:10px 6px}
+html .app-shell .wb-node:is(*,#wb-boost){padding:12px 4px 10px}
+html .app-shell .wb-track:is(*,#wb-boost){top:56px}
+html .app-shell .wb-node[data-state="here"] .wb-medal::after{inset:-4px;border:0;box-shadow:0 0 0 2px color-mix(in srgb,var(--tone) 55%,transparent),0 0 10px 1px color-mix(in srgb,var(--tone) 55%,transparent);animation:wb-halo 3.8s ease-in-out infinite}
+@keyframes wb-halo{0%,100%{opacity:.25;scale:.98}50%{opacity:.9;scale:1.06}}
+html .app-shell :is(.wb-sports,.wb-views,.wb-tabs):is(*,#wb-boost){margin-block:-3px;padding-block:3px}
+html .app-shell .wb-tabs:is(*,#wb-boost){margin-inline:-3px;padding-inline:3px}
+
+/* ---------- preview-only theme picker, kept small ---------- */
+html .wb-appearance:is(*,#wb-boost,#wb-boost){display:flex!important;align-items:center;justify-content:space-between;gap:8px;min-height:0!important;margin:0!important;padding:8px 14px!important;background:none!important}
+html .app-shell .wb-appearance-rail:is(*,#wb-boost,#wb-boost){background:var(--page-surface,#191b25)!important;border-radius:10px;padding:6px 12px!important}
+html .wb-appearance .wb-appearance-title:is(*,#wb-boost){font-size:11px;opacity:.55;margin:0}
+html .wb-appearance .wb-appearance-options:is(*,#wb-boost){display:flex!important;gap:8px;margin:0;padding:0;background:none;border:0}
+html .wb-appearance .wb-appearance-options>button:is(*,#wb-boost,#wb-boost){flex:none;width:20px!important;height:20px!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;display:grid!important;place-items:center;border:0!important;border-radius:50%!important;background:none!important}
+html .wb-appearance .wb-appearance-options>button>i:is(*,#wb-boost){width:14px;height:14px;margin:0;border-radius:50%;border:1px solid #9dafd0}
+html .wb-appearance .wb-appearance-options>button[aria-pressed="true"]:is(*,#wb-boost,#wb-boost){box-shadow:0 0 0 2px var(--ui-accent,#50b0ff)!important}
+html .wb-appearance .wb-appearance-options>button>span:is(*,#wb-boost){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html.wb-live-site .wb-appearance:is(*,#wb-boost,#wb-boost){display:none!important}
+
+/* ---------- water on the VIP page ---------- */
+.wb-vip-hero,.wb-detail,.wb-vip-intro{position:relative;isolation:isolate;overflow:hidden}
+.wb-sea{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;border-radius:inherit}
+.wb-vip-hero>.wb-vip-copy,.wb-vip-hero>.wb-swimmer,.wb-detail>:not(.wb-sea),.wb-vip-intro>:not(.wb-sea){position:relative;z-index:1}
+.wb-sea>i{position:absolute;left:0;bottom:-6px;width:calc(100% + 240px);height:var(--h);background:linear-gradient(var(--c),color-mix(in srgb,var(--c) 45%,transparent));
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 32' preserveAspectRatio='none'%3E%3Cpath d='M0 16Q60 -12 120 16T240 16V32H0Z'/%3E%3C/svg%3E") 0 0/240px 32px repeat-x,linear-gradient(#000 0 0) 0 31px/100% calc(100% - 31px) no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 32' preserveAspectRatio='none'%3E%3Cpath d='M0 16Q60 -12 120 16T240 16V32H0Z'/%3E%3C/svg%3E") 0 0/240px 32px repeat-x,linear-gradient(#000 0 0) 0 31px/100% calc(100% - 31px) no-repeat}
+.wb-sea>i:nth-of-type(1){--c:rgba(80,176,255,.17);animation:wb-sea 17s linear infinite reverse,wb-swell 8s ease-in-out infinite}
+.wb-sea>i:nth-of-type(2){--c:rgba(67,158,232,.20);left:-90px;width:calc(100% + 340px);animation:wb-sea 12s linear -4s infinite,wb-swell 6.4s ease-in-out -2s infinite}
+.wb-sea>i:nth-of-type(3){--c:rgba(126,208,255,.15);left:-160px;width:calc(100% + 420px);animation:wb-sea 9s linear -2s infinite reverse,wb-swell 5s ease-in-out -1s infinite}
+.wb-sea-hero>i:nth-of-type(1){--h:124px}.wb-sea-hero>i:nth-of-type(2){--h:96px}.wb-sea-hero>i:nth-of-type(3){--h:66px}
+.wb-sea-detail>i:nth-of-type(1),.wb-sea-club>i:nth-of-type(1){--h:84px}.wb-sea-detail>i:nth-of-type(2),.wb-sea-club>i:nth-of-type(2){--h:62px}.wb-sea-detail>i:nth-of-type(3),.wb-sea-club>i:nth-of-type(3){--h:42px}
+.wb-sea-level>i:nth-of-type(1){--h:100px}.wb-sea-level>i:nth-of-type(2){--h:76px}.wb-sea-level>i:nth-of-type(3){--h:52px}
+.wb-sea>u{position:absolute;bottom:-12px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8f7ffcc,#9fd6ff22 55%,#bfe6ff77);opacity:0;animation:wb-float-up var(--t) ease-in-out var(--d) infinite}
+@keyframes wb-sea{from{transform:translateX(0)}to{transform:translateX(-240px)}}
+@keyframes wb-swell{0%,100%{translate:0 -3px}50%{translate:0 5px}}
+@keyframes wb-float-up{0%{opacity:0;transform:translate(0,0)}15%{opacity:.8}50%{transform:translate(9px,-90px)}85%{opacity:.35}100%{opacity:0;transform:translate(-4px,-180px)}}
+
+/* ---------- softer edges in other movement ---------- */
+.wb-levelup .wb-ring:is(*,#wb-boost){border:0;background:radial-gradient(closest-side,transparent 62%,color-mix(in srgb,var(--tone) 55%,transparent) 82%,transparent);animation-timing-function:cubic-bezier(.3,.5,.4,1)}
+@media (prefers-reduced-motion:no-preference){
+  html :is(.app-shell[data-page] .stage,.library-dialog) .game .cover::after{background:linear-gradient(112deg,transparent 28%,#ffffff12 40%,#ffffff24 50%,#ffffff12 60%,transparent 72%)}
+  .wb-team b.wb-scored{animation:wb-score-soft 2.6s ease-in-out}
+}
+@keyframes wb-score-soft{0%,100%{scale:1}30%{scale:1.35;color:#3ddc84}65%{color:#3ddc84}}
+@media (prefers-reduced-motion:reduce){.wb-sea>i{animation:none!important}.wb-sea>u{display:none}.wb-node .wb-medal::after,.wb-wave{animation:none!important}}
+
+/* ---------- last tight spots ---------- */
+html .app-shell .stage :is(.bet-activity,.wb-page) tbody :is(th,td):is(*,#wb-boost){padding-inline:10px}
+html .app-shell .activity-filters button:is(*,#wb-boost,#wb-boost){padding-inline:10px!important}
+@media (max-width:620px){html .app-shell .stage .bet-activity :is(th,td):is(*,#wb-boost){padding-inline:8px!important}}
+
+/* the perk table keeps its highlighted column as one unbroken shape */
+html .app-shell .stage .wb-page table.wb-perk-table:is(*,#wb-boost){border-spacing:0!important}
+.wb-sea-detail>i:nth-of-type(1){--h:66px}.wb-sea-detail>i:nth-of-type(2){--h:48px}.wb-sea-detail>i:nth-of-type(3){--h:32px}
+
+/* the menu scrolls under the theme picker with a soft fade, never a hard cut */
+html .app-shell aside#sidebar-nav.sidebar:is(*,#wb-boost){padding-bottom:0!important}
+html .app-shell #sidebar-nav .side-links:is(*,#wb-boost){background:inherit}
+html .app-shell #sidebar-nav .wb-appearance-rail:is(*,#wb-boost,#wb-boost){background:inherit!important;margin:0 -12px!important;padding:10px 24px 14px!important;border-radius:0;overflow:visible}
+html .app-shell #sidebar-nav .wb-appearance-rail::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:28px;background:inherit;pointer-events:none;-webkit-mask:linear-gradient(transparent,#000);mask:linear-gradient(transparent,#000)}
+
+/* the Rain Pool's water sits below its buttons */
+html #chat-dialog .royal-chat .rain-pool:is(*,#wb-boost,#wb-boost){padding-bottom:30px!important}
+html #chat-dialog .royal-chat .rain-pool button:disabled:is(*,#wb-boost,#wb-boost){background:#262c3d!important;opacity:1;color:#8d97ad!important}
+
+@media (max-width:620px){html .app-shell .wb-perk-table thead th:is(*,#wb-boost){padding-inline:4px!important}html .app-shell .wb-perk-table thead th strong{white-space:nowrap;font-size:11px}html .app-shell .wb-perk-table thead th:first-child{padding-left:10px!important}}
