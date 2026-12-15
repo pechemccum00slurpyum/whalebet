@@ -1,6 +1,12 @@
-# WhaleBet lobby v98
+# WhaleBet lobby v99
 
-## New in v98
+## New in v99
+- **Phone wallet is fullscreen.** The wallet fills the whole screen on phones (square corners, safe-area aware); the balance coin stack is hidden there.
+- **Phone lobby shows games without scrolling.** Search and categories come first, then one shorter banner (128 px) and the two small tiles as a slim 68 px row, then live wins, then the games. On a 390 x 844 phone the first game cards are fully visible above the bottom bar. On short phones (under 700 px tall) the wins strip and small tiles are hidden so the cards still show.
+- **Currency dropdown starts empty.** Wallet settings shows "Select currency" instead of USD. "Fiat equivalent" with nothing chosen opens the list; picking a currency also switches the display to it.
+- **Equal padding.** Menus and popovers (wallet balances and settings, profile menu) use 8 px on every side with a shared 8 px row inset. Drawers and dialogs (rewards, notifications, search) use 16 px on every side. Table cells, win cards, the sidebar appearance rail and the provider and rank cards now have equal side and top/bottom padding.
+
+## Earlier: v98
 - **Faster.** Eight page-level CSS rules (`html:has(...)`, `body:has(...)`, and a `.catalog:has(...)` rule) made the browser re-style the whole page, about 3,500 elements, every time anything was added anywhere. On the home page the live-wins ticker and chat feed trigger that several times a second. They are now plain flags on `html`, `body` and `.catalog`, set by `v98.js`. Idle style work on the home page fell from about 430 ms to about 20 ms per 4 seconds in the test browser. Smaller fixes: the player-count dots no longer animate forever (119 loops), the chat-open check is cached, and the mount hook runs at most 2.5 times a second.
 - **Game card hover.** Rebuilt on Gamdom's model. The whole card (cover, name, Play / Demo overlay) is one element that lifts 5 px in 150 ms ease-out, so the overlay can no longer start late. The overlay now has exactly the cover's corner radius (it was 12 px over a 10 px cover). The extra card backing, drop shadow, image zoom and light sweep are gone. Cards that are not available in your region do not lift.
 - **Wallet.** 840 x 660 (was 960 x 780), rail 196 wide, list 264 high. Mouse wheel and touch scrolling now work: the site's modal lock blocks scrolling in any dialog that is not marked `data-modal-scroll`, and the wallet body now is. The coin stack on the balance card is 28 px round chips, centered. The header balance coin was 4 px off centre inside its circle and is fixed.

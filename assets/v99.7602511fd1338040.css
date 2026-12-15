@@ -1,0 +1,76 @@
+/* v99: phone lobby. Search and categories first, a shorter banner, then the games, so cards show without scrolling. */
+@media(max-width:700px){
+  html body .app-shell[data-page] .stage>main:is(.content,#wb-boost).lobby{row-gap:10px!important;padding-top:8px}
+  html body .app-shell[data-page] .stage main.lobby>.catalog{display:contents}
+  html body .app-shell[data-page] .stage main.lobby>.page-heading{order:-4!important}
+  html body .app-shell[data-page] .stage main.lobby>.page-heading h1{font-size:22px;line-height:1.1;margin:0}
+  html body .app-shell[data-page] .stage main.lobby>.catalog:not(#wb-n1):not(#wb-n2)>.catalog-controls{order:-3!important;gap:8px!important}
+  html body .app-shell[data-page] .stage main.lobby .catalog-controls .category-tiles .category-card{min-height:38px;height:38px;padding-block:0;font-size:14px}
+  html body .app-shell[data-page] .stage main.lobby .catalog>:is(.shelves,.provider-slider,.activity-stack){margin-top:6px}
+
+  /* banners: one shorter slide, the two small tiles as a slim row */
+  html body .app-shell[data-page] .stage main.lobby .wb-banners{gap:10px;grid-template-rows:128px 68px!important;grid-auto-rows:auto;height:auto!important;min-height:0}
+  html body .app-shell[data-page] .stage .wb-bn-main,html body .app-shell[data-page] .stage .wb-bn-main .wb-bn-track,html body .app-shell[data-page] .stage .wb-bn-main .wb-bn-slide{height:128px;min-height:0}
+  html body .app-shell[data-page] .stage .wb-bn-main .wb-bn-slide{padding:12px 16px}
+  html body .app-shell[data-page] .stage .wb-bn-main .wb-bn-first{font-size:26px}
+  html body .app-shell[data-page] .stage .wb-bn-main .wb-bn-tail{font-size:15px}
+  html body .app-shell[data-page] .stage .wb-bn-main .wb-bn-line{font-size:12px}
+  html body .app-shell[data-page] .stage .wb-bn-main .wb-bn-dots{left:auto;right:12px;bottom:6px}
+  html body .app-shell[data-page] .stage .wb-bn-side,html body .app-shell[data-page] .stage .wb-bn-side .wb-bn-tile{height:68px;min-height:0;gap:10px}
+  html body .app-shell[data-page] .stage .wb-bn-side .wb-bn-tile{padding:8px 12px}
+  html body .app-shell[data-page] .stage .wb-bn-side .wb-bn-first{font-size:15px}
+  html body .app-shell[data-page] .stage .wb-bn-side .wb-bn-tail{font-size:12px}
+  html body .app-shell[data-page] .stage .wb-bn-side .wb-bn-line{font-size:10.5px}
+}
+
+/* header wallet popover: one spacing unit (8px) on every side, rows and sections share the same inset */
+html body .app-shell .wallet-popover:not(#wb-n1):not(#wb-n2){padding:8px;gap:0}
+html body .app-shell .wallet-popover .wallet-popover-head:not(#wb-n1):not(#wb-n2){padding:0 8px;margin:0 0 8px;min-height:40px;align-items:center}
+html body .app-shell .wallet-popover .wb-zero:not(#wb-n1):not(#wb-n2){margin:0 0 8px;padding:8px}
+html body .app-shell .wallet-popover .wallet-list:not(#wb-n1):not(#wb-n2){margin:0;padding:0}
+html body .app-shell .wallet-popover .wallet-settings-footer:not(#wb-n1):not(#wb-n2){margin:8px 0 0;padding:8px 0 0}
+html body .app-shell .wallet-popover .wallet-settings-link:not(#wb-n1):not(#wb-n2){margin:0;padding:0 8px;width:100%}
+html body .app-shell .wallet-popover .wallet-settings-body:not(#wb-n1):not(#wb-n2){padding:0;display:grid;gap:8px}
+html body .app-shell .wallet-popover .wallet-settings-body>*:not(#wb-n1):not(#wb-n2){margin:0}
+html body .app-shell .wallet-popover .wallet-settings-body>.wb-fiat{gap:8px}
+html body .app-shell .wallet-popover .wb-fiat-label:not(#wb-n1):not(#wb-n2),html body .app-shell .wallet-popover .wallet-settings-body>p:not(#wb-n1):not(#wb-n2){margin:0;padding:0 8px}
+html body .app-shell .wallet-popover .wallet-display-options:not(#wb-n1):not(#wb-n2){margin:0}
+.wb-fiat-btn[data-empty=true]{grid-template-columns:minmax(0,1fr) auto;color:#9fb3c8}
+.wb-fiat-btn[data-empty=true] strong{font-weight:700}
+
+/* short phones: the games matter more than the wins strip and the two small tiles */
+@media(max-width:700px) and (max-height:700px){
+  html body .app-shell[data-page=home] .stage main.lobby .wb-wins-slot{display:none}
+  html body .app-shell[data-page] .stage main.lobby .wb-banners{grid-template-rows:116px!important}
+  html body .app-shell[data-page] .stage main.lobby .wb-bn-side{display:none}
+  html body .app-shell[data-page] .stage .wb-bn-main,html body .app-shell[data-page] .stage .wb-bn-main .wb-bn-track,html body .app-shell[data-page] .stage .wb-bn-main .wb-bn-slide{height:116px}
+}
+
+/* spacing scale: floating menus and popovers use 8px on every side; drawers and dialogs use 16px on every side.
+   Rows inside share one inner padding (8px) so text lines up with the panel title. */
+html body #profile-menu:not(#wb-n1):not(#wb-n2){padding:8px}
+html body #profile-menu .dialog-head:not(#wb-n1):not(#wb-n2){padding:0 8px;margin:0 0 8px}
+html body #profile-menu .profile-menu-links>:is(a,button):not(.wb-member):not(#wb-n1):not(#wb-n2){padding-inline:8px}
+html body #profile-menu .wb-appearance:not(#wb-n1):not(#wb-n2){padding:8px!important;margin:0}
+html body .wb-appearance-rail:not(#wb-n1):not(#wb-n2){padding-block:12px!important}
+html body #wb-rewards:not(#wb-n1):not(#wb-n2){padding:16px}
+html body #wb-rewards .wb-rewards-head:not(#wb-n1):not(#wb-n2){padding:0;margin:0 0 12px}
+html body .notification-dialog:not(#wb-n1):not(#wb-n2){padding:16px}
+html body .notification-dialog .notice-empty:not(#wb-n1):not(#wb-n2){padding:24px 16px}
+html body #search-dialog .library-search-shell>header.dialog-head:not(#wb-n1):not(#wb-n2){padding:16px 16px 0}
+html body #search-dialog .library-search-shell .library-search-controls:not(#wb-n1):not(#wb-n2){margin-inline:16px}
+html body #search-dialog .library-search-shell .library-search-tabs:not(#wb-n1):not(#wb-n2){padding:0 16px 8px}
+html body #search-dialog .library-search-shell .library-search-body:not(#wb-n1):not(#wb-n2){padding:0 16px 16px}
+html body #chat-dialog .chat-head:not(#wb-n1):not(#wb-n2){padding:8px 12px}
+html body #chat-dialog .royal-chat-foot:not(#wb-n1):not(#wb-n2){padding:12px}
+/* tables: the same side padding on both sides of every cell */
+html body :is(td,th):not(#wb-n1):not(#wb-n2){padding-inline:12px}
+html body button.wb-node:not(#wb-n1):not(#wb-n2){padding-block:12px}
+html body a.wb-provider:not(#wb-n1):not(#wb-n2){padding-block:18px}
+html body .royal-win-card:not(#wb-n1):not(#wb-n2){padding-inline:8px}
+html .app-shell[data-page] .stage .footer .wb-language-field .wb-select-trigger:not(#wb-n1){padding-inline-end:12px}
+
+html body :is(td,th):not(#wb-n1):not(#wb-n2):not(#wb-n3):not(#wb-n4){padding-inline:12px!important}
+html body .wb-appearance.wb-appearance-rail:not(#wb-n1):not(#wb-n2):not(#wb-n3):not(#wb-n4){padding:12px!important}
+html body li.royal-win-card:not(#wb-n1):not(#wb-n2):not(#wb-n3):not(#wb-n4){padding:4px 8px!important}
+html body section.wb-league:not(#wb-n1):not(#wb-n2):not(#wb-n3):not(#wb-n4){padding-bottom:0!important}
