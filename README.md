@@ -6,6 +6,8 @@
 - **Deposit.** One card with the QR (136 px on desktop, up to 200 px on phones), the address with copy, coin and network, a warning and a hint. Withdraw: address, amount with Max, available balance. Cash: Currency and Method dropdowns (9 currencies; bank transfer, card, Swapped), amount with presets, account holder and IBAN. Vault: compact totals, Move to vault / Move to wallet, coin and amount, 25 / 50 / 75 % chips and the last 4 transfers.
 - **Phone.** Fullscreen, the fields stack in one column, the balance is a slim row, the lists open inline.
 - **Profile is a bottom sheet on phones.** At 700 px and narrower the profile menu slides up from the bottom (full width, 20 px top corners, grab handle, safe-area padding, scrolls when the screen is short). Desktop keeps the dropdown.
+- **Fiat only when switched on.** The default is Crypto-only: the header, the balances list and the wallet show coin amounts (the rail shows 250 USDT). Fiat values appear only after the player turns on "Fiat equivalent" and picks a currency; choosing Crypto turns them off again. No currency is preselected anywhere, including Cash deposit and withdraw, which stay locked on "Choose a currency to continue" until one is chosen.
+- **Escape** closes an open list first and no longer closes the whole wallet when the list is open.
 - Everything from v99 is kept (fullscreen phone wallet, equal paddings, empty currency dropdown, phone lobby layout).
 
 ## Earlier: v99
