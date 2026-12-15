@@ -1,0 +1,159 @@
+/* v88: one scale for spacing, corners, borders and hover. Loaded last. */
+:root{
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s6:24px;
+  --r1:8px;   /* rows and items inside a container */
+  --r2:12px;  /* buttons, fields, cards */
+  --r3:16px;  /* panels and pop-ups */
+  --line:rgb(157 175 208 / 12%);
+  --line-strong:color-mix(in srgb,var(--ui-accent,#50b0ff) 55%,transparent);
+  --hover:rgb(160 186 235 / 10%);
+  --active:color-mix(in srgb,var(--ui-accent,#50b0ff) 15%,transparent);
+  --gutter:24px;--pad-panel:24px;
+}
+@media (max-width:1050px){:root{--gutter:16px}}
+@media (max-width:740px){:root{--gutter:12px;--pad-panel:16px}}
+@media (min-width:1280px) and (max-width:1439px){html,html body,html .app-shell{--chat-width:320px!important}}
+html,html body,html .app-shell{--wb-control-radius:12px!important;--wb-panel-radius:16px!important;--wb-component-edge:var(--line)!important;--wb-divider:var(--line)!important}
+
+/* ================= page frame ================= */
+html .app-shell[data-page] :is(.stage,#wb-boost){padding-inline:0!important}
+html .app-shell[data-page] .stage>:is(main,#wb-boost){box-sizing:border-box;width:100%!important;margin-inline:auto!important;padding-inline:var(--gutter)!important;max-width:calc(1380px + 2 * var(--gutter))!important}
+html .app-shell[data-page] .stage>footer .content{padding-inline:var(--gutter)!important;margin-inline:auto!important}
+html .app-shell[data-page] .stage>main:is(.content,#wb-boost){row-gap:var(--s6)!important}
+html .app-shell[data-page] .stage :is(.catalog,#wb-boost){gap:var(--s6)!important}
+html .app-shell[data-page] .wb-promo-deck:is(*,#wb-boost){column-gap:var(--s3)!important;row-gap:var(--s3)!important}
+html .app-shell[data-page] .preview-grid{gap:var(--s4)}
+
+/* ================= corners, borders, padding ================= */
+html .app-shell[data-page] :is(.wb-promo-card,.preview-hero,.preview-panel,.bet-activity,.koth-hero,.koth-table-wrap,.wb-faq-intro,.wb-faq-questions,.info-links,#wb-boost){border-radius:var(--r3)!important}
+html .app-shell[data-page] :is(.preview-panel,.bet-activity,.wb-faq-intro,.info-links,#wb-boost){padding:var(--pad-panel)!important;border:1px solid var(--line)!important}
+html .app-shell[data-page] :is(.profile-vip,.offer-detail,.tier-detail,.profile-identity,.koth-rules,.koth-personal,.koth-disclaimer,.fixture,.koth-podium>li,#wb-boost){border-radius:var(--r2)!important;padding:var(--s3) var(--s4)!important}
+html .app-shell[data-page] .stage :is(.primary-action,.small-action,.tool-select,.preview-link,.category-card,.wb-promo-cta,.search-field,.provider-face,input:not([type=checkbox]):not([type=radio]),select,#wb-boost){border-radius:var(--r2)!important}
+html .app-shell[data-page] .stage :is(.primary-action,.small-action,.wb-promo-cta,#wb-boost){padding-inline:var(--s4)!important}
+html .app-shell[data-page] .stage :is(.search-field,.tool-select,.primary-action,#wb-boost){min-height:44px!important;height:44px!important}
+html .app-shell[data-page] .stage .search-field :is(input,button){height:100%!important;min-height:0!important}
+html .app-shell[data-page] .stage :is(.tool-select,#wb-boost){padding-inline:var(--s3)!important}
+html .app-shell[data-page] .stage :is(.shelf-actions .small-action,#wb-boost),html .app-shell[data-page] .stage :is(.shelf-arrows,.category-scroll-controls,#wb-boost){border-radius:var(--r2)!important}
+html .app-shell[data-page] .stage :is(.activity-filters button,.preview-page-nav a,.vip-tiers button,.reward-options button,.info-list a,summary,#wb-boost){border-radius:var(--r1)!important}
+html .app-shell[data-page] .stage :is(.search-field,.tool-select,.category-card,.small-action,.shelf-arrows,.category-scroll-controls,#wb-boost){border:1px solid var(--line)!important}
+html .app-shell[data-page] .stage .category-card[aria-pressed="true"],html .app-shell[data-page] .stage .category-card[aria-current]{border-color:var(--line-strong)!important}
+
+/* ================= header: every control is 44 high with the same corners ================= */
+html .app-shell[data-page] .header :is(.icon-button:not(.account-link),.wallet-assembly,.mode-nav,#wb-boost){box-sizing:border-box;height:44px!important;min-height:44px!important;border-radius:var(--r2)!important}
+html .app-shell[data-page] .header :is(.icon-button:not(.account-link),#wb-boost){width:44px!important;min-width:44px!important;border:1px solid var(--line)!important}
+html .app-shell[data-page] .header :is(.search-trigger,#wb-boost)>:is(span,kbd){display:none!important}
+html .app-shell[data-page] .header :is(.mode-nav,.wallet-assembly,#wb-boost){padding:3px!important;border:1px solid var(--line)!important}
+html .app-shell[data-page] .header .mode-nav :is(a,#wb-boost),html .app-shell[data-page] .header .wallet-assembly :is(summary,.wallet-primary,#wb-boost){box-sizing:border-box;height:36px!important;min-height:36px!important;border-radius:var(--r1)!important}
+html .app-shell[data-page] .header .wallet-assembly .wallet-control{height:36px}
+html .app-shell[data-page] .header .head-actions{gap:var(--s2)!important}
+html .app-shell .header .wb-dock-button{display:inline-grid;place-items:center}
+@media (max-width:740px){html .app-shell[data-page] .header :is(.wb-dock-button,#wb-boost){display:none!important}}
+@media (min-width:741px){html .app-shell.wb-docked-tools :is(.dock-tools,#wb-boost){display:none!important}}
+@media (min-width:741px) and (max-width:1050px){
+  html .app-shell[data-page] .header :is(.head-row,#wb-boost){display:flex!important;align-items:center;gap:var(--s3)!important;height:68px!important;min-height:68px!important;padding:0 var(--gutter)!important}
+  html .app-shell[data-page] .header .head-dock{order:0;display:flex;align-items:center;gap:var(--s2);margin:0!important;padding:0!important;width:auto!important;flex:none}
+  html .app-shell[data-page] .header :is(.head-inner,#wb-boost){order:1;display:flex!important;align-items:center;gap:var(--s3);flex:1;min-width:0;margin:0!important;padding:0!important;width:auto!important}
+  html .app-shell[data-page] .header .brand{margin-right:auto}
+  html .app-shell[data-page] .header .head-actions{margin-left:auto}
+  html,html body,html .app-shell[data-page]{--head:68px!important}
+}
+@media (min-width:741px) and (max-width:899px){
+  html .app-shell[data-page] .header :is(.mode-nav,#wb-boost){display:none!important}
+  html .app-shell[data-page] .header .brand :is(img,svg){max-width:84px}
+}
+
+/* ================= side menu and phone menu ================= */
+html .app-shell[data-page] :is(.sidebar,#wb-boost){padding-inline:var(--s3)!important}
+html :is(.app-shell,.menu-dialog,#menu-dialog) .side-links :is(.rail-group>a,.rail-group>button,.wb-mode-items>a,.rail-group>summary,#wb-boost){box-sizing:border-box;height:40px!important;min-height:40px!important;margin-inline:0!important;padding:0 var(--s3)!important;gap:var(--s3)!important;border:0!important;border-radius:var(--r1)!important;background:transparent!important;box-shadow:none!important;transform:none!important;translate:none!important;scale:none!important;transition:background-color .15s,color .15s!important}
+html #menu-dialog .side-links :is(.rail-group>a,.rail-group>button,.wb-mode-items>a,.rail-group>summary,#wb-boost){height:44px!important;min-height:44px!important}
+html .side-links :is(a,button,summary):is(*,#wb-boost) :is(.nav-motion,.rail-label,svg){transform:none!important;translate:none!important;scale:none!important}
+html .side-links :is(a,button,summary):is(*,#wb-boost)::before{content:none!important}
+html .side-links :is(a,button,summary) svg{transition:color .15s}
+html .side-links .rail-group:is(*,#wb-boost){padding-block:var(--s2)!important;margin:0!important}
+html .side-links :is(a[aria-current="page"],#wb-boost):is(*,#wb-boost){background:var(--active)!important;color:var(--ui-accent,#50b0ff)!important}
+html .side-links :is(a[aria-current="page"],#wb-boost) svg{color:var(--ui-accent,#50b0ff)!important}
+@media (hover:hover) and (pointer:fine){
+  html .side-links :is(.rail-group>a,.rail-group>button,.wb-mode-items>a,.rail-group>summary,#wb-boost):hover svg{color:var(--ui-accent,#50b0ff)!important}
+  html .side-links:not(.wb-gliding) :is(.rail-group>a,.rail-group>button,.wb-mode-items>a,.rail-group>summary,#wb-boost):not([aria-current]):hover{background:var(--hover)!important}
+
+  /* the same hover everywhere else you can navigate: tint, no movement */
+  html .app-shell[data-page] .header :is(.icon-button:not(.account-link),.mode-nav a:not([aria-current]),.wallet-summary,#wb-boost):hover,
+  html .app-shell[data-page] .stage :is(.tool-select,.small-action,.category-card,.shelf-arrows button,.preview-link,.preview-page-nav a,.info-list a,.activity-filters button:not([aria-pressed="true"]),#wb-boost):hover,
+  html :is(#profile-menu .profile-menu-links>:not(.wb-member),.wallet-option,.wb-cashier-nav>button,#search-dialog button:not([aria-pressed="true"]):not([aria-selected="true"]),#chat-dialog :is(.royal-chat-rules,.chat-room-trigger,.chat-head>button),#wb-boost):hover{background-color:var(--hover)!important;background-image:none!important;translate:none!important;scale:none!important;box-shadow:none!important}
+  html .app-shell[data-page] .header :is(.icon-button:not(.account-link),#wb-boost):hover svg{color:var(--ui-accent,#50b0ff)!important}
+  html .app-shell[data-page] .header :is(.icon-button,#wb-boost):hover :is(svg,img),html .app-shell[data-page] .stage .category-card:is(*,#wb-boost):hover svg{translate:none!important;scale:none!important;rotate:none!important;transform:none!important}
+  html .app-shell[data-page] .header :is(.account-link,#wb-boost):hover{box-shadow:0 0 0 2px var(--line-strong)!important}
+  html .app-shell[data-page] :is(.wallet-primary,.wb-promo-cta,.primary-action,.mode-nav a[aria-current],#wb-boost):hover{filter:brightness(1.07);translate:none!important;scale:none!important}
+  html .app-shell[data-page] .stage .category-card:is(*,#wb-boost):hover{border-color:var(--line-strong)!important}
+}
+html .app-shell[data-page] .header :is(.wb-dock-button[aria-expanded="true"],#wb-boost){background-color:var(--active)!important;border-color:var(--line-strong)!important}
+html .app-shell[data-page] .header .wb-dock-button[aria-expanded="true"] svg{color:var(--ui-accent,#50b0ff)}
+
+/* ================= game cards: padded frame with a border, identical in lobby, pages and search ================= */
+html :is(.app-shell[data-page] .stage,.library-dialog) .game>:is(a,#wb-boost){box-sizing:border-box;display:block;padding:6px!important;border:1px solid var(--line)!important;border-radius:var(--r2)!important;background:var(--page-surface)!important;box-shadow:none!important;translate:none!important;scale:none!important;transform:none!important;overflow:hidden;transition:border-color .15s,background-color .15s!important}
+html :is(.app-shell[data-page] .stage,.library-dialog) .game>a>:is(.cover,#wb-boost){border-radius:var(--r1)!important;overflow:hidden;margin:0!important;width:100%!important}
+html :is(.app-shell[data-page] .stage,.library-dialog) .game :is(.game-name,.game-provider,.wb-playing,#wb-boost){margin-inline:0!important;padding-inline:2px!important}
+html :is(.app-shell[data-page] .stage,.library-dialog) .game :is(.game-provider,#wb-boost){padding-bottom:2px!important}
+html :is(.app-shell[data-page] .stage,.library-dialog) .game :is(.wb-playing,#wb-boost){margin-top:2px!important;padding-bottom:2px!important}
+html :is(.app-shell[data-page] .stage,.library-dialog) .game>:is(a,#wb-boost):focus-visible{outline:2px solid var(--ui-accent,#50b0ff);outline-offset:-2px}
+@media (hover:hover) and (pointer:fine){
+  html :is(.app-shell[data-page] .stage,.library-dialog) .game>:is(a,#wb-boost):hover{border-color:var(--line-strong)!important;background:color-mix(in srgb,var(--ui-accent,#50b0ff) 10%,var(--page-surface))!important}
+}
+
+/* ================= pop-ups ================= */
+html :is(#search-dialog,#game-filters-dialog,#game-categories-dialog,#wb-cashier,#notification-dialog,#profile-menu,.wallet-popover,.chat-player-dialog,.staff-demo-dialog,.rain-rules-dialog,#support-panel,#wb-boost){border-radius:var(--r3)!important;border:1px solid var(--line)!important}
+@media (max-width:600px){html #search-dialog:is(*,#wb-boost){border-radius:var(--r3) var(--r3) 0 0!important}}
+html :is(#search-dialog,#game-filters-dialog,#game-categories-dialog,#wb-cashier,#notification-dialog,#profile-menu,#wb-boost) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,.wb-select-trigger,.dialog-head button,.wb-cashier-close,#wb-boost){border-radius:var(--r2)!important}
+html #search-dialog :is([role=tab],[aria-pressed],#wb-boost){border-radius:var(--r1)!important}
+html :is(.wallet-option,.wb-cashier-nav>button,#profile-menu .profile-menu-links>*,.wb-chip,#wb-boost):is(*,#wb-boost){border-radius:var(--r1)!important}
+html :is(.wb-wallet-balance,.wb-member,.wb-reward,#wb-wallet-pane-deposit .wb-cashier-grid>button,#wb-boost):is(*,#wb-boost){border-radius:var(--r2)!important}
+html .library-dialog :is(ul:has(>li.game),#wb-boost){gap:var(--s3)!important}
+
+/* ================= chat ================= */
+html #chat-dialog .royal-chat :is(.chat-head,#wb-boost){padding-inline:var(--s3)!important}
+html #chat-dialog .royal-chat .chat-rain-disclosure:is(*,#wb-boost){flex:none;margin:0 var(--s3)!important;padding:var(--s2) 0!important}
+html #chat-dialog .royal-chat .chat-rain-disclosure>summary:is(*,#wb-boost){min-height:36px;border-radius:var(--r2)!important;padding-inline:var(--s3)!important}
+html #chat-dialog .royal-chat .rain-pool:is(*,#wb-boost){margin-top:var(--s2)!important;padding:var(--s3)!important;gap:var(--s2)!important;border-radius:var(--r2)!important;border:1px solid var(--line)!important}
+html #chat-dialog :is(.rain-join,.rain-fund-button,#wb-boost){height:36px!important;min-height:36px!important;border-radius:var(--r1)!important}
+html #chat-dialog .royal-chat .sim-chat-feed:is(*,#wb-boost){flex:1 1 0!important;min-height:0!important;padding:var(--s2) var(--s3)!important;gap:var(--s2)!important;overscroll-behavior:contain}
+html #chat-dialog .royal-chat .sim-chat-feed>li:is(*,#wb-boost){padding:var(--s2) var(--s3)!important;column-gap:var(--s2)!important;border-radius:var(--r2)!important}
+html #chat-dialog .royal-chat .royal-chat-foot:is(*,#wb-boost){flex:none;padding:var(--s3) var(--s3) var(--s2)!important;gap:var(--s1)!important}
+html #chat-dialog .royal-composer-row:is(*,#wb-boost){border-radius:var(--r2)!important}
+@media (max-height:620px){
+  html #chat-dialog .royal-chat .rain-pool-actions:is(*,#wb-boost),html #chat-dialog .royal-chat .rain-pool-main:is(*,#wb-boost) button{display:none!important}
+}
+/* mouse: reply and react buttons float over the message, so the text keeps the full width */
+@media (hover:hover) and (pointer:fine){
+  html #chat-dialog .royal-chat .sim-chat-feed>li:is(*,#wb-boost){grid-template-columns:29px minmax(0,1fr)!important}
+  html #chat-dialog .sim-chat-feed>li>.message-actions:is(*,#wb-boost){position:absolute!important;top:calc(-1 * var(--s2))!important;right:var(--s2)!important;z-index:2;padding:2px;border:1px solid var(--line);border-radius:var(--r1)!important;background:var(--page-surface);box-shadow:0 6px 14px -8px #000}
+  html #chat-dialog .sim-chat-feed>li:is(:hover,:focus-within)>.message-actions:is(*,#wb-boost){opacity:1!important}
+  html #chat-dialog .sim-chat-feed>li:not(:hover):not(:focus-within)>.message-actions:is(*,#wb-boost){opacity:0!important;pointer-events:none}
+}
+/* tablets and small laptops: a full-height drawer under the header */
+@media (min-width:741px) and (max-width:1279px){
+  html body>dialog#chat-dialog.preview-dock[open]:not(:modal):is(*,#wb-boost){inset:var(--wb-top,76px) 0 0 auto!important;width:360px!important;max-width:calc(100vw - 48px)!important;height:auto!important;max-height:none!important;margin:0!important;border:0!important;border-left:1px solid var(--line)!important;border-radius:0!important;box-shadow:-24px 0 48px -24px #000c!important}
+  html body[data-wb-chat][data-wb-chat]>dialog.support-panel:is(*,#wb-boost){right:372px!important}
+}
+/* phones: from the header down to the bottom bar, no gap */
+@media (max-width:740px){
+  html body>dialog#chat-dialog[open]:is(*,#wb-boost){inset:var(--wb-top,72px) 0 var(--wb-bottom,0px) 0!important;width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important}
+}
+/* very short screens (phones held sideways): full height, messages first */
+@media (max-height:520px){
+  html body>dialog#chat-dialog.preview-dock[open]:not(:modal):is(*,#wb-boost){inset:0 0 0 auto!important;width:min(420px,100vw)!important;z-index:200!important;height:auto!important}
+  html #chat-dialog .royal-chat .chat-head:is(*,#wb-boost,#wb-boost2){height:48px!important;min-height:48px!important;padding-block:2px!important}
+  html #chat-dialog .royal-chat :is(.chat-rain-disclosure,.staff-demo-footer,#wb-boost):is(*,#wb-boost){display:none!important}
+  html #chat-dialog .royal-chat .royal-chat-foot:is(*,#wb-boost){padding:var(--s2) var(--s3)!important}
+}
+html #chat-dialog[open] .chat-panel:is(*,#wb-boost){height:100%!important;max-height:100%!important}
+@media (min-width:741px){
+  html body>dialog#support-panel:is(*,#wb-boost){inset:calc(var(--wb-top,76px) + 8px) var(--s3) auto auto!important}
+}
+@media (min-width:1280px){
+  html body[data-wb-chat][data-wb-chat]>dialog#support-panel:is(*,#wb-boost){right:calc(var(--chat-width) + 12px)!important}
+}
+
+/* appearance picker and phone banner on the same scale */
+html .wb-appearance button:is(*,#wb-boost){border-radius:var(--r2)!important;border-color:var(--line)}
+html .wb-appearance button[aria-pressed="true"]:is(*,#wb-boost){border-color:var(--line-strong)}
+html .app-shell .category-tiles .category-card[aria-pressed="true"] svg{color:var(--ui-accent,#50b0ff)}

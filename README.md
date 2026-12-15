@@ -1,6 +1,13 @@
-# WhaleBet lobby v97
+# WhaleBet lobby v98
 
-## New in v97
+## New in v98
+- **Faster.** Eight page-level CSS rules (`html:has(...)`, `body:has(...)`, and a `.catalog:has(...)` rule) made the browser re-style the whole page, about 3,500 elements, every time anything was added anywhere. On the home page the live-wins ticker and chat feed trigger that several times a second. They are now plain flags on `html`, `body` and `.catalog`, set by `v98.js`. Idle style work on the home page fell from about 430 ms to about 20 ms per 4 seconds in the test browser. Smaller fixes: the player-count dots no longer animate forever (119 loops), the chat-open check is cached, and the mount hook runs at most 2.5 times a second.
+- **Game card hover.** Rebuilt on Gamdom's model. The whole card (cover, name, Play / Demo overlay) is one element that lifts 5 px in 150 ms ease-out, so the overlay can no longer start late. The overlay now has exactly the cover's corner radius (it was 12 px over a 10 px cover). The extra card backing, drop shadow, image zoom and light sweep are gone. Cards that are not available in your region do not lift.
+- **Wallet.** 840 x 660 (was 960 x 780), rail 196 wide, list 264 high. Mouse wheel and touch scrolling now work: the site's modal lock blocks scrolling in any dialog that is not marked `data-modal-scroll`, and the wallet body now is. The coin stack on the balance card is 28 px round chips, centered. The header balance coin was 4 px off centre inside its circle and is fixed.
+- **Dropdowns.** The footer language select (and the staff Room select) now use the same custom dropdown as the sort and filter lists. No native select is left.
+- **Main banners.** No looping motion: image drift, floating coins and tickets, the headline shimmer, entry fades, the hover zoom and sheen, and the count-up are removed. The text lines still take turns and the dots still slide.
+
+## Earlier: v97
 - **Wallet reworked.** Left rail with three tabs: Deposit, Withdraw and Vault. Buy and Redeem are gone. Phone: the tabs sit above the content as a three-part selector.
 - **One scrollable crypto list**, no popups or nested panels. Search at the top, then Popular, More popular and All cryptos with sticky section headers. A chosen crypto collapses to a single row with Change; the network and address steps open below it one at a time. Withdraw and Vault also have a Hide zero balances switch.
 - **Vault.** Move money between the wallet and a separate vault balance, per crypto, instantly and free. Vault money cannot be bet or withdrawn until it is moved back. The header balance follows the vault. Quick 25/50/75% and Max chips and the last transfers are shown. Stored in `wb.vault.v1` (`vault.js`).
@@ -16,7 +23,7 @@
   - Cash: Deposit 1 currency -> 2 payment method (Card, Apple Pay, Google Pay, Bank transfer, Swapped) -> 3 amount. Withdraw: Bank transfer, Card or Swapped, with account holder and IBAN for a bank transfer.
   - Steps stay locked until the one before is done.
 - **Hide zero balances** switch (default on) in the header balance list and in the Withdraw coin list.
-- **Game card hover** runs on one 300 ms timing: lift, shadow and the Play / Demo overlay start and finish together.
+- **Game card hover** runs on one 150 ms timing: the whole card, including the Play / Demo overlay, lifts 5 px as one element.
 - Tip tab removed from the wallet (tips were removed from the product).
 - Addresses and balances are placeholders until the payment processor and the account system exist.
 

@@ -1,0 +1,118 @@
+/* v87: menu effects, pop-up motion, hovers and the new panels. */
+:root{--wb-ease:cubic-bezier(.33,1,.68,1);--wb-spring:cubic-bezier(.22,1.2,.36,1);--wb-acc:var(--ui-accent,#50b0ff)}
+.wb-ico{width:20px;height:20px;flex:none}
+
+/* ---------- side menu ---------- */
+html .side-links{position:relative}
+.wb-glide{position:absolute;left:0;top:0;z-index:0;pointer-events:none;opacity:0;border-radius:8px;background:var(--hover);
+  transition:translate .18s var(--wb-ease),height .15s var(--wb-ease),width .15s var(--wb-ease),opacity .15s}
+.wb-gliding>.wb-glide{opacity:1}
+html .app-shell .side-links :is(.rail-group>a,.rail-group>button,.wb-mode-items>a,summary,#wb-boost),
+html .menu-dialog .side-links :is(.rail-group>a,.rail-group>button,.wb-mode-items>a,summary,#wb-boost){position:relative;z-index:1}
+html .side-links.wb-gliding :is(.rail-group>a,.rail-group>button,.wb-mode-items>a,summary,#wb-boost):hover{background-color:transparent!important;background-image:none!important}
+html .side-links details[open]>.wb-mode-items>a{animation:wb-row .24s var(--wb-ease) backwards}
+html .side-links details[open]>.wb-mode-items>a:nth-child(2){animation-delay:.025s}
+html .side-links details[open]>.wb-mode-items>a:nth-child(3){animation-delay:.05s}
+html .side-links details[open]>.wb-mode-items>a:nth-child(4){animation-delay:.075s}
+html .side-links details[open]>.wb-mode-items>a:nth-child(n+5){animation-delay:.1s}
+.wb-tip{position:fixed;z-index:2147483000;pointer-events:none;translate:-6px -50%;opacity:0;padding:8px 12px;border-radius:9px;white-space:nowrap;
+  font:700 13px/18px Manrope,system-ui,sans-serif;color:#fff;background:var(--page-top,#2a2c35);box-shadow:0 10px 24px -8px #000c,inset 0 0 0 1px #ffffff14;transition:opacity .14s,translate .18s var(--wb-ease)}
+.wb-tip::before{content:"";position:absolute;left:-4px;top:50%;width:8px;height:8px;margin-top:-4px;rotate:45deg;background:inherit}
+.wb-tip.is-on{opacity:1;translate:0 -50%}
+
+/* ---------- pop-ups open with motion ---------- */
+@keyframes wb-pop{from{opacity:0;scale:.96;translate:0 10px}}
+@keyframes wb-drop{from{opacity:0;scale:.96;translate:0 -8px}}
+@keyframes wb-from-right{from{opacity:.4;translate:100% 0}}
+@keyframes wb-row{from{opacity:0;translate:-8px 0}}
+@keyframes wb-fade{from{opacity:0}}
+html :is(#search-dialog,#game-filters-dialog,#game-categories-dialog,#wb-cashier,#notification-dialog,.chat-player-dialog,.rain-rules-dialog)[open]{animation:wb-pop .24s var(--wb-ease)}
+html #profile-menu[open]{animation:wb-drop .2s var(--wb-ease);transform-origin:top right}
+html .wallet-control[open]>.wallet-popover{animation:wb-drop .2s var(--wb-ease);transform-origin:top center}
+html dialog[open]:not(#chat-dialog)::backdrop{animation:wb-fade .24s;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+
+/* ---------- header rewards button and panel ---------- */
+html .app-shell .header .wb-rewards-trigger{display:inline-grid;place-items:center}
+@media (max-width:1050px){html .app-shell .header .wb-rewards-trigger{display:none}}
+.wb-rewards{box-sizing:border-box;position:fixed;inset:0 0 0 auto;margin:0;width:min(384px,100vw);height:100dvh;max-height:none;max-width:100vw;padding:0 16px 20px;overflow-y:auto;border:0;border-left:1px solid var(--wb-edge,#ffffff14);color:#fff;background:var(--page-rail,#191b25);font-family:Manrope,system-ui,sans-serif}
+.wb-rewards::backdrop{background:#0009}
+.wb-rewards[open]{animation:wb-from-right .28s var(--wb-ease)}
+.wb-rewards-head{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:16px 0 12px;background:inherit}
+.wb-rewards-head h2{display:flex;align-items:center;gap:10px;margin:0;font-size:18px}
+.wb-rewards-head .wb-ico{color:var(--wb-acc)}
+.wb-rewards-close{width:36px;height:36px;border:0;border-radius:10px;background:var(--page-surface,#23252e);color:inherit;font-size:22px;line-height:1;cursor:pointer}
+.wb-rewards-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.wb-reward{display:flex;flex-direction:column;gap:6px;min-height:124px;padding:14px;border-radius:14px;color:inherit;text-decoration:none;background:var(--page-surface,#23252e);box-shadow:inset 0 0 0 1px #ffffff0d;transition:translate .18s var(--wb-ease),box-shadow .18s;animation:wb-pop .3s var(--wb-ease) backwards;animation-delay:calc(var(--i)*35ms)}
+.wb-reward .wb-ico{width:30px;height:30px;margin-bottom:auto;color:var(--wb-acc);transition:scale .22s var(--wb-spring),rotate .22s var(--wb-spring)}
+.wb-reward strong{font-size:14px;line-height:18px}
+.wb-reward span{font-size:12px;line-height:16px;opacity:.72}
+.wb-reward:focus-visible{box-shadow:inset 0 0 0 2px var(--wb-acc)}
+@media (hover:hover) and (pointer:fine){
+  .wb-reward:hover{translate:0 -3px;box-shadow:inset 0 0 0 1px var(--wb-acc),0 12px 22px -14px #000}
+  .wb-reward:hover .wb-ico{scale:1.12;rotate:-6deg}
+}
+
+/* member card (rewards panel and profile menu) */
+html .wb-member,html #profile-menu .profile-menu-links>a.wb-member{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;color:inherit;text-decoration:none;background:linear-gradient(135deg,color-mix(in srgb,var(--wb-acc) 18%,var(--page-surface,#23252e)),var(--page-surface,#23252e) 65%)}
+.wb-member img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}
+.wb-member-body{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
+.wb-member-top,.wb-member-meta{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.wb-member-top strong{font-size:14px}
+.wb-member-top em{font-style:normal;font-size:10px;padding:2px 6px;border-radius:5px;background:#ffffff1a;white-space:nowrap}
+.wb-member-meta{font-size:11px;opacity:.75;flex-wrap:wrap;row-gap:0;white-space:nowrap}
+.wb-bar{display:block;height:6px;border-radius:6px;background:#ffffff1f;overflow:hidden}
+.wb-bar i{display:block;height:100%;border-radius:inherit;background:var(--wb-acc);transform-origin:left;animation:wb-grow .7s var(--wb-ease)}
+@keyframes wb-grow{from{scale:0 1}}
+html #profile-menu .profile-menu-links>:is(.wb-profile-row,#wb-boost){display:grid;grid-template-columns:18px 1fr 14px;align-items:center;gap:8px;width:100%;min-height:44px;margin:0;padding:0 9px;border:0;border-radius:8px;background-color:transparent;color:inherit;font:760 13px/20px Onest,Manrope,system-ui,sans-serif;text-align:left;text-decoration:none;cursor:pointer}
+html #profile-menu .profile-menu-links>.wb-profile-row>svg{width:18px;height:18px}
+html #profile-menu .profile-menu-links>.wb-profile-row>svg:last-child{width:14px;height:14px}
+html #profile-menu{max-height:calc(100dvh - 84px);overflow-y:auto}
+
+/* ---------- wallet: balance, filters, tiles ---------- */
+.wb-wallet-top{margin-bottom:14px}
+.wb-wallet-balance{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;padding:12px 14px;border-radius:12px;background:var(--page-surface,#23252e)}
+.wb-wallet-balance strong{font-size:18px;font-variant-numeric:tabular-nums}
+.wb-chips{display:flex;gap:6px;flex-wrap:wrap}
+html #wb-cashier .wb-chip{width:auto;min-height:34px;padding:6px 14px;border:0;border-radius:9px;background:var(--page-surface,#23252e);color:inherit;font:700 13px/18px inherit;cursor:pointer;transition:background-color .16s,color .16s}
+html #wb-cashier .wb-chip:hover{background:var(--ui-hover,#2e3546)}
+html #wb-cashier .wb-chip[aria-pressed="true"]{background:var(--wb-acc);color:#06121f}
+html #wb-cashier [data-wallet-pane] section[hidden]{display:none!important}
+html #wb-cashier #wb-wallet-pane-deposit .wb-cashier-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+html #wb-cashier #wb-wallet-pane-deposit .wb-cashier-grid>button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:84px;padding:10px 6px;text-align:center;border-radius:12px;transition:translate .18s var(--wb-ease),box-shadow .18s,background-color .16s;animation:wb-pop .26s var(--wb-ease) backwards}
+html #wb-cashier #wb-wallet-pane-deposit .wb-cashier-grid .wb-cashier-icon{width:34px;height:34px;display:grid;place-items:center;margin:0}
+html #wb-cashier #wb-wallet-pane-deposit .wb-cashier-grid .wb-cashier-icon img{width:30px;height:30px}
+@media (hover:hover) and (pointer:fine){
+  html #wb-cashier #wb-wallet-pane-deposit .wb-cashier-grid>button:hover{translate:0 -3px;box-shadow:inset 0 0 0 1px var(--wb-acc)}
+}
+
+/* ---------- player counts ---------- */
+.wb-playing{display:flex;align-items:center;gap:6px;padding:0 9px 9px;margin-top:-5px;font-size:11px;line-height:14px;font-weight:600;opacity:.85;white-space:nowrap;overflow:hidden}
+.wb-playing::before{content:"";width:6px;height:6px;border-radius:50%;flex:none;background:#3ddc84;box-shadow:0 0 0 3px #3ddc8426}
+.wb-sample-note{margin-left:10px;padding:3px 8px;border-radius:6px;font-size:11px;font-weight:700;letter-spacing:0;text-transform:none;vertical-align:middle;background:#ffffff14;opacity:.75;white-space:nowrap}
+
+/* ---------- recently played comes first once there is history ---------- */
+html body .app-shell .catalog[data-wb-recent]:not(#wb-n1)>*{order:3}
+html body .app-shell .catalog[data-wb-recent]:not(#wb-n1)>.catalog-controls{order:0}
+html body .app-shell .catalog[data-wb-recent]:not(#wb-n1)>.collections{order:1}
+html body .app-shell .catalog[data-wb-recent]:not(#wb-n1)>.wb-first-shelf{order:2}
+
+/* ---------- phones: one swipeable offer banner ---------- */
+.wb-dots{display:none}
+@media (max-width:600px){
+  html .app-shell[data-page] :is(.wb-promo-deck,#wb-boost){display:flex!important;overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;gap:10px!important;height:auto!important;min-height:0!important}
+  html .app-shell[data-page] .wb-promo-deck::-webkit-scrollbar{display:none}
+  html .app-shell[data-page] .wb-promo-deck>:is(.wb-promo-card,#wb-boost){flex:0 0 100%!important;width:100%!important;height:164px!important;min-height:164px!important;scroll-snap-align:start}
+  html .app-shell[data-page] .wb-promo-card :is(h2,#wb-boost){font-size:21px!important;line-height:25px!important}
+  html .app-shell[data-page] .wb-promo-card :is(p,#wb-boost){font-size:12.5px!important;line-height:17px!important}
+  html .app-shell .wb-dots{display:flex;justify-content:center;gap:2px;margin:-2px 0}
+  html .app-shell .wb-dots button{width:28px;height:20px;min-height:0;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+  html .app-shell .wb-dots button::before{content:"";width:6px;height:6px;border-radius:6px;background:#ffffff4d;transition:width .2s var(--wb-ease),background-color .2s}
+  html .app-shell .wb-dots button[aria-current]::before{width:18px;background:var(--wb-acc)}
+  .wb-sample-note{display:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html :is(dialog,.wallet-popover,.wb-mode-items>a,.wb-reward,.wb-bar i,#wb-wallet-pane-deposit button,#wb-boost),html dialog::backdrop{animation:none!important}
+  .wb-glide,.wb-tip,.wb-reward{transition:none!important}
+}
+html .library-dialog .wb-playing{margin-top:1px;padding-bottom:7px}
