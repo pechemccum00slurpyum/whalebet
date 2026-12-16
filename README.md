@@ -1,6 +1,17 @@
-# WhaleBet lobby v100
+# WhaleBet lobby v101
 
-## New in v100
+## New in v101
+- **Game cards are bigger.** Six cards across on desktop (it was eight): 182 px wide at 1440 and 205 px at 1920 (it was 134 and 151). Five across below 1360 px, four and a quarter on tablets, about three on phones. The cover is a little taller (25:32), the art sits on the content edge like the banners and headings, and the gap between cards is one value (12 px, 8 px on phones).
+- **Sidebar spacing.**
+  - The highlighted group (Weekly Leaderboard, VIP Club, Promotions, Free Money) has the same 4 px padding on all four sides, its rows are the same height and icon column as every other row, and in the collapsed rail the rows are 40 x 40 inside the pill instead of 41 px wide with 1 px on the right.
+  - Groups are 8 px apart, the top and bottom of the rail are 16 px, and the Casino and Sports rows no longer have an extra 3 px / 1 px inside their lists.
+  - The Casino and Sports labels and the arrows line up with every other row.
+  - The tooltip in the collapsed rail opens 8 px outside the rail for every row and is centred on the row.
+- **FAQ.** Intro padding 24, list padding 8, rows 8 apart, row padding 16; the open answer lines up with the question text and keeps 16 px at the bottom and right. On phones the title, the row numbers and the links share one left edge.
+- **Chat.** The language list now opens over the whole chat width (12 px side margin, 8 px under the button), is opaque, sits above the chat and dims the messages while it is open. Footer padding is 12 on every side with 8 between the input and the Rules button. The floating chat and support buttons are 24 px from the bottom and the right content edge, 12 px apart.
+- Everything from v100 is kept.
+
+## Earlier: v100
 - **Compact wallet, desktop and phone.** One dialog, 860 px wide and about 560 px tall for a deposit (it was 840 x 660). A 232 px rail holds the title, the Deposit / Withdraw / Vault tabs and your balance. The main side has the title, a Crypto | Cash switch and two fields side by side: **Select coin** and **Select network**.
 - **Dropdowns instead of a stepper.** Each field opens a scrollable list under the pair (264 px tall, wheel and touch scrolling work). The coin list has search, Popular, More popular and All cryptos, balances, and (withdraw and vault) the hide-zero-balances switch. Network stays disabled until a coin is chosen, opens by itself after a multi-network coin, and is picked automatically for single-network coins. Escape closes the list first, the dialog second.
 - **Deposit.** One card with the QR (136 px on desktop, up to 200 px on phones), the address with copy, coin and network, a warning and a hint. Withdraw: address, amount with Max, available balance. Cash: Currency and Method dropdowns (9 currencies; bank transfer, card, Swapped), amount with presets, account holder and IBAN. Vault: compact totals, Move to vault / Move to wallet, coin and amount, 25 / 50 / 75 % chips and the last 4 transfers.

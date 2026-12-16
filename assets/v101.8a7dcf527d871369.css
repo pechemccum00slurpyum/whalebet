@@ -1,0 +1,56 @@
+/* v101: equal spacing in the FAQ, the chat footer and dock; chat language list sits above the chat and dims it */
+
+/* ---- FAQ: one padding scale (24 intro, 8 list, 16 rows), one text edge ---- */
+html body .wb-faq .wb-faq-intro:not(#wb-n1):not(#wb-n2){padding:24px!important}
+html body .wb-faq .wb-faq-questions:not(#wb-n1):not(#wb-n2){display:grid;gap:8px;padding:8px}
+html body .wb-faq .wb-faq-questions>details:not(#wb-n1):not(#wb-n2){margin:0!important;padding:0!important;border-radius:12px;overflow:hidden}
+html body .wb-faq details>summary:not(#wb-n1):not(#wb-n2){display:flex;align-items:center;gap:10px;min-height:52px;padding:16px!important;border-radius:0;margin:0}
+html body .wb-faq details[open]>summary:not(#wb-n1):not(#wb-n2){padding-bottom:8px!important}
+html body .wb-faq details>summary:not(#wb-n1):not(#wb-n2):hover{background:rgba(157,175,208,.05)}
+html body .wb-faq .wb-faq-number:not(#wb-n1):not(#wb-n2){flex:none;width:22px}
+html body .wb-faq details>summary>span:nth-child(2):not(#wb-n1):not(#wb-n2){flex:1;min-width:0}
+html body .wb-faq .wb-faq-toggle:not(#wb-n1):not(#wb-n2){flex:none;display:grid;place-items:center;width:20px;height:20px;margin:0;padding:0;font-size:18px;line-height:20px}
+html body .wb-faq .wb-faq-answer:not(#wb-n1):not(#wb-n2){padding:0 16px 16px 48px!important;margin:0}
+html body .wb-faq .wb-faq-links:not(#wb-n1):not(#wb-n2){padding:0 25px!important}
+
+/* ---- Chat footer: 12 px on every side, 8 px between rows ---- */
+html body .royal-chat .royal-chat-foot:not(#wb-n1):not(#wb-n2),
+html body #chat-dialog .royal-chat .royal-chat-foot:not(#wb-n1):not(#wb-n2){display:grid;row-gap:8px!important;gap:8px!important;padding:12px!important}
+html body .royal-chat .royal-chat-foot .staff-demo-footer:not(#wb-n1):not(#wb-n2){display:flex;margin:0;padding:0}
+html body .royal-chat .royal-chat-foot .royal-chat-rules:not(#wb-n1):not(#wb-n2){min-height:32px;padding:0 8px!important;gap:8px;margin:0;margin-inline-start:0}
+
+/* ---- Floating chat / support buttons: 24 px from the page edge and the chat, 12 px apart ---- */
+@media(min-width:701px){
+  html body .wb-dock:not(#wb-n1){right:calc(24px + var(--wb-chat-w,0px));bottom:24px;gap:12px}
+}
+
+/* ---- Chat language list: full chat width, opaque, above everything, chat body dimmed ---- */
+html body .sim-chat .chat-head:not(#wb-n1){position:relative}
+html body .sim-chat .chat-head .chat-room-picker:not(#wb-n1):not(#wb-n2){position:static!important;z-index:auto!important}
+html body .sim-chat .chat-room-options:not(#wb-n1):not(#wb-n2){position:absolute;top:calc(100% - 8px);left:12px;right:12px;width:auto;z-index:5;padding:8px;max-height:min(60dvh,372px);background:#161d2c;border:1px solid rgba(160,186,235,.16);border-radius:14px;box-shadow:0 18px 40px rgba(5,9,18,.72)}
+html body .sim-chat .chat-room-options [role=group]:not(#wb-n1){display:grid;gap:4px}
+html body .sim-chat .chat-room-options button:not(#wb-n1):not(#wb-n2){min-height:44px;padding:0 12px;gap:12px;border-radius:10px}
+html body .sim-chat .chat-room-trigger:not(#wb-n1):focus-visible{outline:2px solid #7cc4ff;outline-offset:2px}
+html body .chat-panel.wb-lang-open .sim-chat-feed:not(#wb-n1){opacity:.28;pointer-events:none;transition:opacity .15s ease-out}
+
+/* ===== Sidebar rhythm: one 8px step between groups, 16px top and bottom, 40px rows ===== */
+html body .app-shell .sidebar:not(#wb-n1):not(#wb-n2){padding:16px 12px!important}
+html body .app-shell .sidebar .wb-rail-accent:not(#wb-n1):not(#wb-n2){padding:4px!important;margin:0!important;gap:0!important}
+html body .app-shell .sidebar .wb-rail-accent>a:not(#wb-n1):not(#wb-n2){padding-inline:8px!important;min-width:0;box-sizing:border-box;width:100%}
+html body .app-shell .sidebar .wb-all-sports:not(#wb-n1):not(#wb-n2){min-height:40px!important;height:40px!important;padding:0 12px!important;gap:12px!important}
+html body .app-shell .sidebar .wb-sport-anchor:not(#wb-n1):not(#wb-n2){height:auto}
+html body .app-shell .sidebar .wb-mode-items:not(#wb-n1):not(#wb-n2){padding:0!important;margin:0!important}
+html body .app-shell:not([data-rail-open="false"]) .sidebar .rail-group>summary:not(#wb-n1):not(#wb-n2){grid-template-columns:17px minmax(0,1fr) 12px!important;column-gap:12px!important}
+html body .app-shell:not([data-rail-open="false"]) .sidebar .rail-group>summary>.rail-label:not(#wb-n1):not(#wb-n2){line-height:20px!important;height:20px!important}
+html body .app-shell .sidebar .rail-group>summary>.wb-mode-chevron:not(#wb-n1):not(#wb-n2){justify-self:center}
+
+/* ===== Bigger game cards: 6 across on desktop, taller portrait cover; fewer, larger cards on tablet and phone ===== */
+html body .app-shell .stage .shelf-grid:not(#wb-n1):not(#wb-n2){--shelf-gap:12px;--cols:6}
+html body .app-shell[data-page] .stage .game a>.cover:not(#wb-n1):not(#wb-n2),html body .library-dialog .game a>.cover:not(#wb-n1):not(#wb-n2){aspect-ratio:25/32}
+@media(max-width:1359px){html body .app-shell .stage .shelf-grid:not(#wb-n1):not(#wb-n2){--cols:5}}
+@media(max-width:1099px){html body .app-shell .stage .shelf-grid:not(#wb-n1):not(#wb-n2){--cols:4.25}}
+@media(max-width:700px){html body .app-shell .stage .shelf-grid:not(#wb-n1):not(#wb-n2){--shelf-gap:8px;--cols:3.28}}
+@media(max-width:420px){html body .app-shell .stage .shelf-grid:not(#wb-n1):not(#wb-n2){--cols:2.85}}
+/* card art sits on the content edge: no inner frame, one column gap that matches --shelf-gap */
+html body .app-shell[data-page] .stage .shelf-grid:not(#wb-n1):not(#wb-n2){column-gap:var(--shelf-gap)!important}
+html body .app-shell[data-page] .stage .shelf-grid .game>a:not(#wb-n1):not(#wb-n2){padding:0!important}
