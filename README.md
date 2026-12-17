@@ -1,7 +1,20 @@
-# WhaleBet lobby v101
+# WhaleBet lobby v102
 
-## New in v101
+## New in v102
+- **Game card hover.** The hover covers the whole card: a rounded plate sits behind cover, name and players line and the card lifts 5 px. **Favorite** moved into the hover menu (Play full width, then Favorite and Demo). Favorites use the same list as the Favourites page and show a toast.
+- **Sign in, sign up, password recovery and KYC.** One dialog with log in, sign up (strength meter, rules, 18+ and terms, promo code), six-digit e-mail code, welcome, reset password; a four-step identity verification with In review / Verified / Rejected screens. Open with `?modal=login|register|forgot|kyc`; "Log out" in the profile menu shows the signed-out header.
+- **Account.** Tabs Overview (personal information, verification, security, VIP progress, recent activity), Transactions (time, type, amount, status and a copyable transaction ID, filters, load more), Statistics, **Sessions** (devices, sign out, recent sign-ins) and Settings (preferences, notification channels, responsible gaming).
+- **Notifications.** A populated list with status chips, unread dots, All / Unread, Mark all as read and an unread counter on the bell (also on phones).
+- **Menu badges.** "New" on VIP Club and a count on Promotions in the sidebar, the collapsed rail and the phone bottom bar.
+- **Game page after Play.** Game bar (back, Real / Demo, balance, Deposit, Favorite, theater, full screen), 16:9 window with loading, running, error and low-balance states, info tabs.
+- **States and pages.** Skeletons, empty / error / success / warning blocks, toasts, offline banner; 404, 500, maintenance, region and coming-soon pages; `design-reference.html` lists every component. Preview states: `account.html?txstate=loading|empty|error#transactions`.
+- New copy is English only and needs the language table before launch.
+- Everything from v101 is kept.
+
+
+## Earlier: v101
 - **Game cards are bigger.** Six cards across on desktop (it was eight): 182 px wide at 1440 and 205 px at 1920 (it was 134 and 151). Five across below 1360 px, four and a quarter on tablets, about three on phones. The cover is a little taller (25:32), the art sits on the content edge like the banners and headings, and the gap between cards is one value (12 px, 8 px on phones).
+- **Hover overlay.** The Play / Demo overlay is now exactly the cover (same box, same 10 px radius) at every width; it was smaller than the card after the cards grew.
 - **Sidebar spacing.**
   - The highlighted group (Weekly Leaderboard, VIP Club, Promotions, Free Money) has the same 4 px padding on all four sides, its rows are the same height and icon column as every other row, and in the collapsed rail the rows are 40 x 40 inside the pill instead of 41 px wide with 1 px on the right.
   - Groups are 8 px apart, the top and bottom of the rail are 16 px, and the Casino and Sports rows no longer have an extra 3 px / 1 px inside their lists.
