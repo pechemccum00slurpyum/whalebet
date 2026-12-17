@@ -1,7 +1,11 @@
-# WhaleBet lobby v103
+# WhaleBet lobby v104
 
-## New in v103
-- **Chat.** Alert controls removed: no "Mute chat alerts" button, no unread badge on the chat button.
+## New in v104
+- **Game page (like Gamdom).** The game window comes first. One control bar sits under it: back, Real / Demo, Deposit (real mode), favorite, theater (not on phones) and full screen. The balance was removed here (it stays in the header). Name, provider and max win form a collapsible strip with Overview and Rules; the "My rounds" tab is gone because round history is native to each game.
+- **404 page.** Rebuilt inside the full site layout (header, menu, footer): whale-in-the-0 illustration, "This page took a dive", Back to lobby / Search games / Contact support, the requested path, four section cards and six popular games. Works from 1440 down to 390.
+- Everything from v103 is kept.
+
+## Carried over from v103- **Chat.** Alert controls removed: no "Mute chat alerts" button, no unread badge on the chat button.
 - **One colour scheme.** The Appearance picker is gone from the sidebar, profile menu and profile page. The middle scheme (Deep) is the only one and is fixed.
 - **Game card hover.** Darker overlay; Play is a solid blue button with a play icon, Favorite and Demo are outlined buttons with a clear hover state; name and provider are brighter.
 - **FAQ "What is Whalebet.com?".** A normal chevron (rotates when open) instead of +/x; rows, answer and links sit on the 4/8/12/16/24/32 spacing scale; answer aligns with the question text, also on phones.
