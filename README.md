@@ -1,11 +1,19 @@
-# WhaleBet lobby v102
+# WhaleBet lobby v103
 
-## New in v102
+## New in v103
+- **Chat.** Alert controls removed: no "Mute chat alerts" button, no unread badge on the chat button.
+- **One colour scheme.** The Appearance picker is gone from the sidebar, profile menu and profile page. The middle scheme (Deep) is the only one and is fixed.
+- **Game card hover.** Darker overlay; Play is a solid blue button with a play icon, Favorite and Demo are outlined buttons with a clear hover state; name and provider are brighter.
+- **FAQ "What is Whalebet.com?".** A normal chevron (rotates when open) instead of +/x; rows, answer and links sit on the 4/8/12/16/24/32 spacing scale; answer aligns with the question text, also on phones.
+- **Menu badges.** VIP Club no longer has a "New" badge; only the Promotions counter remains.
+- Everything from v102 is kept.
+
+## Carried over from v102
 - **Game card hover.** The hover covers the whole card: a rounded plate sits behind cover, name and players line and the card lifts 5 px. **Favorite** moved into the hover menu (Play full width, then Favorite and Demo). Favorites use the same list as the Favourites page and show a toast.
 - **Sign in, sign up, password recovery and KYC.** One dialog with log in, sign up (strength meter, rules, 18+ and terms, promo code), six-digit e-mail code, welcome, reset password; a four-step identity verification with In review / Verified / Rejected screens. Open with `?modal=login|register|forgot|kyc`; "Log out" in the profile menu shows the signed-out header.
 - **Account.** Tabs Overview (personal information, verification, security, VIP progress, recent activity), Transactions (time, type, amount, status and a copyable transaction ID, filters, load more), Statistics, **Sessions** (devices, sign out, recent sign-ins) and Settings (preferences, notification channels, responsible gaming).
 - **Notifications.** A populated list with status chips, unread dots, All / Unread, Mark all as read and an unread counter on the bell (also on phones).
-- **Menu badges.** "New" on VIP Club and a count on Promotions in the sidebar, the collapsed rail and the phone bottom bar.
+- **Menu badges.** A count on Promotions only (sidebar, collapsed rail, phone bottom bar). VIP Club has no badge.
 - **Game page after Play.** Game bar (back, Real / Demo, balance, Deposit, Favorite, theater, full screen), 16:9 window with loading, running, error and low-balance states, info tabs.
 - **States and pages.** Skeletons, empty / error / success / warning blocks, toasts, offline banner; 404, 500, maintenance, region and coming-soon pages; `design-reference.html` lists every component. Preview states: `account.html?txstate=loading|empty|error#transactions`.
 - New copy is English only and needs the language table before launch.
@@ -71,7 +79,7 @@
 - Game cards: provider name plus Play / Demo buttons on hover. Demo appends `demo=1` to the game URL; the real demo launch needs integration.
 - Games not offered in the visitor's region show a dimmed "Not available in your region" card (not clickable; the game page shows the same note). Sample rule: about one game in six. Set `window.WB_GEO_BLOCKED = ['pgsoft-FortuneRabbit', ...]` (game ids) before the scripts load to supply the real list.
 - Profile avatar ring shows progress to the next VIP level; VIP page has a "What's next" card.
-- Chat: unread count on the dock button, mute button in the chat header (`wb.chat.muted`), collapsed by default below 1600px. Keyboard: `/` search, `C` chat, `S` support. Support panel has "Report a problem".
+- Chat: no alert badge or mute button (chat notifications removed), collapsed by default below 1600px. Keyboard: `/` search, `C` chat, `S` support. Support panel has "Report a problem".
 - Wallet: "Last used" row on top of Deposit options (`wb.wallet.last`). No filter tabs.
 - Bonuses: expiry countdown on active bonuses (`window.WB_BONUSES` item field `endsAt`, ms or ISO date).
 - Sportsbook: "Repeat last bet" refills the slip with current odds.

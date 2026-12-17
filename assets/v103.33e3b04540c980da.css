@@ -1,0 +1,26 @@
+/* v103: clearer card hover menu, FAQ chevron, no appearance picker / chat alert controls */
+.wb-appearance,.wb-chat-mute,.wb-dock-badge{display:none!important}
+
+/* hover menu: darker overlay so the controls read, solid Play, outlined secondary buttons */
+html body :is(.app-shell[data-page] .stage,.library-dialog) .game .wb-qp:not(#wb-n1):not(#wb-n2){background:linear-gradient(180deg,rgba(7,10,20,.45) 0%,rgba(7,10,20,.8) 45%,rgba(7,10,20,.96) 100%)!important}
+html body :is(.app-shell[data-page] .stage,.library-dialog) .game .wb-qp-info:not(#wb-n1):not(#wb-n2){gap:2px;line-height:1.2}
+html body :is(.app-shell[data-page] .stage,.library-dialog) .game .wb-qp-info strong:not(#wb-n1):not(#wb-n2){font-size:14px;font-weight:800;color:#fff}
+html body :is(.app-shell[data-page] .stage,.library-dialog) .game .wb-qp-info small:not(#wb-n1):not(#wb-n2){font-size:12px;opacity:1;color:rgba(240,245,252,.78)}
+html body :is(.app-shell[data-page] .stage,.library-dialog) .game .wb-qp-play:not(#wb-n1):not(#wb-n2){display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ui-accent,#50b0ff)!important;background-image:none!important;color:#06101f!important;font-weight:800;box-shadow:none!important;transition:background-color .15s ease-out}
+html body :is(.app-shell[data-page] .stage,.library-dialog) .game .wb-qp-play:not(#wb-n1):not(#wb-n2)::before{content:"";width:12px;height:14px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%);border-radius:2px;flex:none}
+html body :is(.app-shell[data-page] .stage,.library-dialog) .game .wb-qp-play:not(#wb-n1):not(#wb-n2):hover{background:#7cc4ff!important}
+html body :is(.app-shell[data-page] .stage,.library-dialog) .game .wb-qp-demo:not(#wb-n1):not(#wb-n2),html body :is(.app-shell[data-page] .stage,.library-dialog) .game .wb-qp-fav:not(#wb-n1):not(#wb-n2){background:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.34)!important;color:#fff!important;font-weight:700;box-sizing:border-box;transition:background-color .15s ease-out,border-color .15s ease-out}
+html body :is(.app-shell[data-page] .stage,.library-dialog) .game .wb-qp-demo:not(#wb-n1):not(#wb-n2):hover,html body :is(.app-shell[data-page] .stage,.library-dialog) .game .wb-qp-fav:not(#wb-n1):not(#wb-n2):hover{background:rgba(255,255,255,.26)!important;border-color:rgba(255,255,255,.55)!important}
+html body :is(.app-shell[data-page] .stage,.library-dialog) .game .wb-qp-fav[aria-pressed=true]:not(#wb-n1):not(#wb-n2){color:#ffd86b!important;border-color:rgba(255,216,107,.6)!important}
+
+/* FAQ ("What is Whalebet.com?"): a normal chevron, one right edge, one left edge */
+html body .wb-faq .wb-faq-toggle:not(#wb-n1):not(#wb-n2){position:relative;font-size:0!important;line-height:0;color:var(--wb-muted,#b1bfd0);width:24px;height:24px}
+html body .wb-faq .wb-faq-toggle:not(#wb-n1):not(#wb-n2)::after{content:"";position:absolute;inset:0;margin:auto;width:20px;height:20px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .2s ease}
+html body .wb-faq details[open] .wb-faq-toggle:not(#wb-n1):not(#wb-n2){rotate:none!important}
+html body .wb-faq details[open]>summary .wb-faq-toggle:not(#wb-n1):not(#wb-n2)::after{transform:rotate(180deg)}
+html body .wb-faq details>summary:hover .wb-faq-toggle:not(#wb-n1):not(#wb-n2){color:var(--wb-ink,#f0f5fc)}
+html body .wb-faq details>summary:not(#wb-n1):not(#wb-n2){gap:12px;padding:16px!important}
+html body .wb-faq details[open]>summary:not(#wb-n1):not(#wb-n2){padding-bottom:8px!important}
+html body .wb-faq .wb-faq-answer:not(#wb-n1):not(#wb-n2){padding:0 52px 16px 50px!important}
+html body .wb-faq .wb-faq-links:not(#wb-n1):not(#wb-n2){padding:0 24px!important}
+@media(max-width:700px){html body .wb-faq .wb-faq-answer:not(#wb-n1):not(#wb-n2){padding:0 16px 16px 50px!important}}
