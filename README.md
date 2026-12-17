@@ -1,7 +1,15 @@
-# WhaleBet lobby v104
+# WhaleBet lobby v105
 
-## New in v104
-- **Game page (like Gamdom).** The game window comes first. One control bar sits under it: back, Real / Demo, Deposit (real mode), favorite, theater (not on phones) and full screen. The balance was removed here (it stays in the header). Name, provider and max win form a collapsible strip with Overview and Rules; the "My rounds" tab is gone because round history is native to each game.
+## New in v105 (wallet design fixes, logic unchanged)
+- The wallet logic is the one from your attached page (v100). The wallet script, styles, vault and fiat files are the same files; only design was fixed.
+- **Stable size.** The dialog keeps one height (640, or the screen height minus 32) on Deposit, Withdraw and Vault; before, it jumped between 560 and 632 and the title moved.
+- **Lists never clipped.** The coin and network lists open at full width inside the dialog; the body scrolls if the screen is short.
+- **No duplicate label.** Single-network coins (Bitcoin, Litecoin) no longer repeat their ticker on the right of the row.
+- **Even spacing.** Every block in a tab is 16 apart; label to field stays 8.
+- **Address.** The deposit address wraps into two even lines on phones, no orphan character.
+- Everything from v104 is kept.
+
+## Carried over from v104- **Game page (like Gamdom).** The game window comes first. One control bar sits under it: back, Real / Demo, Deposit (real mode), favorite, theater (not on phones) and full screen. The balance was removed here (it stays in the header). Name, provider and max win form a collapsible strip with Overview and Rules; the "My rounds" tab is gone because round history is native to each game.
 - **404 page.** Rebuilt inside the full site layout (header, menu, footer): whale-in-the-0 illustration, "This page took a dive", Back to lobby / Search games / Contact support, the requested path, four section cards and six popular games. Works from 1440 down to 390.
 - Everything from v103 is kept.
 

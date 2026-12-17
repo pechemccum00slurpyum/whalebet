@@ -1,0 +1,12 @@
+/* v105: wallet design fixes (logic unchanged): stable dialog size, in-flow lists, even spacing, balanced address */
+@media(min-width:701px){
+  html body>dialog#wb-cashier.wb-cx:not(#wb-n1):not(#wb-n2){height:min(640px,calc(100dvh - 32px))}
+  html body>dialog#wb-cashier .cx-shell:not(#wb-n1):not(#wb-n2){height:100%;max-height:none}
+}
+html body>dialog#wb-cashier .cx-pane:not([hidden]):not(#wb-n1):not(#wb-n2){display:grid;align-content:start;gap:16px}
+html body>dialog#wb-cashier .cx-pane>*:not(#wb-n1):not(#wb-n2){margin:0}
+/* lists keep the full-width overlay, but the dialog is tall enough and the body scrolls, so nothing is cut */
+html body>dialog#wb-cashier .cx-scroll:not(#wb-n1):not(#wb-n2){max-height:min(300px,40dvh)}
+html body>dialog#wb-cashier .cx-body:not(#wb-n1):not(#wb-n2){scroll-padding:16px}
+/* the address wraps in two even lines, never one orphan character */
+html body>dialog#wb-cashier .cx-addr-val:not(#wb-n1):not(#wb-n2){word-break:break-all;overflow-wrap:anywhere;text-wrap:balance;line-height:1.4}
