@@ -1,0 +1,11 @@
+/* v107: sign-in / sign-up dialog with a promo banner on the left (desktop and tablet) */
+@media(min-width:761px){
+  html body dialog#w2-auth.w2-dlg:not(#wb-n1):not(#wb-n2){width:min(920px,calc(100vw - 32px))}
+  html body dialog#w2-auth .w2-dlg-in:not(#wb-n1):not(#wb-n2){grid-template-columns:minmax(0,var(--w7-ban,400px)) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);min-height:min(640px,calc(100dvh - 32px))}
+  html body dialog#w2-auth .w2-dlg-in::before{content:"";grid-column:1;grid-row:1 / span 2;background:#1a1330 var(--w7-img,url(auth-banner.38ce5f271b3d2a8c.jpg)) center top/cover no-repeat}
+  html body dialog#w2-auth .w2-dlg-head:not(#wb-n1):not(#wb-n2){grid-column:2;grid-row:1}
+  html body dialog#w2-auth .w2-dlg-body:not(#wb-n1):not(#wb-n2){grid-column:2;grid-row:2}
+}
+@media(min-width:761px) and (max-width:1000px){
+  html body dialog#w2-auth .w2-dlg-in:not(#wb-n1){--w7-ban:300px}
+}

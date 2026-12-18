@@ -1,6 +1,10 @@
-# WhaleBet lobby v106
+# WhaleBet lobby v107
 
-## New in v106 (balances menu, currency logos)
+## New in v107 (sign-in banner, banners from the admin panel)
+- **Sign-in / sign-up dialog has a promo banner on the left** (920 wide on desktop with a 400 banner column; 864 wide with a 300 column on tablet; hidden on phones, where the dialog stays full screen). It shows on log in, sign up and forgot password. The artwork in this build is a preview taken from your screenshot; replace it with the final file (800 x 1280 or larger, see the spec).
+- **Banners are meant to come from the backend.** The page reads `window.WB_BANNERS` (the Next.js server injects it) and the sign-in banner image follows it. The Next.js project has the admin API: `/api/banners`, `/api/admin/banners` (list, create, edit, delete, reorder), schedule, audience and region rules, validation and tests. Home and Promotions banners still use their built-in art in the static build; the spec describes the switch.
+
+## Carried over from v106 (balances menu, currency logos)
 - **Header balances menu.** Every row has a currency logo: crypto coins keep their coin images, local currencies get round flags (ARS, COP, BRL, MXN, PEN, CLP) and Bonus Balance gets a gold star. The right column has two lines: the value in USD (or the chosen fiat) on top and the native amount with its code below.
 - **Hide zero balances is the last row**, under Wallet settings. On (default) hides every zero-balance row, crypto and local; the list scrolls inside the menu while Wallet settings and the toggle stay pinned at the bottom.
 - **Local balances and Bonus Balance.** Sample rows with fixed rates (45,000 ARS = $37.50, bonus $50.00). Tapping a local row opens the wallet; Bonus Balance opens Bonuses.
