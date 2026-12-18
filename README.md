@@ -1,6 +1,14 @@
-# WhaleBet lobby v105
+# WhaleBet lobby v106
 
-## New in v105 (wallet design fixes, logic unchanged)
+## New in v106 (balances menu, currency logos)
+- **Header balances menu.** Every row has a currency logo: crypto coins keep their coin images, local currencies get round flags (ARS, COP, BRL, MXN, PEN, CLP) and Bonus Balance gets a gold star. The right column has two lines: the value in USD (or the chosen fiat) on top and the native amount with its code below.
+- **Hide zero balances is the last row**, under Wallet settings. On (default) hides every zero-balance row, crypto and local; the list scrolls inside the menu while Wallet settings and the toggle stay pinned at the bottom.
+- **Local balances and Bonus Balance.** Sample rows with fixed rates (45,000 ARS = $37.50, bonus $50.00). Tapping a local row opens the wallet; Bonus Balance opens Bonuses.
+- **Wallet settings.** The fiat dropdown shows flags in the button and the list; five currencies added (MXN, ARS, COP, PEN, CLP, 14 in total, also in the cashier Cash tab). The whole-header focus outline is gone (only the back button gets a ring), spacing is on the 16 / 8 scale, and Crypto / Fiat equivalent sit in two equal buttons.
+- **FAQ.** The question row has no hover tint any more, so the padding no longer looks different from the answer.
+- Everything from v105 is kept.
+
+## Carried over from v105 (wallet design fixes, logic unchanged)
 - The wallet logic is the one from your attached page (v100). The wallet script, styles, vault and fiat files are the same files; only design was fixed.
 - **Stable size.** The dialog keeps one height (640, or the screen height minus 32) on Deposit, Withdraw and Vault; before, it jumped between 560 and 632 and the title moved.
 - **Lists never clipped.** The coin and network lists open at full width inside the dialog; the body scrolls if the screen is short.
