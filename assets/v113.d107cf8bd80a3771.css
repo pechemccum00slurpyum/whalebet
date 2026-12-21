@@ -1,0 +1,48 @@
+/* v113: sportsbook navigation. Sticky nav on phone/tablet, search icon, My bets page, foldable rail sections. */
+html body .wb-book .wb-find:not(#wb-n1):not(#wb-n2){display:none;order:1;align-items:center;justify-content:center;width:40px;height:40px;border-radius:6px;background:var(--page-surface)}
+html body .wb-book .wb-find[aria-pressed="true"]:not(#wb-n1):not(#wb-n2){background:var(--active)}
+html body .wb-book.wb-narrow .wb-find:not(#wb-n1):not(#wb-n2){display:inline-flex}
+html body .wb-book.wb-narrow .wb-book-title .wb-search:not(#wb-n1):not(#wb-n2){display:none;order:3;flex:1 1 100%;width:100%}
+html body .wb-book.wb-narrow.wb-find-open .wb-book-title .wb-search:not(#wb-n1):not(#wb-n2){display:block}
+html body .wb-book.wb-narrow .wb-menu span:not(#wb-n1):not(#wb-n2){display:none}
+html body .wb-book.wb-narrow .wb-menu:not(#wb-n1):not(#wb-n2){width:40px;padding:0;justify-content:center}
+/* sticky nav block: views row, then the sport strip */
+html body .wb-book .wb-nav:not(#wb-n1):not(#wb-n2){display:flex;flex-direction:column;gap:12px}
+html body .wb-book.wb-narrow .wb-nav:not(#wb-n1):not(#wb-n2){position:sticky;top:72px;z-index:20;gap:8px;margin-inline:-12px;padding:8px 12px;background:var(--page-bg,#0a0d15)}
+html body .wb-book.wb-narrow .wb-nav .wb-book-tools:not(#wb-n1):not(#wb-n2){order:0;flex-wrap:nowrap}
+html body .wb-book.wb-narrow .wb-nav .wb-sports:not(#wb-n1):not(#wb-n2){order:1;flex-wrap:nowrap;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent);padding-inline-end:24px}
+html body .wb-book.wb-narrow .wb-nav .wb-views:not(#wb-n1):not(#wb-n2){width:100%;padding:4px;border-radius:8px;background:var(--page-surface)}
+html body .wb-book.wb-narrow .wb-nav .wb-view:not(#wb-n1):not(#wb-n2){flex:1 0 auto;justify-content:center;height:36px;padding:0 12px;border-radius:6px}
+html body .wb-book .wb-view small:not(#wb-n1):not(#wb-n2){min-width:20px;padding:0 6px;border-radius:6px;background:var(--hover);font-size:11px;line-height:20px;text-align:center}
+html body .wb-book .wb-view small[hidden]:not(#wb-n1):not(#wb-n2){display:none}
+html body .wb-book.wb-narrow .wb-sport:not(#wb-n1):not(#wb-n2){height:36px;padding:0 12px}
+html body .wb-book.wb-narrow[data-view="bets"] .wb-sports:not(#wb-n1):not(#wb-n2){display:none}
+html body .wb-book.wb-narrow .wb-matches:not(#wb-n1):not(#wb-n2),html body .wb-book.wb-narrow .wb-book-main:not(#wb-n1):not(#wb-n2){scroll-margin-top:160px}
+html body .wb-book.wb-narrow .wb-book-main:not(#wb-n1):not(#wb-n2){padding-bottom:96px}
+/* My bets page */
+html body .wb-book .wb-bettabs:not(#wb-n1):not(#wb-n2){display:flex;gap:4px;padding:4px;border-radius:8px;background:var(--page-surface)}
+html body .wb-book .wb-bettab:not(#wb-n1):not(#wb-n2){flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;border-radius:6px;font-size:13px;font-weight:700}
+html body .wb-book .wb-bettab[aria-pressed="true"]:not(#wb-n1):not(#wb-n2){background:var(--active);color:var(--ui-accent,#50b0ff)!important}
+html body .wb-book .wb-bettab small:not(#wb-n1):not(#wb-n2){min-width:20px;padding:0 6px;border-radius:6px;background:var(--hover);font-size:11px;line-height:20px;text-align:center}
+html body .wb-book .wb-bet-list:not(#wb-n1):not(#wb-n2){display:flex;flex-direction:column;gap:12px;margin-top:12px}
+html body .wb-book .wb-bet-list .wb-bet:not(#wb-n1):not(#wb-n2){gap:8px;padding:16px;border-radius:10px;background:var(--page-surface);font-size:14px}
+html body .wb-book .wb-bet-list .wb-empty:not(#wb-n1):not(#wb-n2){padding:32px 16px;text-align:center}
+/* rail: foldable sections */
+html body .wb-book .wb-rail-sec:not(#wb-n1):not(#wb-n2){display:flex;flex-direction:column;gap:4px}
+html body .wb-book .wb-rail-sec .wb-rail-body:not(#wb-n1):not(#wb-n2){display:flex;flex-direction:column;gap:4px}
+html body .wb-book .wb-rail-sec .wb-rail-body[hidden]:not(#wb-n1):not(#wb-n2){display:none}
+html body .wb-book .wb-rail .wb-rail-h:not(#wb-n1):not(#wb-n2){display:flex;align-items:center;justify-content:space-between;width:100%;min-height:36px;margin:12px 0 0!important;padding:0 12px;border-radius:6px;text-align:left}
+html body .wb-book .wb-rail .wb-rail-h[aria-expanded="false"] .wb-chev:not(#wb-n1):not(#wb-n2){transform:rotate(-45deg)}
+@media (hover:hover) and (pointer:fine){html body .wb-book .wb-rail .wb-rail-h:hover:not(#wb-n1):not(#wb-n2){background:var(--hover);opacity:1}}
+html body .wb-book.wb-narrow .wb-nav:not(#wb-n1):not(#wb-n2){background:#0c0d16}
+html body .wb-book.wb-narrow .wb-nav .wb-view:not(#wb-n1):not(#wb-n2){flex:1 1 auto;gap:6px;padding:0 8px;font-size:13px}
+html body .wb-book.wb-narrow .wb-nav .wb-views:not(#wb-n1):not(#wb-n2){gap:0;overflow-x:auto}
+html body .wb-book .wb-bettab:not([aria-pressed="true"]):not(#wb-n1):not(#wb-n2){background:transparent}
+html body .wb-book .wb-rail .wb-rail-h:not(#wb-n1):not(#wb-n2){background:transparent}
+/* the sportsbook is hosted: the provider frame fills the page, no designed lobby of our own */
+html body .wb-sbframe:not(#wb-n1):not(#wb-n2){display:block;min-height:calc(100dvh - 160px);border-radius:10px;overflow:hidden;background:var(--page-surface)}
+html body .wb-sbframe iframe:not(#wb-n1):not(#wb-n2){display:block;width:100%;height:calc(100dvh - 160px);min-height:560px;border:0}
+html body .wb-sbframe-empty:not(#wb-n1):not(#wb-n2){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:calc(100dvh - 160px);padding:32px 16px;text-align:center}
+html body .wb-sbframe-empty h1:not(#wb-n1):not(#wb-n2){margin:0;font-size:24px}
+html body .wb-sbframe-empty p:not(#wb-n1):not(#wb-n2){margin:0;opacity:.7}
+html body .app-shell .stage>main.wb-replaced-book>.wb-sbframe:not(#wb-n1):not(#wb-n2){display:block!important}

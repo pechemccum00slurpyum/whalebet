@@ -1,0 +1,99 @@
+/* v92 lobby banners and compact live wins */
+html .app-shell main.wb-has-banners>:is(#promos,.wb-dots):is(*,#wb-boost,#wb-boost){display:none!important}
+html .app-shell main.wb-has-banners{container-type:inline-size}
+.wb-banners{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;height:304px;min-width:0}
+.wb-bn-main{position:relative;min-width:0;min-height:0;border-radius:11px;overflow:hidden;background:#101c33}
+.wb-bn-track{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.wb-bn-track::-webkit-scrollbar{display:none}
+.wb-bn-side{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:12px;min-width:0;min-height:0}
+html .app-shell :is(.wb-bn-slide,.wb-bn-tile):is(*,#wb-boost){position:relative;display:flex;align-items:center;min-width:0;overflow:hidden;isolation:isolate;color:#fff;text-decoration:none;background:linear-gradient(120deg,#14315a,#0b1830)}
+.wb-bn-slide{flex:0 0 100%;height:100%;scroll-snap-align:start;padding:24px 32px}
+.wb-bn-tile{border-radius:11px;padding:14px 20px}
+html .app-shell :is(.wb-bn-slide,.wb-bn-tile):focus-visible{outline:2px solid #a4d4fc;outline-offset:-3px}
+.wb-bn-first b{font:inherit;font-variant-numeric:tabular-nums}
+.wb-bn-art{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.wb-bn-art picture>img{width:100%;height:100%;object-fit:cover;object-position:right center}
+.wb-bn-slide::before,.wb-bn-tile::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#081327f2 0%,#081327b8 40%,#08132700 70%)}
+.wb-bn-copy{display:flex;flex-direction:column;gap:10px;min-width:0;max-width:62%}
+.wb-bn-head{display:flex;flex-direction:column;font-family:Manrope,Onest,system-ui,sans-serif;font-weight:800;line-height:1.02;letter-spacing:-.02em}
+.wb-bn-slide .wb-bn-first{font-size:clamp(30px,5.2cqw,58px)}
+.wb-bn-slide .wb-bn-tail{font-size:clamp(18px,2.4cqw,28px);margin-top:4px}
+.wb-bn-tile .wb-bn-copy{gap:6px;max-width:68%}
+.wb-bn-tile .wb-bn-first{font-size:clamp(18px,2.1cqw,26px)}
+.wb-bn-tile .wb-bn-tail{font-size:clamp(14px,1.4cqw,17px)}
+/* lines take turns in one place */
+.wb-bn-line{display:grid;font-size:14px;font-weight:600;color:#bfe0ff}
+.wb-bn-tile .wb-bn-line{font-size:12px}
+.wb-bn-line>span{grid-area:1/1;opacity:0;translate:0 10px;transition:opacity .25s ease,translate .35s ease}
+.wb-bn-line>span.wb-on{opacity:1;translate:0 0;transition:opacity .6s ease .3s,translate .8s cubic-bezier(.22,.7,.16,1) .3s}
+.wb-bn-dots{position:absolute;left:24px;bottom:10px;display:flex;gap:4px}
+html .app-shell .wb-bn-dots>button:is(*,#wb-boost){display:grid;place-items:center;width:28px;height:18px;min-height:0;min-width:0;padding:0;border:0;background:none;cursor:pointer}
+.wb-bn-dots>button::before{content:"";width:8px;height:6px;border-radius:4px;background:#ffffff66;transition:width .5s cubic-bezier(.22,.7,.16,1),background-color .4s}
+.wb-bn-dots>button[aria-current]::before{width:24px;background:#a4d4fc}
+.wb-bn-coin{position:absolute;width:52px;height:52px;right:calc(6% + (var(--i) * 53px) % 190px);top:calc(16% + (var(--i) * 71px) % 160px);filter:drop-shadow(0 10px 14px #0007)}
+.wb-bn-ticket{position:absolute;display:grid;place-items:center;width:150px;height:84px;right:calc(8% + var(--i) * 30px);top:calc(22% + var(--i) * 22px);rotate:calc(-14deg + var(--i) * 7deg);border-radius:9px;background:linear-gradient(135deg,#2f86d6,#17457f);box-shadow:0 14px 22px -10px #000b}
+.wb-bn-ticket img{width:64px;height:48px;filter:brightness(0) invert(1);opacity:.85}
+.wb-bn-shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 32%,#ffffff14 46%,#ffffff22 50%,#ffffff14 54%,transparent 68%);translate:-100% 0;opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  .wb-bn-art picture>img{animation:wb-drift-art 22s ease-in-out infinite alternate}
+  .wb-bn-coin{animation:wb-bn-float 6s ease-in-out calc(var(--i) * -1.1s) infinite}
+  .wb-bn-ticket{animation:wb-bn-float 8s ease-in-out calc(var(--i) * -1.7s) infinite}
+  .wb-bn-slide.wb-live .wb-bn-head>span{animation:wb-rise-in .9s cubic-bezier(.22,.7,.16,1) backwards}
+  .wb-bn-slide.wb-live .wb-bn-head>span+span{animation-delay:.14s}
+  .wb-bn-first{background:linear-gradient(100deg,#fff 40%,#a4d4fc 50%,#fff 60%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:wb-bn-gleam 7s ease-in-out infinite}
+  .wb-bn-first b{color:transparent}
+  .wb-bn-art{transition:scale 1.2s cubic-bezier(.22,.7,.16,1)}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  :is(.wb-bn-slide,.wb-bn-tile):hover .wb-bn-art{scale:1.05}
+  :is(.wb-bn-slide,.wb-bn-tile):hover .wb-bn-shine{translate:100% 0;opacity:1;transition:translate 1.4s ease-in-out,opacity .3s}
+}
+@keyframes wb-bn-float{50%{translate:0 -10px}}
+@keyframes wb-bn-gleam{0%,20%{background-position:100% 0}60%,100%{background-position:0 0}}
+/* narrower: the big banner on top, the two small ones below */
+@container (max-width:780px){
+  .wb-banners{grid-template-columns:minmax(0,1fr);grid-template-rows:220px auto;height:auto}
+  .wb-bn-side{grid-template-rows:none;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wb-bn-tile{min-height:112px}
+  .wb-bn-tile .wb-bn-copy{max-width:100%}
+  .wb-bn-tile .wb-bn-art{opacity:.55}
+}
+@container (max-width:520px){
+  .wb-banners{grid-template-rows:200px auto}
+  .wb-bn-slide{padding:18px 18px 34px}
+  .wb-bn-slide .wb-bn-copy{max-width:78%}
+  .wb-bn-dots{left:12px}
+  .wb-bn-tile{padding:12px 14px;min-height:108px;align-items:flex-start}
+  .wb-bn-tile::before{background:linear-gradient(180deg,#081327e0,#08132790)}
+  .wb-bn-line{font-size:13px}.wb-bn-tile .wb-bn-line{font-size:11px;line-height:15px}
+  .wb-bn-coin{width:38px;height:38px;right:calc(2% + (var(--i) * 31px) % 90px)}
+  .wb-bn-ticket{width:96px;height:56px;right:calc(-4% + var(--i) * 14px)}
+  .wb-bn-ticket img{width:40px;height:30px}
+}
+@container (max-width:330px){.wb-bn-side{grid-template-columns:minmax(0,1fr)}.wb-bn-tile{min-height:92px}}
+
+/* ---------- live wins: a quiet one-line ticker under the banners ---------- */
+html .app-shell .royal-wins:is(*,#wb-boost,#wb-boost){display:flex!important;align-items:center;gap:12px;min-height:0!important;padding-block:0!important}
+html .app-shell .royal-wins .section-head:is(*,#wb-boost,#wb-boost){position:static!important;width:auto!important;flex:none;margin:0!important;padding:0!important;min-height:0}
+html .app-shell .royal-wins h2:is(*,#wb-boost,#wb-boost){font-size:12px!important;line-height:16px!important;white-space:nowrap;opacity:.75}
+html .app-shell .royal-wins .royal-win-strip:is(*,#wb-boost,#wb-boost){flex:1;min-width:0;height:48px!important;min-height:0!important;margin:0!important;grid-auto-columns:max-content!important;align-items:center;gap:6px!important}
+html .app-shell .royal-wins .royal-win-card:is(*,#wb-boost,#wb-boost){display:flex!important;flex-direction:row!important;align-items:center;gap:8px;width:auto!important;min-width:112px;height:44px!important;min-height:0!important;padding:4px 10px 4px 4px!important;border-radius:6px;background:var(--row,#ffffff0a)}
+html .app-shell .royal-wins .royal-win-card>img:is(*,#wb-boost,#wb-boost){flex:none;width:28px!important;height:36px!important;aspect-ratio:auto!important;object-fit:cover;border-radius:4px;margin:0}
+html .app-shell .royal-wins .royal-win-card>div:is(*,#wb-boost){display:flex;flex-direction:column;align-items:flex-start!important;gap:0;min-width:0;padding:0!important;text-align:left}
+html .app-shell .royal-wins .royal-win-card :is(small,strong):is(*,#wb-boost,#wb-boost){font-size:11px!important;line-height:15px!important;max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html .app-shell .royal-wins .wb-win-player{justify-content:flex-start!important}
+@container (max-width:520px){html .app-shell .royal-wins h2:is(*,#wb-boost,#wb-boost){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}html .app-shell .royal-wins .section-head:is(*,#wb-boost,#wb-boost){position:absolute!important}}
+
+/* tips are removed everywhere, including the wallet's "Tip User" entry */
+html :is([data-wallet-tab="tip"],[data-wallet-pane="tip"]):is(*,#wb-boost){display:none!important}
+html .wb-rewards-grid>.wb-reward:last-child:nth-child(odd){grid-column:1/-1}
+/* all four bonus tabs fit on a phone */
+@media (max-width:520px){
+  html .app-shell .wb-page-bonuses .wb-tabs:is(*,#wb-boost){display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:2px}
+  html .app-shell .wb-page-bonuses .wb-tabs>button:is(*,#wb-boost,#wb-boost){min-width:0;padding-inline:9px;font-size:12px;white-space:nowrap}
+  html .app-shell .wb-page-bonuses .wb-count{margin-left:4px;min-width:16px;height:16px;padding:0 3px}
+}
+@media (max-width:379px){
+  html .app-shell .wb-page-bonuses .wb-tabs>button:is(*,#wb-boost,#wb-boost){padding-inline:5px;font-size:11px}
+  html .app-shell .wb-page-bonuses .wb-count{display:none}
+}

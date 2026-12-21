@@ -1,6 +1,40 @@
-# WhaleBet lobby v111
+# WhaleBet lobby v116
 
-## New in v111 (sportsbook layout)
+## New in v116 (radii, spacing, card hover, dock, emoji, leaderboard)
+- **Smaller border radii.** One scale for every stylesheet: 4 → 3, 6 → 4, 8 → 6, 10 → 6, 12 → 8, 16 → 10 px (circles stay circles). The radius variables (`--control-radius`, `--panel-radius`, `--r1/--r2/--r3`, `--deck-*`) follow the same scale.
+- **Proportional spacing.** Menu rows, sub-menu rows and the accent group in the side menu now have a 4 px gap (active and hover rows no longer touch); wallet list rows too. Spacing scale used everywhere: 4 / 8 / 12 / 16 / 24 / 32.
+- **Game card hover.** Nothing slides up any more: the dark plate only fades in, Play and Demo stay in place. The favourite button is 28 px, a dark disc with an outline star; saved shows a gold filled star on the same disc.
+- **Live Wins** is a small tab (green dot, 12 px text) above the row of wins.
+- **Chat and Support buttons.** 40 px, 8 px radius, solid colours (no transparency), no hover bounce. **Support opens a support messenger** (header, greeting, quick questions, message box; full screen on phones). If a real Intercom is on the page (`window.Intercom`) the button calls `Intercom('show')` instead. The key S does the same. The old help panel is no longer reachable from the dock.
+- **Footer.** Support column now has Help center, Email support and Report a problem (Help center goes to the Common questions block on the Support page).
+- **Chat emoji.** The picker uses standard system emoji only: 1,588 emoji in 9 groups (Smileys, People, Animals, Food, Travel, Activities, Objects, Symbols, Flags), recents, and a search box. Data file: `assets/emoji-data.*.js`.
+- **Leaderboard** (`king-of-the-hill.html`). New layout: prize pool with a live countdown, a Weekly / Monthly switch, a podium for places 1 to 3, your own row pinned above the table, then rows with gold, silver and bronze tints for the first three. Real data: set `window.WB_LEADERBOARD = { weekly: { pool, youIndex, rows: [{ name, score, prize }] }, monthly: { ... } }` and dispatch `wb:leaderboard`. Weekly ends Monday 00:00 UTC, monthly on the 1st 00:00 UTC.
+
+
+## Carried over from v115 (overlap fixes)
+- **Chat language list.** Opening it no longer dims the chat messages behind it (that dimming was the "shadow" over the area under the list). Measured: no pixel outside the list changes when it opens.
+- **Rewards panel header.** The sticky header sat 16 px below the top, so content showed above it and was cut through. The header is now at the very top, solid, with a short fade under it; content scrolls under it cleanly.
+- **Wallet coin list.** Group headings that stay on top while you scroll have a solid surface (they were 90 % see-through).
+- Rule for every panel: a header that stays on top is solid, sits flush with the top edge, and has a fade below it.
+
+## Carried over from v114 (promotions, rewards, icons, chat)
+- **Every promotion shows a status, and the buttons follow the type.** States: Available, Active, Completed, Expired (tag on every card, in every tab, including the Audi draw and VIP Club). Deposit offers: Deposit + Details when available, Play + Details when active. Draw: Get tickets. VIP Club: See ranks (guest) or View progress (member, always Active). Completed and expired cards have no buttons. The menu counter and the Available tab count the same thing (members 2, guests 4). The rule is written in pages.js (`KINDS`, `pstate`, `offerActions`) and in the spec.
+- **Rewards panel.** Every reward shows its amount when it can be claimed (Claim $1.00 and so on). While it cannot be claimed (already claimed, or not open yet) the button shows a clock and a live countdown (hh:mm:ss, days first when over a day) instead of an amount; at zero it turns into Claim by itself. Daily resets at 00:00 UTC, weekly on Monday 00:00 UTC, monthly on the 1st.
+- **Chat language list.** No big shadow any more (it darkened the content behind it); a solid surface with a full 1 px border.
+- **New navigation icons.** A drawn nautical set for the side menu, the phone bottom bar and the lobby category chips: lighthouse, spyglass, diamond, money bag, lifebuoy, slot machine, rocket, prize wheel and more. Swapped at runtime by label, so no markup changes.
+
+## Carried over from v113 (hosted sportsbook, sportsbook navigation)
+- **The sportsbook is hosted, not designed by us.** The menu keeps Sportsbook, Live sports, Esports, Schedule and Results, but the pages no longer show our own sample lobby. Each page is a frame that fills the content area. Set `window.WB_SPORTSBOOK = { url: 'https://provider/embed?view={view}' }` before the page scripts run (`{view}` is `all`, `live`, `schedule`, `results` or `cyber`) and the provider loads in the frame. Without a url the page shows a one-line note. The sample sportsbook is still in the code and runs only when `window.WB_SIM_SPORTSBOOK = true`.
+- **Sample sportsbook navigation (kept for reference, off by default):** search icon instead of an always-open field; a sticky row on phone and tablet (Lobby, Live, Upcoming, Results, My bets, then the sports strip); My bets as a page of its own with Active bets and Bets history; rail sections that fold and remember their state.
+
+## Carried over from v112 (sportsbook structure, rewards panel, wallet)
+- **Sports menu on every screen.** A "Sports menu" button sits next to the title. On wide screens it collapses and expands the left rail (the choice is remembered). On tablet and phone it opens the same menu as a drawer from the left with a dark scrim: views, all sports with counts, and top leagues. Choosing an item closes it; Esc or the close button also closes it.
+- **Bet slip without balance.** The slip panel and the phone slip bar no longer show a balance. The bar shows "Bet slip", the number of picks and the total odds; it is a neutral bar when empty and the accent colour when it has picks. On phones the bar and the sheet use the full width.
+- **Cleaner structure.** Two surface levels only: the page and the cards. Sport headings are plain text rows, league cards hold their matches separated by thin lines (no boxes inside boxes). Title row: menu button, title, search. The view tabs show only when the rail is hidden.
+- **Rewards panel (gift icon).** Recurring rewards are now claimed here: Weekly cashback, Daily reload, Level reward, Weekly bonus, Monthly bonus, each with its state (Claim, Claimed, locked with the level or the time left). One-off offers stay on the Promotions page; the cashback offer card, the Cashback tab and the recurring past entries were removed there (the menu counter follows: 3 signed in, 4 guest). Real data: `window.WB_REWARDS`, then dispatch `wb:rewards`.
+- **Wallet.** Scrolled content fades out under the header instead of being cut by a hard line.
+
+## Carried over from v111 (sportsbook layout)
 - **New layout idea for the sportsbook** (taken from a market leader, redrawn in our design). From 1280 px of sportsbook width there is a **left rail**: Lobby, Live, Upcoming, Results (with counts), My bets, and Top leagues (click to filter). Under the sport strip comes **Featured** (the next kick-offs as cards with 1 / X / 2, scroll or swipe), then **Live now** and **Upcoming**. Inside a section matches are grouped by **sport** (fold with the arrow) and then by **league**. Live rows have a LIVE badge and the clock.
 - On tablet and phone there is no rail: the view tabs stay, Featured is a swipe row, and the slip is the bottom sheet as before.
 - Betting logic, odds, slip and settlement are unchanged.

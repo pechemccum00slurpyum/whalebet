@@ -1,0 +1,38 @@
+/* v98: calmer, lighter, centered */
+
+/* nothing loops on the lobby: the "playing" dots and the main banners hold still */
+html .wb-playing::before,html .wb-playing i{animation:none}
+html .wb-bn-coin,html .wb-bn-ticket{animation:none!important}
+html .wb-bn-art,html .wb-bn-art picture>img,html .wb-bn-art img{animation:none!important}
+html .wb-bn-first{animation:none!important;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#fff!important}
+html .wb-bn-first b{color:inherit!important}
+html .wb-bn-slide.wb-live .wb-bn-head>span{animation:none!important}
+html :is(.wb-bn-slide,.wb-bn-tile) .wb-bn-shine{display:none!important}
+html :is(.wb-bn-slide,.wb-bn-tile):hover .wb-bn-art{scale:none!important}
+html .app-shell .wb-promo-card .feature-art img,html .app-shell .wb-promo-card .wb-promo-copy>*{animation:none!important}
+
+/* game card hover, modelled on Gamdom: the WHOLE card (cover, name, Play/Demo overlay) is one element
+   that lifts 5px in 150ms ease-out. Nothing else is animated apart from the overlay fading in on the
+   same clock, so nothing can arrive late: no backing, no drop shadow, no image zoom, no sweep. */
+html :is(.app-shell[data-page] .stage,.library-dialog) .game{transition:translate .15s ease-out;will-change:translate}
+@media(hover:hover) and (pointer:fine){
+  html :is(.app-shell[data-page] .stage,.library-dialog) .game:not([data-geo]):hover{translate:0 -5px}
+}
+html :is(.app-shell[data-page] .stage,.library-dialog) .game>a:is(*,#wb-boost):not(#wb-n1):not(#wb-n2):not(#wb-n3):not(#wb-n4):not(#wb-n5){translate:none!important;background-color:transparent!important;box-shadow:none!important;transition:none!important}
+html :is(.app-shell[data-page] .stage,.library-dialog) .game>a:not(#wb-n1):not(#wb-n2):not(#wb-n3):not(#wb-n4):not(#wb-n5)::before{content:none!important}
+html :is(.app-shell[data-page] .stage,.library-dialog) .game>a:is(*,#wb-boost):not(#wb-n1):not(#wb-n2):not(#wb-n3):not(#wb-n4):not(#wb-n5)>.cover{translate:none!important;box-shadow:none!important;transition:none!important}
+html :is(.app-shell[data-page] .stage,.library-dialog) .game>a:is(*,#wb-boost):not(#wb-n1):not(#wb-n2):not(#wb-n3):not(#wb-n4):not(#wb-n5) .cover img{scale:none!important;transform:none!important;filter:none!important;transition:none!important}
+html :is(.app-shell[data-page] .stage,.library-dialog) .game .game-name{transition:none!important}
+/* the overlay sits exactly on the cover: same box, same corner radius, fades on the same 150ms clock */
+html :is(.app-shell[data-page] .stage,.library-dialog) .game .wb-qp:is(*,#wb-boost):not(#wb-n1):not(#wb-n2){border-radius:6px;translate:none!important;transition:opacity .15s ease-out;background:linear-gradient(180deg,#06101f38 30%,#06101fd6)}
+html :is(.app-shell[data-page] .stage,.library-dialog) .game:not([data-geo]):hover .wb-qp:is(*,#wb-boost):not(#wb-n1):not(#wb-n2){translate:none!important}
+
+/* header balance: the coin sat 4px low and right inside its own circle */
+html .app-shell .wallet-assembly .wallet-summary-copy .wallet-coin,html .wallet-summary .wallet-coin{padding:0;display:grid;place-items:center;overflow:hidden}
+html .app-shell .wallet-assembly .wallet-summary-copy .wallet-coin img,html .wallet-summary .wallet-coin img{width:100%;height:100%;object-fit:contain}
+
+/* language dropdown: same custom list as every other dropdown */
+.app-shell[data-page] .stage .footer .wb-language-field{min-width:122px}
+.app-shell[data-page] .stage .footer .wb-language-field .wb-select{width:100%}
+.app-shell[data-page] .stage .footer .wb-language-field .wb-select-trigger{padding-inline-start:38px;min-height:44px;border-radius:var(--wb-control-radius,8px);background:var(--page-surface);box-shadow:var(--wb-quiet-edge);border-color:transparent}
+.wb-select-menu{box-shadow:0 12px 28px -12px #020409e6,0 0 0 1px #8eb8e21f}

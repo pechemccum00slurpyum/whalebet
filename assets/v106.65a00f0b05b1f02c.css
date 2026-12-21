@@ -1,0 +1,35 @@
+/* v106: balances menu with currency logos; "Hide zero balances" is the last row; flags in the fiat dropdown */
+.w6-flag{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden}
+html body .wallet-popover .wallet-coin.w6-cur:not(#wb-n1):not(#wb-n2){display:grid;place-items:center;width:28px;height:28px;flex:none;border-radius:50%;overflow:hidden;background:none}
+html body .wallet-popover .wallet-coin.w6-cur .w6-flag:not(#wb-n1){width:28px;height:28px}
+html body .wallet-popover .wallet-option.w6-row:not(#wb-n1):not(#wb-n2){display:grid;grid-template-columns:28px minmax(0,1fr) auto 20px;align-items:center;gap:12px}
+html body .wallet-popover .wallet-option.w6-row .wallet-row-amount:not(#wb-n1):not(#wb-n2){display:none}
+html body .wallet-popover .w6-amt:not(#wb-n1):not(#wb-n2){display:grid;gap:2px;justify-items:end;text-align:end}
+html body .wallet-popover .w6-amt strong:not(#wb-n1):not(#wb-n2){font:750 14px/1.2 var(--type-work,inherit);color:var(--wb-ink)}
+html body .wallet-popover .w6-amt small:not(#wb-n1):not(#wb-n2){font:500 12px/1.2 var(--type-work,inherit);color:var(--wb-muted)}
+html body .wallet-popover .wallet-check:not(#wb-n1):not(#wb-n2){width:20px;height:20px}
+html body .wallet-popover li.w6-bonus:not(#wb-n1):not(#wb-n2){margin-top:8px;padding-top:8px;border-top:1px solid var(--page-rule)}
+html body .wallet-popover[data-hide-zero=true] li[data-zero=true]:not(#wb-n1):not(#wb-n2){display:none}
+/* last row of the menu */
+html body .wallet-popover>.wb-zero:not(#wb-n1):not(#wb-n2){margin:0;padding:12px 16px;border-radius:0;background:none;border-top:1px solid var(--page-rule)}
+/* settings: no outline around the whole header, the back button gets its own ring */
+html body .wallet-popover-head:focus-visible:not(#wb-n1){outline:0}
+html body .wallet-settings-back:focus-visible:not(#wb-n1){outline:2px solid var(--ui-accent);outline-offset:-2px;border-radius:6px}
+/* flags in the fiat dropdown */
+html body .wb-fiat-sym.w6-logo:not(#wb-n1):not(#wb-n2){display:grid;place-items:center;width:24px;height:24px;flex:none;border-radius:50%;overflow:hidden;background:none;padding:0;font-size:0}
+html body .wb-fiat-sym.w6-logo .w6-flag:not(#wb-n1){width:24px;height:24px}
+html body .wallet-popover[aria-label="Local wallet balances"]:not(#wb-n1):not(#wb-n2){display:flex;flex-direction:column;max-height:calc(100dvh - 88px);overflow:hidden}
+html body .wallet-popover[aria-label="Local wallet balances"]>*:not(#wb-n1):not(#wb-n2){flex:none}
+html body .wallet-popover[aria-label="Local wallet balances"]>.wallet-list:not(#wb-n1):not(#wb-n2){flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain}
+/* settings panel: 16 padding, 16 between blocks */
+html body .wallet-settings-body:not(#wb-n1):not(#wb-n2){display:grid;gap:16px;padding:8px 16px 16px}
+html body .wallet-settings-body>*:not(#wb-n1):not(#wb-n2){margin:0}
+html body .wallet-settings-body .wb-fiat:not(#wb-n1):not(#wb-n2){display:grid;gap:8px}
+html body .wallet-settings-body .wb-fiat-label:not(#wb-n1):not(#wb-n2){margin:0}
+html body .wallet-settings-body .wallet-display-options:not(#wb-n1):not(#wb-n2){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html body .wallet-settings-body .wallet-display-choice:not(#wb-n1):not(#wb-n2){min-height:44px;justify-content:center}
+html body .wallet-settings-body>p:not(#wb-n1):not(#wb-n2){color:var(--wb-muted);font:500 12px/1.45 var(--type-work,inherit)}
+html body .wb-fiat-opt .wb-fiat-sym.w6-logo:not(#wb-n1):not(#wb-n2){margin-inline-end:0}
+/* FAQ: no hover tint on the question row (it exposed a padding mismatch against the answer) */
+html body .wb-faq details>summary:hover:not(#wb-n1):not(#wb-n2):not(#wb-n3),html body .wb-faq-questions summary:hover:not(#wb-n1):not(#wb-n2):not(#wb-n3){background:none!important}
+html body .wb-faq details>summary:hover .wb-faq-toggle:not(#wb-n1):not(#wb-n2):not(#wb-n3){color:inherit}

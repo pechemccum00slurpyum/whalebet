@@ -1,0 +1,67 @@
+/* v86 refresh. Remove this one stylesheet link to undo the layout and hover changes. */
+:root{--wb-ease:cubic-bezier(.33,1,.68,1)}
+
+/* Portrait covers at the artwork's own ratio (the lobby had cropped them square), tighter caption */
+html .app-shell[data-page] .stage .game a>.cover,html .library-dialog .game a>.cover{aspect-ratio:5/6;height:auto}
+html .app-shell[data-page] .stage .game .game-name{display:block;height:18px;min-height:0;margin:8px 0 0;padding-inline:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html .app-shell[data-page] .stage .game .game-provider{display:block;height:auto;min-height:0;margin:1px 0 0;padding-block-end:9px;font-size:12px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html .app-shell .shelf-grid{padding-top:9px;margin-top:-4px}
+
+/* Search shortcut hint */
+.wb-kbd{display:none;margin-left:auto;padding:3px 8px;border:1px solid var(--wb-edge,#ffffff18);border-radius:4px;font:600 12px/16px inherit;opacity:.75;white-space:nowrap}
+
+/* Hover and press: mouse and trackpad only, so nothing sticks on touch screens */
+@media (hover:hover) and (pointer:fine){
+  .wb-kbd{display:inline-block}
+  html .app-shell .wb-promo-card{transition:translate .2s var(--wb-ease),box-shadow .2s var(--wb-ease),filter .2s}
+  html .app-shell .wb-promo-card:hover{translate:0 -3px;filter:brightness(1.08);box-shadow:0 16px 28px -16px #000d}
+
+  html .app-shell :is(.wb-promo-cta,.tool-select,.category-card):active,
+  html .app-shell button:not(:disabled):active{scale:.97}
+}
+
+/* Game cards: artwork zooms inside its frame; the frame itself is styled in system.css */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  html .game .cover img{transition:filter .2s,scale .35s var(--wb-ease)}
+  html .game>a:is(:hover,:focus-visible) .cover img{filter:brightness(1.08);scale:1.05}
+  html .app-shell[data-page] .stage .game a>.cover .game-open{opacity:0;transition:opacity .16s}
+  html .app-shell[data-page] .stage .game a:is(:hover,:focus-visible)>.cover .game-open{opacity:1!important}
+}
+
+/* Phones: search and its two tools on one row; swipe the categories instead of arrow buttons */
+@media (max-width:600px){
+  html .app-shell .catalog-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch}
+  html .app-shell .catalog-toolbar>.search-field{grid-column:1;grid-row:1;min-width:0;margin:0}
+  html .app-shell .catalog-toolbar>.mobile-library-tools{grid-column:2;grid-row:1;display:flex;gap:8px;margin:0;width:auto}
+  html .app-shell .mobile-library-tools .tool-select{flex:none;width:48px;min-width:48px;height:100%;min-height:48px;padding:0;justify-content:center}
+  html .app-shell .mobile-library-tools .tool-select>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  html .app-shell .catalog-search-launch>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+@media (hover:none){
+  html .app-shell[data-page] .category-rail :is(.category-scroll-controls,#wb-boost){display:none!important}
+  html .app-shell .category-tiles{overflow-x:auto;scrollbar-width:none}
+}
+
+/* Color mode picker */
+.wb-appearance{box-sizing:border-box;padding:10px 12px 12px;border-top:1px solid var(--wb-edge,#ffffff12)}
+.wb-appearance-title{display:block;margin:0 2px 7px;font-size:12px;font-weight:700;opacity:.7}
+.wb-appearance-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.wb-appearance button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:50px;padding:6px 2px;border:1px solid var(--wb-edge,#ffffff12);border-radius:6px;background:transparent;color:inherit;font:600 12px/15px inherit;cursor:pointer}
+.wb-appearance button i{width:20px;height:20px;border-radius:50%;box-shadow:0 0 0 1px #ffffff80}
+.wb-appearance button:hover{background:var(--ui-hover,#2e3546)}
+.wb-appearance button[aria-pressed="true"]{border-color:var(--ui-accent,#50b0ff);background:var(--ui-selected-fill,#262f45)}
+.wb-appearance button:focus-visible{outline:2px solid var(--ui-accent,#50b0ff);outline-offset:2px}
+
+/* Desktop side menu: stays pinned to the bottom while the links scroll */
+.wb-appearance-rail{position:sticky;bottom:0;z-index:3;flex:none;margin:8px -4px 0;padding-inline:4px;background:var(--page-rail,#191b25)}
+html .app-shell[data-rail-open="false"] .wb-appearance-rail{padding:8px}
+html .app-shell[data-rail-open="false"] .wb-appearance-rail .wb-appearance-title,
+html .app-shell[data-rail-open="false"] .wb-appearance-rail button span,
+html .app-shell[data-rail-open="false"] .wb-appearance-rail button[aria-pressed="false"]{display:none}
+html .app-shell[data-rail-open="false"] .wb-appearance-rail .wb-appearance-options{grid-template-columns:1fr}
+.wb-appearance-menu{flex:none;border-top:0;border-bottom:1px solid var(--wb-edge,#ffffff12)}
+.wb-appearance-profile{margin-top:6px}
+
+@media (prefers-reduced-motion:reduce){
+  html .app-shell :is(.category-card,.wb-promo-card){transition:none!important;translate:none!important;scale:none!important}
+}

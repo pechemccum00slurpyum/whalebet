@@ -1,0 +1,15 @@
+/* v114: promotion state tags on every card, buttons by type and state */
+html body .wb-promos:not(#wb-n1):not(#wb-n2){grid-auto-flow:dense}
+/* chat language list: no big shadow (it darkened the content behind it); a solid surface with a full 1px border */
+html body .chat-room-options:not(#wb-n1):not(#wb-n2){box-shadow:none!important;background:#151a28!important}
+/* rewards: waiting tiles show a live countdown */
+html body .wb-rewards .wb-rw[data-state="wait"] .wb-rw-ic:not(#wb-n1):not(#wb-n2){background:var(--hover,#232838);color:#8a91a6}
+html body .wb-rewards .wb-rw-t:not(#wb-n1):not(#wb-n2){font-variant-numeric:tabular-nums;letter-spacing:.02em}
+html body .wb-rewards .wb-rw[data-state="wait"] .wb-rw-btn:not(#wb-n1):not(#wb-n2){color:#c3c9da}
+/* opening the chat language list no longer dims the chat feed behind it */
+html body .sim-chat.wb-lang-open .sim-chat-feed:not(#wb-n1):not(#wb-n2),html body .sim-chat.wb-lang-open .sim-chat-feed *:not(#wb-n1):not(#wb-n2){opacity:1!important;filter:none!important;transition:none!important}
+/* panel headers that stay on top while the content scrolls: solid surface, content fades out under them instead of being cut through */
+html body dialog.wb-rewards:not(#wb-n1):not(#wb-n2){padding-top:0!important}
+html body #wb-rewards .wb-rewards-head:not(#wb-n1):not(#wb-n2){top:0;background:#11131c;padding:16px 0 12px;margin:0 0 4px}
+html body #wb-rewards .wb-rewards-head:not(#wb-n1):not(#wb-n2)::after{content:'';position:absolute;left:0;right:0;top:100%;height:16px;background:linear-gradient(#11131c,rgba(17,19,28,0));pointer-events:none}
+html body #wb-cashier .cx-sec:not(#wb-n1):not(#wb-n2){background:var(--page-surface,#171a24)}

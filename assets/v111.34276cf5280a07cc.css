@@ -1,0 +1,46 @@
+/* v111: sportsbook layout (rail, featured, sections by status, sport and league). Betting logic unchanged. */
+html body .wb-book .wb-rail:not(#wb-n1):not(#wb-n2){display:none}
+html body .wb-book.wb-wide:not(#wb-n1):not(#wb-n2){grid-template-columns:208px minmax(0,1fr) 300px}
+html body .wb-book.wb-wide .wb-rail:not(#wb-n1):not(#wb-n2){display:flex;flex-direction:column;gap:4px;position:sticky;top:80px;padding:12px;border-radius:10px;background:var(--page-surface)}
+html body .wb-book.wb-wide .wb-views:not(#wb-n1):not(#wb-n2){display:none}
+html body .wb-rail .wb-rail-row:not(#wb-n1):not(#wb-n2){display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:40px;padding:0 12px;border-radius:6px;background:transparent;font-size:13px;font-weight:700;text-align:start;transition:background-color .15s ease-out}
+html body .wb-rail .wb-rail-row small:not(#wb-n1):not(#wb-n2){min-width:20px;padding:0 6px;border-radius:6px;background:var(--hover);font-size:11px;line-height:20px;text-align:center}
+html body .wb-rail .wb-rail-row[aria-pressed="true"]:not(#wb-n1):not(#wb-n2){background:var(--active);color:var(--ui-accent,#50b0ff)!important}
+html body .wb-rail .wb-rail-h:not(#wb-n1):not(#wb-n2){margin:12px 0 4px!important;padding:0 12px;font-size:11px;line-height:16px;letter-spacing:.06em;text-transform:uppercase;opacity:.6}
+html body .wb-book .wb-live-badge:not(#wb-n1):not(#wb-n2){display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:4px;background:rgba(255,92,92,.18);color:#ff8585;font-size:10px;font-weight:800;letter-spacing:.04em}
+html body .wb-book .wb-sec:not(#wb-n1):not(#wb-n2){display:flex;flex-direction:column;gap:12px}
+html body .wb-book .wb-sec-h:not(#wb-n1):not(#wb-n2){display:flex;align-items:center;gap:8px;font-size:18px;line-height:24px}
+html body .wb-book .wb-sec-h small:not(#wb-n1):not(#wb-n2){min-width:22px;padding:0 6px;border-radius:7px;background:var(--hover);font-size:12px;line-height:22px;text-align:center}
+html body .wb-book .wb-sg:not(#wb-n1):not(#wb-n2){display:flex;flex-direction:column;gap:8px}
+html body .wb-book .wb-sg-head:not(#wb-n1):not(#wb-n2){display:flex;align-items:center;gap:8px;width:100%;min-height:40px;padding:0 12px;border-radius:8px;background:var(--page-surface);font-size:14px;font-weight:700;text-align:start}
+html body .wb-book .wb-sg-head span:not(#wb-n1):not(#wb-n2){flex:1}
+html body .wb-book .wb-sg-head small:not(#wb-n1):not(#wb-n2){font-size:12px;opacity:.6}
+html body .wb-book .wb-chev:not(#wb-n1):not(#wb-n2){width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s ease-out;opacity:.7}
+html body .wb-book .wb-sg-head[aria-expanded="false"] .wb-chev:not(#wb-n1):not(#wb-n2){transform:rotate(-45deg)}
+html body .wb-book .wb-league:not(#wb-n1):not(#wb-n2){background:var(--page-surface)}
+html body .wb-book .wb-league h3:not(#wb-n1):not(#wb-n2){padding:12px 16px}
+html body .wb-book .wb-match:not(#wb-n1):not(#wb-n2){padding:12px 16px}
+/* featured */
+html body .wb-book .wb-featured:not(#wb-n1):not(#wb-n2){display:flex;flex-direction:column;gap:12px;min-width:0}
+html body .wb-book .wb-featured[hidden]:not(#wb-n1):not(#wb-n2){display:none}
+html body .wb-book .wb-f-head:not(#wb-n1):not(#wb-n2){display:flex;align-items:center;justify-content:space-between;gap:12px}
+html body .wb-book .wb-f-head h2:not(#wb-n1):not(#wb-n2){font-size:18px;line-height:24px;margin:0}
+html body .wb-book .wb-f-nav:not(#wb-n1):not(#wb-n2){display:flex;gap:8px}
+html body .wb-book .wb-f-arrow:not(#wb-n1):not(#wb-n2){width:36px;height:36px;border-radius:50%;background:var(--page-surface);font-size:20px;line-height:1}
+html body .wb-book .wb-ftrack:not(#wb-n1):not(#wb-n2){display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain}
+html body .wb-book .wb-fcard:not(#wb-n1):not(#wb-n2){flex:0 0 min(276px,calc(100% - 40px));display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:10px;background:var(--page-surface);scroll-snap-align:start;box-sizing:border-box}
+html body .wb-book .wb-f-meta:not(#wb-n1):not(#wb-n2){display:flex;justify-content:space-between;gap:8px;font-size:12px;opacity:.7}
+html body .wb-book .wb-f-meta b:not(#wb-n1):not(#wb-n2){font-weight:700}
+html body .wb-book .wb-fcard .wb-team:not(#wb-n1):not(#wb-n2){font-size:14px;font-weight:700}
+html body .wb-book .wb-fcard .wb-market:not(#wb-n1):not(#wb-n2){margin-top:4px}
+@media(max-width:700px){
+html body .wb-book .wb-sec-h:not(#wb-n1):not(#wb-n2){font-size:16px}
+html body .wb-book .wb-f-arrow:not(#wb-n1):not(#wb-n2){display:none}
+}
+@media (hover:hover) and (pointer:fine){
+html body .wb-rail .wb-rail-row:hover:not([aria-pressed="true"]):not(#wb-n1):not(#wb-n2){background:var(--hover)}
+html body .wb-book .wb-sg-head:hover:not(#wb-n1):not(#wb-n2),html body .wb-book .wb-f-arrow:hover:not(#wb-n1):not(#wb-n2){background:var(--hover)}
+}
+html body .wb-book .wb-featured:not(#wb-n1):not(#wb-n2){margin-bottom:12px}
+html body .wb-book.wb-tight .wb-search:not(#wb-n1):not(#wb-n2),html body .wb-book.wb-tight .wb-book-tools:not(#wb-n1):not(#wb-n2){width:100%;box-sizing:border-box}
+html body .wb-book .wb-book-tools .wb-search:not(#wb-n1):not(#wb-n2){margin-inline-start:auto;width:min(320px,100%)}

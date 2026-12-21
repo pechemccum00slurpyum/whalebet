@@ -1,0 +1,69 @@
+/* v112: sportsbook structure. Two levels only (page, card). Menu toggle on every screen. Slip without balance. */
+/* title row */
+html body .wb-book .wb-book-title:not(#wb-n1):not(#wb-n2){display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+html body .wb-book .wb-book-title h1:not(#wb-n1):not(#wb-n2){order:1;margin-inline-end:auto}
+html body .wb-book .wb-menu:not(#wb-n1):not(#wb-n2){order:0;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:6px;background:var(--page-surface);font-size:13px;font-weight:700;white-space:nowrap;transition:background-color .15s ease-out}
+html body .wb-book .wb-menu[aria-expanded="true"]:not(#wb-n1):not(#wb-n2){background:var(--active);color:var(--ui-accent,#50b0ff)!important}
+html body .wb-book .wb-menu-ic:not(#wb-n1):not(#wb-n2){position:relative;display:block;width:16px;height:2px;border-radius:1px;background:currentColor;box-shadow:0 -5px 0 currentColor,0 5px 0 currentColor}
+html body .wb-book .wb-book-title .wb-search:not(#wb-n1):not(#wb-n2){order:2;flex:0 1 280px;max-width:none;height:40px;margin:0}
+html body .wb-book .wb-book-tools:not(#wb-n1):not(#wb-n2){justify-content:flex-start}
+@media(max-width:560px){
+html body .wb-book .wb-menu span:not(#wb-n1):not(#wb-n2){display:none}
+html body .wb-book .wb-menu:not(#wb-n1):not(#wb-n2){width:40px;padding:0;justify-content:center}
+html body .wb-book .wb-book-title .wb-search:not(#wb-n1):not(#wb-n2){order:3;flex:1 1 100%}
+}
+/* rail: docked on wide screens, a drawer everywhere else */
+html body .wb-book .wb-rail-top:not(#wb-n1):not(#wb-n2),html body .wb-book .wb-scrim:not(#wb-n1):not(#wb-n2){display:none}
+html body .wb-book.wb-wide:not(.wb-rail-off) .wb-views:not(#wb-n1):not(#wb-n2){display:none}
+html body .wb-book.wb-wide.wb-rail-off:not(#wb-n1):not(#wb-n2){grid-template-columns:minmax(0,1fr) 300px}
+html body .wb-book.wb-wide.wb-rail-off .wb-rail:not(#wb-n1):not(#wb-n2){display:none}
+html body .wb-book.wb-menu-open .wb-rail:not(#wb-n1):not(#wb-n2){display:flex;flex-direction:column;gap:4px;position:fixed;z-index:90;top:0;bottom:0;left:0;width:min(320px,86vw);padding:16px;overflow-y:auto;border-radius:0 12px 12px 0;background:var(--page-surface);box-shadow:0 0 0 100vmax transparent,24px 0 48px -16px #000c}
+html body .wb-book.wb-menu-open .wb-rail-top:not(#wb-n1):not(#wb-n2){display:flex;align-items:center;justify-content:space-between;min-height:40px;margin-bottom:8px;font-size:16px}
+html body .wb-book .wb-rail-x:not(#wb-n1):not(#wb-n2){width:36px;height:36px;border-radius:50%;background:var(--hover);font-size:22px;line-height:1}
+html body .wb-book.wb-menu-open .wb-scrim:not(#wb-n1):not(#wb-n2){display:block;position:fixed;z-index:89;inset:0;width:100%;height:100%;border-radius:0;background:rgba(5,8,15,.62)}
+/* slip without balance; phone bar and sheet */
+html body .wb-book .wb-bar-l:not(#wb-n1):not(#wb-n2){display:inline-flex;align-items:center;gap:8px}
+html body .wb-book .wb-slip-bar em:not(#wb-n1):not(#wb-n2){min-width:22px;padding:0 6px;border-radius:7px;background:rgba(11,29,48,.16);font-style:normal;font-size:12px;line-height:22px;text-align:center}
+html body .wb-book .wb-slip-bar[data-n="0"]:not(#wb-n1):not(#wb-n2){background:var(--page-surface);color:inherit!important;box-shadow:0 12px 24px -12px #000c}
+html body .wb-book .wb-slip-bar[data-n="0"] em:not(#wb-n1):not(#wb-n2){background:var(--hover)}
+html body .wb-book .wb-slip-bar[data-n="0"] strong:not(#wb-n1):not(#wb-n2){display:none}
+@media(max-width:560px){
+html body .wb-narrow .wb-slip-bar:not(#wb-n1):not(#wb-n2){left:12px;right:12px;width:auto}
+html body .wb-narrow.wb-sheet-open .wb-slip:not(#wb-n1):not(#wb-n2){left:12px;right:12px;width:auto}
+}
+/* flat structure: sport heading, league card, rows separated by a hairline */
+html body .wb-book .wb-sg-head:not(#wb-n1):not(#wb-n2){min-height:32px;padding:0 4px;border-radius:6px;background:transparent;font-size:15px}
+html body .wb-book .wb-sg{gap:8px}
+html body .wb-book .wb-league:not(#wb-n1):not(#wb-n2){border-radius:10px}
+html body .wb-book .wb-league h3:not(#wb-n1):not(#wb-n2){padding:12px 16px;border-bottom:1px solid var(--line)}
+html body .wb-book .wb-league .wb-match:not(#wb-n1):not(#wb-n2){margin:0;border-radius:0;background:transparent;padding:12px 16px}
+html body .wb-book .wb-league .wb-match+.wb-match:not(#wb-n1):not(#wb-n2){border-top:1px solid var(--line)}
+html body .wb-book .wb-fcard:not(#wb-n1):not(#wb-n2){background:var(--page-surface)}
+html body .wb-book .wb-rail:not(#wb-n1):not(#wb-n2) .wb-rail-row{min-height:36px}
+html body .wb-book .wb-rail .wb-rail-h:not(#wb-n1):not(#wb-n2){margin:16px 0 4px}
+html body .wb-book .wb-rail .wb-rail-top+.wb-rail-h:not(#wb-n1):not(#wb-n2){margin-top:0}
+@media (hover:hover) and (pointer:fine){
+html body .wb-book .wb-menu:hover:not([aria-expanded="true"]):not(#wb-n1):not(#wb-n2){background:var(--hover)}
+html body .wb-book .wb-league .wb-match:hover:not(#wb-n1):not(#wb-n2){background:var(--hover)}
+}
+html body .wb-book .wb-slip-bar[data-n="0"]:not(#wb-n1):not(#wb-n2){background:#262b3b;box-shadow:0 12px 24px -8px #000}
+html body .wb-book.wb-wide.wb-rail-off .wb-views:not(#wb-n1):not(#wb-n2){display:flex}
+/* wallet: scrolled content fades out under the header instead of being cut by a hard line */
+html body #wb-cashier .cx-body:not(#wb-n1):not(#wb-n2){-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%)}
+html body #wb-cashier .cx-mhead:not(#wb-n1):not(#wb-n2){padding-bottom:8px}
+/* rewards panel: recurring rewards are claimed here */
+html body .wb-rewards .wb-rw-h:not(#wb-n1):not(#wb-n2){margin:24px 0 12px;font-size:15px;line-height:20px}
+html body .wb-rewards .wb-rw-grid:not(#wb-n1):not(#wb-n2){display:grid;grid-template-columns:1fr 1fr;gap:12px}
+html body .wb-rewards .wb-rw:not(#wb-n1):not(#wb-n2){display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px;border-radius:10px;background:var(--page-surface,#171a24);text-align:center}
+html body .wb-rewards .wb-rw:last-child:nth-child(odd):not(#wb-n1):not(#wb-n2){grid-column:1/-1}
+html body .wb-rewards .wb-rw-ic:not(#wb-n1):not(#wb-n2){display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--active,#1b2c44);color:var(--wb-acc,#50b0ff)}
+html body .wb-rewards .wb-rw-ic .wb-ico:not(#wb-n1):not(#wb-n2){width:24px;height:24px;margin:0}
+html body .wb-rewards .wb-rw[data-state="claimed"] .wb-rw-ic,html body .wb-rewards .wb-rw[data-state="locked"] .wb-rw-ic,html body .wb-rewards .wb-rw[data-state="timer"] .wb-rw-ic{background:var(--hover,#232838);color:#8a91a6}
+html body .wb-rewards .wb-rw strong:not(#wb-n1):not(#wb-n2){font-size:14px;line-height:20px}
+html body .wb-rewards .wb-rw-btn:not(#wb-n1):not(#wb-n2){display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;height:40px;padding:0 12px;border:0;border-radius:6px;background:var(--hover,#232838);color:#8a91a6;font:inherit;font-size:13px;font-weight:700;cursor:default}
+html body .wb-rewards .wb-rw-btn .wb-ico:not(#wb-n1):not(#wb-n2){width:16px;height:16px;margin:0}
+html body .wb-rewards .wb-rw[data-state="ready"] .wb-rw-btn:not(#wb-n1):not(#wb-n2){background:var(--wb-acc,#50b0ff);color:#0b1d30;cursor:pointer;transition:filter .15s ease-out}
+@media (hover:hover) and (pointer:fine){html body .wb-rewards .wb-rw[data-state="ready"] .wb-rw-btn:hover:not(#wb-n1):not(#wb-n2){filter:brightness(1.08)}}
+html body .wb-rewards .wb-rewards-grid:not(#wb-n1):not(#wb-n2){margin-top:0}
+html body .wb-rewards .wb-reward:not(#wb-n1):not(#wb-n2){min-height:0;gap:4px;padding:16px}
+html body .wb-rewards .wb-reward .wb-ico:not(#wb-n1):not(#wb-n2){margin-bottom:8px}

@@ -1,0 +1,20 @@
+/* v96: fiat currency dropdown (header Wallet settings) */
+.wallet-settings-body .wb-fiat{display:grid;gap:8px;margin:0 0 12px}
+.wallet-settings-body .wb-fiat-label{margin:0;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#9fb3c8}
+.wb-fiat-btn,.wb-fiat-opt{font:inherit;color:#e6f1ff;cursor:pointer;border:1px solid transparent;border-radius:8px;background:var(--wb-inset);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 12px;box-sizing:border-box;transition:background-color .22s var(--m-ease,ease),border-color .22s var(--m-ease,ease)}
+.wb-fiat-btn{min-height:52px}
+.wb-fiat-opt{min-height:48px;background:transparent}
+.wb-fiat-sym{display:grid;place-items:center;width:30px;height:30px;border-radius:6px;background:var(--wb-accent-soft,#3c8cf233);color:#cfe4ff;font-size:13px;font-weight:800}
+.wb-fiat-name{display:grid;min-width:0;line-height:1.2}
+.wb-fiat-name strong{font-size:14px;font-weight:800}
+.wb-fiat-name small{font-size:11px;color:#9fb3c8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wb-fiat-chev{width:16px;height:16px;color:#9fb3c8;transition:rotate .25s var(--m-ease,ease)}
+.wb-fiat[data-open=true] .wb-fiat-chev{rotate:180deg}
+.wb-fiat[data-open=true] .wb-fiat-btn{border-color:var(--focus-line,#4aa3ff)}
+.wb-fiat-list{list-style:none;margin:0;padding:4px;display:grid;gap:2px;max-height:216px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;border:1px solid var(--page-rule,#ffffff1f);border-radius:8px;background:var(--wb-inset)}
+.wb-fiat-list[hidden]{display:none}
+.wb-fiat-opt[aria-selected=true]{background:var(--ui-selected-fill)}
+.wb-fiat-tick{width:16px;height:16px;color:#7cc4ff}
+.wb-fiat-btn:focus-visible,.wb-fiat-opt:focus-visible{outline:2px solid var(--focus-line,#4aa3ff);outline-offset:-2px}
+@media(hover:hover) and (pointer:fine){.wb-fiat-btn:hover,.wb-fiat-opt:hover{background-color:var(--t-2b455e,#2b455e)}}
+@media(prefers-reduced-motion:reduce){.wb-fiat-btn,.wb-fiat-opt,.wb-fiat-chev{transition:none}}
