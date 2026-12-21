@@ -1,6 +1,13 @@
-# WhaleBet lobby v116
+# WhaleBet lobby v117
 
-## New in v116 (radii, spacing, card hover, dock, emoji, leaderboard)
+## New in v117
+- **Leaderboard rewards are cash (USD), not points.** Prize pool, podium and table show `$10,000`, `$4,000` and so on. The monthly sample pool is `$50,000`. `WB_LEADERBOARD` prizes are USD amounts.
+- **Leaderboard motion (same language as the VIP page).** The prize card has the VIP water swell, the pool amount counts up, the header, podium cards and rows rise in one after another, first place has a soft breathing glow. All of it stops with "reduce motion". The "How it works" block is removed.
+- **Chat language list.** The chat has scroll fades (a dark gradient over the top and bottom of the message list once it can scroll). They were painted over the list area and showed through it. They are now switched off while the list is open and the list sits above them with a solid surface. Measured: the list region is pixel-identical with and without the fades.
+- **Emoji picker redone.** Search bar on top, a row of category icons (Recent, Smileys, People, Animals, Food, Activities, Travel, Objects, Symbols, Flags), then one scrolling list with a sticky section title. Tapping an icon scrolls to the section and the active icon follows the scroll. Emoji are the system emoji (not images).
+
+
+## Carried over from v116 (radii, spacing, card hover, dock, emoji, leaderboard)
 - **Smaller border radii.** One scale for every stylesheet: 4 → 3, 6 → 4, 8 → 6, 10 → 6, 12 → 8, 16 → 10 px (circles stay circles). The radius variables (`--control-radius`, `--panel-radius`, `--r1/--r2/--r3`, `--deck-*`) follow the same scale.
 - **Proportional spacing.** Menu rows, sub-menu rows and the accent group in the side menu now have a 4 px gap (active and hover rows no longer touch); wallet list rows too. Spacing scale used everywhere: 4 / 8 / 12 / 16 / 24 / 32.
 - **Game card hover.** Nothing slides up any more: the dark plate only fades in, Play and Demo stay in place. The favourite button is 28 px, a dark disc with an outline star; saved shows a gold filled star on the same disc.
