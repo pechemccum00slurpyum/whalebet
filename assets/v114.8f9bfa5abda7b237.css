@@ -1,0 +1,8 @@
+/* v114: promotion state tags on every card, buttons by type and state */
+html body .wb-promos:not(#wb-n1):not(#wb-n2){grid-auto-flow:dense}
+/* chat language list: no big shadow (it darkened the content behind it); a solid surface with a full 1px border */
+html body .chat-room-options:not(#wb-n1):not(#wb-n2){box-shadow:none!important;background:#151a28!important}
+/* rewards: waiting tiles show a live countdown */
+html body .wb-rewards .wb-rw[data-state="wait"] .wb-rw-ic:not(#wb-n1):not(#wb-n2){background:var(--hover,#232838);color:#8a91a6}
+html body .wb-rewards .wb-rw-t:not(#wb-n1):not(#wb-n2){font-variant-numeric:tabular-nums;letter-spacing:.02em}
+html body .wb-rewards .wb-rw[data-state="wait"] .wb-rw-btn:not(#wb-n1):not(#wb-n2){color:#c3c9da}
