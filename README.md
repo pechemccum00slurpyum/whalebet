@@ -1,6 +1,19 @@
-# WhaleBet lobby v109
+# WhaleBet lobby v111
 
-## New in v109 (phone lobby)
+## New in v111 (sportsbook layout)
+- **New layout idea for the sportsbook** (taken from a market leader, redrawn in our design). From 1280 px of sportsbook width there is a **left rail**: Lobby, Live, Upcoming, Results (with counts), My bets, and Top leagues (click to filter). Under the sport strip comes **Featured** (the next kick-offs as cards with 1 / X / 2, scroll or swipe), then **Live now** and **Upcoming**. Inside a section matches are grouped by **sport** (fold with the arrow) and then by **league**. Live rows have a LIVE badge and the clock.
+- On tablet and phone there is no rail: the view tabs stay, Featured is a swipe row, and the slip is the bottom sheet as before.
+- Betting logic, odds, slip and settlement are unchanged.
+
+## Carried over from v110
+- **Wallet balance is one slim row.** The big "Wallet balance / 8 coins" box in the left rail is gone. Every tab (Deposit, Withdraw, Vault) starts with "Your Balance" and the real balance of the coin you picked ("0.00 USDT"); Cash shows the dollar total. A small "≈ fiat" line appears only when fiat equivalent is on. Same on phone and desktop. The word "coins" is not used anywhere. The Vault card shows the chosen coin's vault amount.
+- **Game page.** Play now and Try demo are the same size. Favourite and Full screen are round icon buttons; a saved favourite is a solid gold star. Full screen fills the screen and the control bar is no longer cut off.
+- **Game cards.** The dark hover plate is 6 px around the cover on every side and no longer wraps the "playing" line. A saved favourite is a solid gold star.
+- **Bets list (Account > Transactions > Bets).** One table like a sportsbook history: Game, Time, Bet, Multiplier, Payout, Details; filters All, Originals, Casino, Sports; numbered pages; a details window with bet id, date, amounts, Play and Fairness. The Wins tab is removed (a win is the payout and a green multiplier). In All, bets show as one row with the net result.
+- **Past bonuses** are the same cards as every other promotion. Two outcomes only: Completed and Expired (Unclaimed and Inactive are gone). VIP Club and the Audi draw no longer carry an "Available" tag.
+- **Promotions counter.** The number in the menu and the number on the Available tab come from the same count (4 signed in, 5 for a guest). It was a fixed "3".
+
+## Carried over from v109 (phone lobby)
 - **Banner on top.** On phones (up to 700 px wide) the order is now: header, banner, search, categories, games.
 - **Categories scroll by hand.** The arrow buttons next to the categories are gone on phone widths, including a desktop browser resized to phone width (they used to wrap onto their own row there). The row snaps to the chips as you swipe.
 - **Game card hover.** Favorite is a round star button in the top right corner of the card. Play and Demo are the same size (full width, 40 px).
