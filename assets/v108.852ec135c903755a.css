@@ -1,0 +1,12 @@
+/* v108: one phone layout at every viewport height (the in-app browser toolbars change the height while scrolling),
+   and the category row uses the full width */
+@media(max-width:700px){
+  html body .app-shell[data-page=home] .stage main.lobby .wb-wins-slot:not(#wb-n1):not(#wb-n2){display:none}
+  html body .app-shell[data-page] .stage main.lobby .wb-banners:not(#wb-n1):not(#wb-n2){grid-template-rows:116px!important}
+  html body .app-shell[data-page] .stage main.lobby .wb-bn-side:not(#wb-n1):not(#wb-n2){display:none}
+  html body .app-shell[data-page] .stage .wb-bn-main:not(#wb-n1):not(#wb-n2),
+  html body .app-shell[data-page] .stage .wb-bn-main .wb-bn-track:not(#wb-n1):not(#wb-n2),
+  html body .app-shell[data-page] .stage .wb-bn-main .wb-bn-slide:not(#wb-n1):not(#wb-n2){height:116px}
+  html body .category-rail:not(#wb-n1):not(#wb-n2){grid-template-columns:minmax(0,1fr)}
+  html body .category-rail .category-tiles:not(#wb-n1):not(#wb-n2){margin-inline-end:-12px;padding-inline-end:12px;scroll-padding-inline:12px}
+}

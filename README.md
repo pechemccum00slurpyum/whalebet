@@ -1,6 +1,11 @@
-# WhaleBet lobby v107
+# WhaleBet lobby v108
 
-## New in v107 (sign-in banner, banners from the admin panel)
+## New in v108 (phone lobby fixes)
+- **One phone layout at every height.** Before, the phone layout changed with the viewport height. In an in-app browser the toolbars collapse while you scroll, the height grows, and the banner jumped taller and the small tiles and the bet strip appeared. Now every phone (up to 700 px wide) shows the same compact layout: a 116 px banner, then the games. The small tiles and the bet strip are not shown on phones.
+- **Category row uses the full width.** The row was cut about 110 px before the right edge, leaving an empty gap, because a column was reserved for scroll buttons that are not shown on phones. It now runs to the screen edge and scrolls.
+- The "Powered by Netlify" badge in the test screenshots is added by Netlify's free plan, not by the site.
+
+## Carried over from v107 (sign-in banner, banners from the admin panel)
 - **Sign-in / sign-up dialog has a promo banner on the left** (920 wide on desktop with a 400 banner column; 864 wide with a 300 column on tablet; hidden on phones, where the dialog stays full screen). It shows on log in, sign up and forgot password. The artwork in this build is a preview taken from your screenshot; replace it with the final file (800 x 1280 or larger, see the spec).
 - **Banners are meant to come from the backend.** The page reads `window.WB_BANNERS` (the Next.js server injects it) and the sign-in banner image follows it. The Next.js project has the admin API: `/api/banners`, `/api/admin/banners` (list, create, edit, delete, reorder), schedule, audience and region rules, validation and tests. Home and Promotions banners still use their built-in art in the static build; the spec describes the switch.
 
