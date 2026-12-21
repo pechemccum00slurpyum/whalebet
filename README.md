@@ -1,6 +1,11 @@
-# WhaleBet lobby v108
+# WhaleBet lobby v109
 
-## New in v108 (phone lobby fixes)
+## New in v109 (phone lobby)
+- **Banner on top.** On phones (up to 700 px wide) the order is now: header, banner, search, categories, games.
+- **Categories scroll by hand.** The arrow buttons next to the categories are gone on phone widths, including a desktop browser resized to phone width (they used to wrap onto their own row there). The row snaps to the chips as you swipe.
+- **Game card hover.** Favorite is a round star button in the top right corner of the card. Play and Demo are the same size (full width, 40 px).
+
+## Carried over from v108 (phone lobby fixes)
 - **One phone layout at every height.** Before, the phone layout changed with the viewport height. In an in-app browser the toolbars collapse while you scroll, the height grows, and the banner jumped taller and the small tiles and the bet strip appeared. Now every phone (up to 700 px wide) shows the same compact layout: a 116 px banner, then the games. The small tiles and the bet strip are not shown on phones.
 - **Category row uses the full width.** The row was cut about 110 px before the right edge, leaving an empty gap, because a column was reserved for scroll buttons that are not shown on phones. It now runs to the screen edge and scrolls.
 - The "Powered by Netlify" badge in the test screenshots is added by Netlify's free plan, not by the site.

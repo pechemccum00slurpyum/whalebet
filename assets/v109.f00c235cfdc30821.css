@@ -1,0 +1,11 @@
+/* v109: phones (up to 700 px): banner first, then search, categories and games; categories scroll by hand (no arrow buttons, also in a desktop browser resized to phone width) */
+@media(max-width:700px){
+  html body .app-shell[data-page] .stage main.lobby>.wb-banners:not(#wb-n1):not(#wb-n2){order:-5!important}
+  html body .app-shell[data-page] .stage main.lobby .category-rail .category-scroll-controls:not(#wb-n1):not(#wb-n2){display:none!important}
+  html body .app-shell[data-page] .stage main.lobby .category-tiles:not(#wb-n1):not(#wb-n2){scroll-snap-type:x proximity}
+  html body .app-shell[data-page] .stage main.lobby .category-tiles .category-card:not(#wb-n1):not(#wb-n2){scroll-snap-align:start}
+}
+/* game card hover: Favorite moves to the top right corner; Play and Demo are the same size (full width, 40 tall) */
+html body :is(.app-shell[data-page] .stage,.library-dialog) .game .wb-qp-row:not(#wb-n1):not(#wb-n2){grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+html body :is(.app-shell[data-page] .stage,.library-dialog) .game :is(.wb-qp-play,.wb-qp-demo):not(#wb-n1):not(#wb-n2){width:100%;height:40px;min-height:40px;box-sizing:border-box;font-size:14px;font-weight:700}
+html body :is(.app-shell[data-page] .stage,.library-dialog) .game .wb-qp-fav:not(#wb-n1):not(#wb-n2){position:absolute;top:8px;inset-inline-end:8px;width:36px;height:36px;min-width:36px;padding:0;display:grid;place-items:center;border-radius:50%;background:rgba(12,13,22,.62)!important;z-index:2}
