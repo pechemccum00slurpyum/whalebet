@@ -1,6 +1,11 @@
-# WhaleBet lobby v117
+# WhaleBet lobby v118
 
-## New in v117
+## New in v118 (header, chat and language list restyle)
+- **Header.** Flat solid bar, no border. The Casino / Sports switch is a dark pill with a solid accent active side. Wallet balance and the Wallet button sit in one dark capsule. Search, gifts and bell are quiet grey line icons (white with a soft hover on hover). A thin 1x24 px divider separates them from the profile; the profile keeps its progress ring.
+- **Chat header and language list.** The language button shows flag + name + a chevron that turns up while the list is open. The list is a solid surface (no transparency, no border), 8 px padding, 36 px rows with 22x15 flags, soft row hover and a slightly lighter selected row, an inner top highlight plus one drop shadow, and a 160 ms fade-in. It scrolls when long and sits above the scroll fades.
+- **Chat composer.** One 52 px field: text, emoji button (36 px) and a solid accent send button (40 px, dimmed while empty). A focus ring shows when typing. Under it: Rules on the left and a live character counter (`0 / 280`) on the right.
+
+## Carried over from v117 (leaderboard cash, motion, emoji picker)
 - **Leaderboard rewards are cash (USD), not points.** Prize pool, podium and table show `$10,000`, `$4,000` and so on. The monthly sample pool is `$50,000`. `WB_LEADERBOARD` prizes are USD amounts.
 - **Leaderboard motion (same language as the VIP page).** The prize card has the VIP water swell, the pool amount counts up, the header, podium cards and rows rise in one after another, first place has a soft breathing glow. All of it stops with "reduce motion". The "How it works" block is removed.
 - **Chat language list.** The chat has scroll fades (a dark gradient over the top and bottom of the message list once it can scroll). They were painted over the list area and showed through it. They are now switched off while the list is open and the list sits above them with a solid surface. Measured: the list region is pixel-identical with and without the fades.
