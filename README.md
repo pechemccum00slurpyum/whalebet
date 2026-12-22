@@ -1,9 +1,24 @@
-# WhaleBet lobby v118
+# WhaleBet lobby v119
 
-## New in v118 (header, chat and language list restyle)
+## New in v119 (dividers, language list, hovers, game fullscreen, header, paddings, leaderboard places, category grid)
+- **One divider colour.** Header, sidebar edge, chat edge, chat header and chat footer all use `--wb-line` (`rgba(157,175,208,.14)`, rgb 36 41 53 on the dark surface). The sidebar and chat-footer lines were not rendering before (the sidebar had `border:0!important` in `polish.css`); they now do.
+- **Language list.** 176 px wide (about half the chat panel), left edge under the button. Still solid, still above the scroll shadow.
+- **Hovers.** Slower and smoother, identical in and out: 400 ms for links, buttons, tabs and rows, 550 ms for cards and tiles, easing `cubic-bezier(.45,.02,.25,1)` (slow start, slow landing). Tokens `--wb-t`, `--wb-t-card`, `--wb-ease`. Only visual properties transition (colour, background, border, shadow, opacity, translate, scale, rotate, filter), never size or layout. Switched off under `prefers-reduced-motion`.
+- **Tips.** The remaining "Tip sent" notification call is removed.
+- **Game page fullscreen.** On phones (<= 820 px) pressing Play or Demo starts the game fullscreen automatically: the game fills the screen and a bottom bar holds back, Real/Demo, Deposit, favourite and the fullscreen toggle. Switching the toggle off shows the normal layout (header, game, bar, bottom nav). On desktop the game is NOT fullscreen after Play; it starts only when the user presses the toggle (native fullscreen where allowed). Real/Demo switching keeps the current state. Esc or the toggle leaves fullscreen. Implemented in `gameFs()` in `v116.js` with the class `html.wb-gfs`.
+- **Profile next to the wallet** (>= 761 px). The profile button now sits directly after the balance/Wallet capsule: same dark capsule, 8 px radius, 44 px, avatar 36 px with the progress ring. Search, gifts and the bell stay on the right.
+- **Equal paddings.** Wallet (Deposit / Withdraw / Vault) header and body, search dialog, notifications list, podium cards, FAQ answers and the sportsbook empty frame use the same value on all four sides (16 or 24 px). Dropdown menus: 8 px padding, 4 px between options, 10 px inside each option (footer language list, wallet coin and network lists).
+- **Currency icons.** Fiat flags and the Bonus Balance star are drawn like the coins: a 20 px glyph centred in a round 28 px tile.
+- **Leaderboard paid places.** Only the first `paidPlaces` ranks receive a prize (default 100, per period via `paidPlaces` in `config/leaderboard.json`, also returned by `/api/leaderboard`). The page shows "Prize places: Top N", lists only those ranks, shows "-" for a player outside them and a note under the list.
+- **Category cards = lobby cards.** Slots, Live Games, Fast Games and the other category pages use the same column count and gap as the lobby shelves at every width (6 / 5 / 4.25 / 3.28 / 2.85 columns), so a card has the same width everywhere. Rows are 16 px apart.
+
+## Carried over from v118 (header, chat and language list restyle)
 - **Header.** Flat solid bar, no border. The Casino / Sports switch is a dark pill with a solid accent active side. Wallet balance and the Wallet button sit in one dark capsule. Search, gifts and bell are quiet grey line icons (white with a soft hover on hover). A thin 1x24 px divider separates them from the profile; the profile keeps its progress ring.
 - **Chat header and language list.** The language button shows flag + name + a chevron that turns up while the list is open. The list is a solid surface (no transparency, no border), 8 px padding, 36 px rows with 22x15 flags, soft row hover and a slightly lighter selected row, an inner top highlight plus one drop shadow, and a 160 ms fade-in. It scrolls when long and sits above the scroll fades.
 - **Chat composer.** One 52 px field: text, emoji button (36 px) and a solid accent send button (40 px, dimmed while empty). A focus ring shows when typing. Under it: Rules on the left and a live character counter (`0 / 280`) on the right.
+- **Region dividers.** 1 px hairlines (`--wb-line`, `rgba(157,175,208,.14)`) separate the sidebar, the header, the content and the chat: under the header (full width), on the sidebar's right edge, on the chat's left edge, under the chat header and above the chat footer.
+- **Language list and the chat scroll shadow.** The shadow is no longer switched off while the list is open. The chat panel stopped isolating its layers, so the list sits above the shadow and stays solid. Measured: the list interior is pixel-identical with the shadow on or off.
+- **Notifications.** No chat-reply notifications (the call is removed from the app bundle) and the old second list inside the panel is hidden, so there is one list. The panel is 580 px wide (max viewport - 32) with larger text: 48 px icon, title 16, text 15, time 13, chips 13.
 
 ## Carried over from v117 (leaderboard cash, motion, emoji picker)
 - **Leaderboard rewards are cash (USD), not points.** Prize pool, podium and table show `$10,000`, `$4,000` and so on. The monthly sample pool is `$50,000`. `WB_LEADERBOARD` prizes are USD amounts.
