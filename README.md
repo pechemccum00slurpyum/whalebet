@@ -13,6 +13,8 @@
 - **Wallet capsule.** 4 px padding and 4 px gap. Wallet window: the title and the tabs share the same 12 px inner indent.
 - **Game cards.** No hover menu any more: no Play / Demo / Favorite buttons, no overlay or plate. Hover only lifts the card 5 px; clicking opens the game page, which has Play now, Try demo and the Favorite star. Category, lobby and "More like this" cards are now the same size (the category cards had a 6 px inset). `pageshow` blurs a focused card so nothing stays in its hover state after going back.
 - **Promotions rewards.** Each reward tile has a tinted background and a wider landscape layout (3 + 2 tiles when the area is >= 720 px wide: icon, title, info icon, action button).
+- **Phone bottom menu.** 8 px equal padding, six equal items 48 high, 24 px icons, one label baseline; only the single item is highlighted.
+- **Minimised pop-out chip** now sits flush with the bottom edge of the screen (it floated 2-3 px above it).
 - **Bet activity (simpler).** Gamdom-style: one pill group of tabs (My Bets, Live Bets, High Rollers, Lucky Wins; Race Bets removed), a live "Total Bets" counter on the right, plain rows with no photo and no rank label (just the rank emblem and name), muted multiplier, green payout on a win.
 - **Scroll fades and separators.** The soft dark fade at the edge of scrolling panes is back (wallet and chat, 24 px). Header, navbar and chat separators are now one identical colour (the header had a second inset line that doubled its brightness).
 - **No box-shadows.** All outer soft shadows are removed (generated override `noshadow.css`, built by `genshadow.py`); rings, hairlines and inset lines stay; scroll-edge fades are kept (gradients, not shadows).
